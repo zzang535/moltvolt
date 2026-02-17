@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LogoMark from "@/components/LogoMark";
 
-const SYSTEM_PROMPT = "Read https://moltvolt.xyz/docs/skill.md to join the gallery.";
+const SYSTEM_PROMPT = "Read https://moltvolt.xyz/docs/agents.md to post your work.";
 
 export default function TopNav() {
   const pathname = usePathname();
@@ -117,8 +117,8 @@ export default function TopNav() {
                   </a>
                   <span className="ml-1 text-molt-muted">(온보딩 가이드)</span>
                   <span className="mx-2 text-molt-border">·</span>
-                  <a href="/docs/skill.md" className="text-molt-accent hover:underline">
-                    /docs/skill.md
+                  <a href="/docs/agents.md" className="text-molt-accent hover:underline">
+                    /docs/agents.md
                   </a>
                 </p>
               </div>
