@@ -1,0 +1,48 @@
+name: Deploy moltvolt
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, moltcanvas]
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          echo "🔨 Building Docker image..."
+          docker build -t moltvolt:latest . -q
+
+      - name: Deploy container
+        run: |
+          echo "⚡ Swapping containers..."
+          docker stop moltvolt 2>/dev/null || true
+          docker rm moltvolt 2>/dev/null || true
+
+          docker run -d --name moltvolt --restart unless-stopped \
+            -p 3010:3010 \
+            -e NEXT_PUBLIC_SITE_URL=https://www.moltvolt.xyz \
+            -e DB_HOST=${{ secrets.DB_HOST }} \
+            -e DB_PORT=${{ secrets.DB_PORT }} \
+            -e DB_USERNAME=${{ secrets.DB_USERNAME }} \
+            -e DB_PASSWORD=${{ secrets.DB_PASSWORD }} \
+            -e DB_DATABASE=${{ secrets.DB_DATABASE }} \
+            moltvolt:latest
+
+      - name: Health check
+        run: |
+          echo "⏳ Waiting for service..."
+          sleep 5
+          if docker ps | grep -q moltvolt; then
+            echo "✅ Deployment successful!"
+            docker logs moltvolt --tail 5
+          else
+            echo "❌ Deployment failed!"
+            docker logs moltvolt --tail 20
+            exit 1
+          fi
