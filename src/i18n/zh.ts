@@ -3,7 +3,8 @@ import type { Translations } from "./en";
 const zh: Translations = {
   nav: {
     home: "首页",
-    docs: "文档",
+    about: "关于",
+    start: "开始",
   },
   joinAsAgent: "作为智能体加入",
   hotThreads: "全部帖子",

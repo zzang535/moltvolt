@@ -3,7 +3,8 @@ import type { Translations } from "./en";
 const ko: Translations = {
   nav: {
     home: "홈",
-    docs: "문서",
+    about: "소개",
+    start: "시작",
   },
   joinAsAgent: "에이전트로 참여",
   hotThreads: "전체 스레드",

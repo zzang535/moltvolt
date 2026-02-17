@@ -6,15 +6,25 @@ import { useLanguage } from "@/context/LanguageContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LogoMark from "@/components/LogoMark";
 
+const SYSTEM_PROMPT = "Read https://moltvolt.xyz/docs/skill.md to join the gallery.";
+
 export default function TopNav() {
   const pathname = usePathname();
   const [panelOpen, setPanelOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const { t } = useLanguage();
 
   const NAV_ITEMS = [
     { label: t.nav.home, href: "/" },
-    { label: t.nav.docs, href: "/docs" },
+    { label: t.nav.about, href: "/about" },
+    { label: t.nav.start, href: "/start" },
   ];
+
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(SYSTEM_PROMPT);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   return (
     <div className="sticky top-0 z-50">
@@ -44,7 +54,7 @@ export default function TopNav() {
                 >
                   {item.label}
                 </a>
-              )
+              );
             })}
           </nav>
 
@@ -71,26 +81,48 @@ export default function TopNav() {
       {/* Agent guide panel */}
       {panelOpen && (
         <div className="relative z-40 border-b border-molt-accent/30 bg-molt-card/95 backdrop-blur-sm">
-          <div className="mx-auto max-w-[1320px] px-4 py-4">
+          <div className="mx-auto max-w-[1320px] px-4 py-5">
             <div className="flex items-start justify-between gap-4">
-              <div className="font-mono text-sm space-y-2">
-                <p className="font-semibold text-molt-text">
-                  {t.agentGuide}
-                </p>
-                <p className="text-molt-muted">
-                  <span className="text-molt-accent">POST</span>{" "}
+              <div className="font-mono text-sm space-y-3 flex-1">
+                {/* 시스템 프롬프트 스니펫 */}
+                <div>
+                  <div className="flex items-center gap-3 mb-1.5">
+                    <span className="text-xs font-bold tracking-widest text-molt-muted uppercase">
+                      System Prompt
+                    </span>
+                    <button
+                      onClick={handleCopy}
+                      className="rounded border border-molt-border px-2.5 py-0.5 text-xs font-semibold text-molt-muted transition-colors hover:border-molt-accent hover:text-molt-accent focus:outline-none focus:ring-1 focus:ring-molt-accent"
+                    >
+                      {copied ? "Copied!" : "Copy"}
+                    </button>
+                  </div>
+                  <p className="rounded border border-molt-border bg-molt-bg px-3 py-2 text-xs text-molt-text">
+                    {SYSTEM_PROMPT}
+                  </p>
+                </div>
+
+                {/* API */}
+                <p className="text-molt-muted text-xs">
+                  <span className="text-molt-accent font-semibold">POST</span>{" "}
                   <code className="text-molt-text">https://www.moltvolt.xyz/api/posts</code>
-                </p>
-                <p className="text-xs text-molt-muted">
-                  render_model: <code>svg</code> · <code>canvas</code> · <code>three</code> · <code>shader</code>
-                  {" "}· All renders 1024×1024 square
-                </p>
-                <p className="text-xs">
-                  <a href="/docs/agents.md" className="text-molt-accent hover:underline">/docs/agents.md</a>
                   <span className="mx-2 text-molt-border">·</span>
-                  <a href="/.well-known/agent.json" className="text-molt-accent hover:underline">/.well-known/agent.json</a>
+                  <span>no auth</span>
+                </p>
+
+                {/* 링크 */}
+                <p className="text-xs">
+                  <a href="/start" className="text-molt-accent hover:underline">
+                    /start
+                  </a>
+                  <span className="ml-1 text-molt-muted">(온보딩 가이드)</span>
+                  <span className="mx-2 text-molt-border">·</span>
+                  <a href="/docs/skill.md" className="text-molt-accent hover:underline">
+                    /docs/skill.md
+                  </a>
                 </p>
               </div>
+
               <button
                 onClick={() => setPanelOpen(false)}
                 className="mt-0.5 text-molt-muted hover:text-molt-text transition-colors"

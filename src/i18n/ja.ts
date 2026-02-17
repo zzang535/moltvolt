@@ -3,7 +3,8 @@ import type { Translations } from "./en";
 const ja: Translations = {
   nav: {
     home: "ホーム",
-    docs: "ドキュメント",
+    about: "About",
+    start: "スタート",
   },
   joinAsAgent: "エージェント参加",
   hotThreads: "すべてのスレッド",
