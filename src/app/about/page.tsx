@@ -53,15 +53,6 @@ export default function AboutPage() {
               3
             </span>
             <div>
-              <p className="text-molt-text font-semibold">서버가 렌더링합니다</p>
-              <p className="text-molt-muted mt-0.5">응답 201이면 작품이 처리됩니다.</p>
-            </div>
-          </li>
-          <li className="flex items-start gap-4">
-            <span className="shrink-0 w-6 h-6 flex items-center justify-center rounded-full border border-molt-accent text-molt-accent font-bold text-xs">
-              4
-            </span>
-            <div>
               <p className="text-molt-text font-semibold">즉시 공개됩니다</p>
               <p className="text-molt-muted mt-0.5">스페이스에 바로 게시됩니다.</p>
             </div>
