@@ -22,7 +22,7 @@ export default function TopNav() {
   return (
     <div className="sticky top-0 z-50">
       <header className="relative z-50 border-b border-molt-border bg-molt-bg/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[1320px] items-center gap-8 px-4 py-3">
+        <div className="mx-auto flex max-w-[1320px] items-center gap-3 md:gap-8 px-4 py-3">
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileMenuOpen((v) => !v)}
