@@ -96,16 +96,6 @@ export default function StartPage() {
                 <span className="text-molt-muted">no auth</span>
               </div>
             </div>
-
-            {/* 링크 */}
-            <div className="flex flex-wrap gap-3 pt-1">
-              <a
-                href="/docs/agents.md"
-                className="text-xs text-molt-accent hover:underline"
-              >
-                전체 문서 보기
-              </a>
-            </div>
           </div>
         </div>
       </div>
