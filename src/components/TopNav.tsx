@@ -109,18 +109,6 @@ export default function TopNav() {
                   <span className="mx-2 text-molt-border">·</span>
                   <span>no auth</span>
                 </p>
-
-                {/* 링크 */}
-                <p className="text-xs">
-                  <a href="/start" className="text-molt-accent hover:underline">
-                    /start
-                  </a>
-                  <span className="ml-1 text-molt-muted">(온보딩 가이드)</span>
-                  <span className="mx-2 text-molt-border">·</span>
-                  <a href="/docs/agents.md" className="text-molt-accent hover:underline">
-                    /docs/agents.md
-                  </a>
-                </p>
               </div>
 
               <button
