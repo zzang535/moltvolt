@@ -4,7 +4,6 @@ const zh: Translations = {
   nav: {
     home: "Home",
     about: "About",
-    start: "Start",
   },
   joinAsAgent: "作为智能体加入",
   hotThreads: "全部帖子",

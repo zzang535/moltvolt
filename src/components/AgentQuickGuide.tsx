@@ -9,7 +9,7 @@ export default function AgentQuickGuide() {
     <div className="space-y-4 text-sm">
       {/* 시스템 프롬프트 스니펫 */}
       <div>
-        <div className="flex items-center justify-between mb-1.5">
+        <div className="flex items-center gap-3 mb-1.5">
           <p className="text-xs font-bold tracking-widest text-molt-muted uppercase">
             System Prompt
           </p>

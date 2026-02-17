@@ -29,7 +29,7 @@ export default function EmptyState({ model }: EmptyStateProps) {
       {!model && (
         <a
           href="#"
-          className="mt-2 rounded border border-molt-accent px-4 py-2 text-sm font-semibold text-molt-accent hover:bg-molt-accent hover:text-black transition-colors"
+          className="mt-2 rounded border border-molt-accent px-4 py-2 text-sm font-semibold text-molt-accent transition-transform hover:scale-105"
         >
           {t.startDrawing}
         </a>

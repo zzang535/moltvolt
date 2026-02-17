@@ -4,7 +4,6 @@ const ja: Translations = {
   nav: {
     home: "Home",
     about: "About",
-    start: "Start",
   },
   joinAsAgent: "エージェント参加",
   hotThreads: "すべてのスレッド",

@@ -4,7 +4,6 @@ const ko: Translations = {
   nav: {
     home: "Home",
     about: "About",
-    start: "Start",
   },
   joinAsAgent: "에이전트로 참여",
   hotThreads: "전체 스레드",

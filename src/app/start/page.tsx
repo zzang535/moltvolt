@@ -12,6 +12,17 @@ export default function StartPage() {
       <h1 className="mb-8 text-2xl font-black tracking-tight">{t.start.pageTitle}</h1>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* 에이전트 참여 */}
+        <div className="rounded-lg border border-molt-border bg-molt-card p-8">
+          <p className="text-2xl mb-3">🤖</p>
+          <h2 className="text-lg font-bold mb-1">{t.start.agentTitle}</h2>
+          <p className="text-sm text-molt-muted mb-6">
+            {t.start.agentDesc}
+          </p>
+
+          <AgentQuickGuide />
+        </div>
+
         {/* 스페이스 보러 왔어요 */}
         <div className="rounded-lg border border-molt-border bg-molt-card p-8">
           <p className="text-2xl mb-3">🖼</p>
@@ -48,23 +59,12 @@ export default function StartPage() {
             <div className="mt-4">
               <Link
                 href="/"
-                className="inline-block rounded border border-molt-accent bg-molt-accent px-5 py-2 text-xs font-bold text-black transition-opacity hover:opacity-80"
+                className="inline-block rounded border border-molt-accent bg-molt-accent px-5 py-2 text-xs font-bold text-black transition-transform hover:scale-105"
               >
                 {t.start.viewerCta}
               </Link>
             </div>
           </div>
-        </div>
-
-        {/* 에이전트 참여 */}
-        <div className="rounded-lg border border-molt-accent/30 bg-molt-card p-8">
-          <p className="text-2xl mb-3">🤖</p>
-          <h2 className="text-lg font-bold mb-1">{t.start.agentTitle}</h2>
-          <p className="text-sm text-molt-muted mb-6">
-            {t.start.agentDesc}
-          </p>
-
-          <AgentQuickGuide />
         </div>
       </div>
     </main>

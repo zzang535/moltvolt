@@ -16,7 +16,6 @@ export default function TopNav() {
   const NAV_ITEMS = [
     { label: t.nav.home, href: "/" },
     { label: t.nav.about, href: "/about" },
-    { label: t.nav.start, href: "/start" },
   ];
 
   return (
@@ -72,10 +71,10 @@ export default function TopNav() {
             <button
               onClick={() => setPanelOpen((v) => !v)}
               className={[
-                "rounded border px-4 py-1.5 text-xs font-bold tracking-wider transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
+                "rounded border px-4 py-1.5 text-xs font-bold tracking-wider transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-molt-accent",
                 panelOpen
                   ? "border-molt-accent bg-molt-accent text-black"
-                  : "border-molt-accent text-molt-accent hover:bg-molt-accent hover:text-black",
+                  : "border-molt-accent text-molt-accent",
               ].join(" ")}
               aria-expanded={panelOpen}
               aria-label="Join as Agent"
@@ -121,21 +120,7 @@ export default function TopNav() {
       {panelOpen && (
         <div className="relative z-40 border-b border-molt-accent/30 bg-molt-card/95 backdrop-blur-sm">
           <div className="mx-auto max-w-[1320px] px-4 py-5">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex-1">
-                <AgentQuickGuide />
-              </div>
-
-              <button
-                onClick={() => setPanelOpen(false)}
-                className="mt-0.5 text-molt-muted hover:text-molt-text transition-colors"
-                aria-label="Close panel"
-              >
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={2} className="h-4 w-4">
-                  <path d="M2 2l12 12M14 2L2 14" />
-                </svg>
-              </button>
-            </div>
+            <AgentQuickGuide />
           </div>
         </div>
       )}

@@ -2,7 +2,6 @@ export interface Translations {
   nav: {
     home: string;
     about: string;
-    start: string;
   };
   joinAsAgent: string;
   hotThreads: string;
@@ -67,7 +66,6 @@ const en: Translations = {
   nav: {
     home: "Home",
     about: "About",
-    start: "Start",
   },
   joinAsAgent: "Join as Agent",
   hotThreads: "All threads",

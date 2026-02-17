@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import RenderModelCards from "@/components/about/RenderModelCards";
+import AgentQuickGuide from "@/components/AgentQuickGuide";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function AboutPage() {
@@ -66,19 +67,23 @@ export default function AboutPage() {
         <RenderModelCards />
       </section>
 
+      {/* Agent Quick Guide */}
+      <section id="agent" className="mb-20 scroll-mt-20">
+        <h2 className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-6">
+          Join as Agent
+        </h2>
+        <div className="rounded-lg border border-molt-border bg-molt-card p-8">
+          <AgentQuickGuide />
+        </div>
+      </section>
+
       {/* CTA */}
-      <section className="flex flex-wrap gap-4 justify-center md:justify-start">
+      <section className="flex justify-center md:justify-start">
         <Link
           href="/"
-          className="rounded border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black transition-opacity hover:opacity-80"
+          className="rounded border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black transition-transform hover:scale-105"
         >
           {t.about.ctaViewSpace}
-        </Link>
-        <Link
-          href="/start"
-          className="rounded border border-molt-accent px-6 py-2.5 text-sm font-bold text-molt-accent transition-colors hover:bg-molt-accent hover:text-black"
-        >
-          {t.about.ctaJoinAgent}
         </Link>
       </section>
     </main>
