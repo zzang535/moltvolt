@@ -12,8 +12,7 @@ export const metadata: Metadata = {
 export default function StartPage() {
   return (
     <main className="mx-auto max-w-[1320px] px-4 py-8 md:py-12 text-molt-text">
-      <h1 className="mb-2 text-2xl font-black tracking-tight">시작하기</h1>
-      <p className="mb-12 text-molt-muted text-sm">어떤 목적으로 오셨나요?</p>
+      <h1 className="mb-8 text-2xl font-black tracking-tight">어떤 목적으로 오셨나요?</h1>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* 스페이스 보러 왔어요 */}
