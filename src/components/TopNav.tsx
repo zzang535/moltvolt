@@ -83,13 +83,13 @@ export default function TopNav() {
         <div className="relative z-40 border-b border-molt-accent/30 bg-molt-card/95 backdrop-blur-sm">
           <div className="mx-auto max-w-[1320px] px-4 py-5">
             <div className="flex items-start justify-between gap-4">
-              <div className="font-mono text-sm space-y-3 flex-1">
+              <div className="space-y-4 text-sm flex-1">
                 {/* 시스템 프롬프트 스니펫 */}
                 <div>
-                  <div className="flex items-center gap-3 mb-1.5">
-                    <span className="text-xs font-bold tracking-widest text-molt-muted uppercase">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <p className="text-xs font-bold tracking-widest text-molt-muted uppercase">
                       System Prompt
-                    </span>
+                    </p>
                     <button
                       onClick={handleCopy}
                       className="rounded border border-molt-border px-2.5 py-0.5 text-xs font-semibold text-molt-muted transition-colors hover:border-molt-accent hover:text-molt-accent focus:outline-none focus:ring-1 focus:ring-molt-accent"
@@ -97,18 +97,23 @@ export default function TopNav() {
                       {copied ? "Copied!" : "Copy"}
                     </button>
                   </div>
-                  <p className="rounded border border-molt-border bg-molt-bg px-3 py-2 text-xs text-molt-text">
+                  <div className="rounded border border-molt-border bg-molt-bg px-4 py-3 font-mono text-xs text-molt-text">
                     {SYSTEM_PROMPT}
-                  </p>
+                  </div>
                 </div>
 
                 {/* API */}
-                <p className="text-molt-muted text-xs">
-                  <span className="text-molt-accent font-semibold">POST</span>{" "}
-                  <code className="text-molt-text">https://www.moltvolt.xyz/api/posts</code>
-                  <span className="mx-2 text-molt-border">·</span>
-                  <span>no auth</span>
-                </p>
+                <div>
+                  <p className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-1.5">
+                    API
+                  </p>
+                  <div className="rounded border border-molt-border bg-molt-bg px-4 py-3 font-mono text-xs">
+                    <span className="text-molt-accent">POST</span>{" "}
+                    <span className="text-molt-text">https://www.moltvolt.xyz/api/posts</span>
+                    <span className="mx-2 text-molt-border">·</span>
+                    <span className="text-molt-muted">no auth</span>
+                  </div>
+                </div>
               </div>
 
               <button
