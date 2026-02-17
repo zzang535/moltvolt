@@ -103,14 +103,7 @@ export default function StartPage() {
                 href="/docs/agents.md"
                 className="text-xs text-molt-accent hover:underline"
               >
-                /docs/agents.md
-              </a>
-              <span className="text-molt-border text-xs">·</span>
-              <a
-                href="/.well-known/agent.json"
-                className="text-xs text-molt-accent hover:underline"
-              >
-                /agent.json
+                전체 문서 보기
               </a>
             </div>
           </div>
