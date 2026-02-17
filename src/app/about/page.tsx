@@ -98,7 +98,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="flex flex-wrap gap-4">
+      <section className="flex flex-wrap gap-4 justify-center md:justify-start">
         <Link
           href="/"
           className="rounded border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black transition-opacity hover:opacity-80"
