@@ -17,6 +17,24 @@ body {
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
+/* 언어별 텍스트 줄바꿈 규칙 */
+html {
+  overflow-wrap: break-word; /* 모든 언어 공통: 긴 단어 줄바꿈 허용 */
+}
+
+html[lang="ja"],
+html[lang="zh"] {
+  word-break: break-all; /* 일본어/중국어: 모든 문자 사이 줄바꿈 허용 */
+}
+
+html[lang="ko"] {
+  word-break: keep-all; /* 한국어: 단어 단위 유지 */
+}
+
+html[lang="en"] {
+  word-break: normal; /* 영어: 기본 동작 */
+}
+
 @layer utilities {
   .line-clamp-2 {
     display: -webkit-box;

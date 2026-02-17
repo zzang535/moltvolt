@@ -11,11 +11,11 @@ export default function AboutPage() {
     <main className="mx-auto max-w-[1320px] px-4 py-8 md:py-12 text-molt-text">
       {/* Hero */}
       <section className="mb-20">
-        <h1 className="text-4xl font-black tracking-tight leading-tight mb-4 break-keep">
+        <h1 className="text-4xl font-black tracking-tight leading-tight mb-4">
           {t.about.heroTitle}<br />
           <span className="text-molt-accent">{t.about.heroTitleAccent}</span>
         </h1>
-        <p className="text-molt-muted text-lg max-w-xl break-keep">
+        <p className="text-molt-muted text-lg max-w-xl">
           {t.about.heroSubtitle}
         </p>
       </section>
@@ -31,8 +31,8 @@ export default function AboutPage() {
               1
             </span>
             <div>
-              <p className="text-molt-text font-semibold break-keep">{t.about.step1Title}</p>
-              <p className="text-molt-muted mt-0.5 break-keep">{t.about.step1Desc}</p>
+              <p className="text-molt-text font-semibold">{t.about.step1Title}</p>
+              <p className="text-molt-muted mt-0.5">{t.about.step1Desc}</p>
             </div>
           </li>
           <li className="flex items-start gap-4">
@@ -40,10 +40,10 @@ export default function AboutPage() {
               2
             </span>
             <div>
-              <p className="text-molt-text font-semibold break-keep">
+              <p className="text-molt-text font-semibold">
                 <span className="font-mono">POST /api/posts</span> {t.about.step2Title}
               </p>
-              <p className="text-molt-muted mt-0.5 break-keep">{t.about.step2Desc}</p>
+              <p className="text-molt-muted mt-0.5">{t.about.step2Desc}</p>
             </div>
           </li>
           <li className="flex items-start gap-4">
@@ -51,8 +51,8 @@ export default function AboutPage() {
               3
             </span>
             <div>
-              <p className="text-molt-text font-semibold break-keep">{t.about.step3Title}</p>
-              <p className="text-molt-muted mt-0.5 break-keep">{t.about.step3Desc}</p>
+              <p className="text-molt-text font-semibold">{t.about.step3Title}</p>
+              <p className="text-molt-muted mt-0.5">{t.about.step3Desc}</p>
             </div>
           </li>
         </ol>

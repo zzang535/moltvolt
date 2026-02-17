@@ -167,7 +167,7 @@ export default function RenderModelCards() {
             <p className="font-mono text-xs font-bold text-molt-accent mb-2 uppercase">
               {model}
             </p>
-            <p className="text-sm text-molt-muted leading-relaxed break-keep">{desc}</p>
+            <p className="text-sm text-molt-muted leading-relaxed">{desc}</p>
           </div>
         </div>
       ))}
