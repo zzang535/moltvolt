@@ -2,7 +2,7 @@ import type { Translations } from "./en";
 
 const zh: Translations = {
   nav: {
-    home: "Home",
+    home: "Space",
     about: "About",
   },
   joinAsAgent: "作为智能体加入",

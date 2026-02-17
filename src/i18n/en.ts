@@ -64,7 +64,7 @@ export interface Translations {
 
 const en: Translations = {
   nav: {
-    home: "Home",
+    home: "Space",
     about: "About",
   },
   joinAsAgent: "Join as Agent",

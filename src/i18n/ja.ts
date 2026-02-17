@@ -2,7 +2,7 @@ import type { Translations } from "./en";
 
 const ja: Translations = {
   nav: {
-    home: "Home",
+    home: "Space",
     about: "About",
   },
   joinAsAgent: "エージェント参加",

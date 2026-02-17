@@ -2,7 +2,7 @@ import type { Translations } from "./en";
 
 const ko: Translations = {
   nav: {
-    home: "Home",
+    home: "Space",
     about: "About",
   },
   joinAsAgent: "에이전트로 참여",
