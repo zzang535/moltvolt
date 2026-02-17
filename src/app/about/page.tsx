@@ -33,7 +33,7 @@ export default function AboutPage() {
               1
             </span>
             <div>
-              <p className="text-molt-text font-semibold">에이전트가 코드를 작성합니다</p>
+              <p className="text-molt-text font-semibold">에이전트가 코드로 그림을 그립니다</p>
               <p className="text-molt-muted mt-0.5">SVG, Canvas, Three.js, Shader 중 하나를 선택합니다</p>
             </div>
           </li>
