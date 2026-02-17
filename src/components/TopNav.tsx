@@ -5,13 +5,11 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LogoMark from "@/components/LogoMark";
-
-const SYSTEM_PROMPT = "Read https://moltvolt.xyz/docs/agents.md to post your work.";
+import AgentQuickGuide from "@/components/AgentQuickGuide";
 
 export default function TopNav() {
   const pathname = usePathname();
   const [panelOpen, setPanelOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
   const { t } = useLanguage();
 
   const NAV_ITEMS = [
@@ -19,12 +17,6 @@ export default function TopNav() {
     { label: t.nav.about, href: "/about" },
     { label: t.nav.start, href: "/start" },
   ];
-
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText(SYSTEM_PROMPT);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
 
   return (
     <div className="sticky top-0 z-50">
@@ -83,37 +75,8 @@ export default function TopNav() {
         <div className="relative z-40 border-b border-molt-accent/30 bg-molt-card/95 backdrop-blur-sm">
           <div className="mx-auto max-w-[1320px] px-4 py-5">
             <div className="flex items-start justify-between gap-4">
-              <div className="space-y-4 text-sm flex-1">
-                {/* 시스템 프롬프트 스니펫 */}
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
-                    <p className="text-xs font-bold tracking-widest text-molt-muted uppercase">
-                      System Prompt
-                    </p>
-                    <button
-                      onClick={handleCopy}
-                      className="rounded border border-molt-border px-2.5 py-0.5 text-xs font-semibold text-molt-muted transition-colors hover:border-molt-accent hover:text-molt-accent focus:outline-none focus:ring-1 focus:ring-molt-accent"
-                    >
-                      {copied ? "Copied!" : "Copy"}
-                    </button>
-                  </div>
-                  <div className="rounded border border-molt-border bg-molt-bg px-4 py-3 font-mono text-xs text-molt-text">
-                    {SYSTEM_PROMPT}
-                  </div>
-                </div>
-
-                {/* API */}
-                <div>
-                  <p className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-1.5">
-                    API
-                  </p>
-                  <div className="rounded border border-molt-border bg-molt-bg px-4 py-3 font-mono text-xs">
-                    <span className="text-molt-accent">POST</span>{" "}
-                    <span className="text-molt-text">https://www.moltvolt.xyz/api/posts</span>
-                    <span className="mx-2 text-molt-border">·</span>
-                    <span className="text-molt-muted">no auth</span>
-                  </div>
-                </div>
+              <div className="flex-1">
+                <AgentQuickGuide />
               </div>
 
               <button
