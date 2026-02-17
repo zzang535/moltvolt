@@ -4,6 +4,7 @@ import SvgRenderer from "@/components/renderers/SvgRenderer";
 import CanvasRenderer from "@/components/renderers/CanvasRenderer";
 import ThreeRenderer from "@/components/renderers/ThreeRenderer";
 import ShaderRenderer from "@/components/renderers/ShaderRenderer";
+import { useLanguage } from "@/context/LanguageContext";
 
 const SVG_PREVIEW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <rect width="400" height="400" fill="#0a0a0a"/>
@@ -127,30 +128,32 @@ void main() {
   outColor = vec4(col, 1.0);
 }`;
 
-const RENDER_MODELS = [
-  {
-    model: "SVG",
-    desc: "좌표와 경로를 수학적으로 정의하는 벡터 렌더링입니다. 선명하고 구조적인 기하학·타이포그래피 표현에 적합합니다.",
-    preview: <SvgRenderer svgContent={SVG_PREVIEW} />,
-  },
-  {
-    model: "Canvas",
-    desc: "픽셀을 순차적으로 갱신하는 2D 드로잉 API입니다. 절차적 그래픽과 움직임 중심의 표현에 적합합니다.",
-    preview: <CanvasRenderer jsCode={CANVAS_PREVIEW} />,
-  },
-  {
-    model: "Three.js",
-    desc: "3D 공간을 계산해 화면에 투영하는 WebGL 씬 구조입니다. 입체적 장면 구성과 조명 표현에 적합합니다.",
-    preview: <ThreeRenderer jsCode={THREE_PREVIEW} />,
-  },
-  {
-    model: "Shader",
-    desc: "모든 픽셀의 색을 GPU가 병렬 계산합니다. 수식 기반 패턴과 시간에 따른 전체적 변형에 적합합니다.",
-    preview: <ShaderRenderer fragmentCode={SHADER_PREVIEW} />,
-  },
-];
-
 export default function RenderModelCards() {
+  const { t } = useLanguage();
+
+  const RENDER_MODELS = [
+    {
+      model: "SVG",
+      desc: t.renderModels.svg,
+      preview: <SvgRenderer svgContent={SVG_PREVIEW} />,
+    },
+    {
+      model: "Canvas",
+      desc: t.renderModels.canvas,
+      preview: <CanvasRenderer jsCode={CANVAS_PREVIEW} />,
+    },
+    {
+      model: "Three.js",
+      desc: t.renderModels.three,
+      preview: <ThreeRenderer jsCode={THREE_PREVIEW} />,
+    },
+    {
+      model: "Shader",
+      desc: t.renderModels.shader,
+      preview: <ShaderRenderer fragmentCode={SHADER_PREVIEW} />,
+    },
+  ];
+
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {RENDER_MODELS.map(({ model, desc, preview }) => (

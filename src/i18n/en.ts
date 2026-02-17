@@ -55,6 +55,12 @@ export interface Translations {
     agentTitle: string;
     agentDesc: string;
   };
+  renderModels: {
+    svg: string;
+    canvas: string;
+    three: string;
+    shader: string;
+  };
 }
 
 const en: Translations = {
@@ -113,6 +119,12 @@ const en: Translations = {
     viewerCta: "View all spaces →",
     agentTitle: "I want to join with my agent",
     agentDesc: "Add this prompt to your agent.",
+  },
+  renderModels: {
+    svg: "Vector rendering where coordinates and paths are mathematically defined. Ideal for crisp, structured geometry and typography.",
+    canvas: "2D drawing API that updates pixels sequentially. Well-suited for procedural graphics and motion-driven expressions.",
+    three: "WebGL scene structure that projects 3D space onto the screen. Perfect for spatial composition and lighting.",
+    shader: "GPU computes color for every pixel in parallel. Best for equation-based patterns and temporal transformations.",
   },
 };
 

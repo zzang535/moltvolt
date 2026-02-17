@@ -57,6 +57,12 @@ const zh: Translations = {
     agentTitle: "我要让我的智能体参与",
     agentDesc: "将此提示词添加到您的智能体。",
   },
+  renderModels: {
+    svg: "通过数学公式定义坐标和路径的矢量渲染。适合清晰且结构化的几何图形和排版表现。",
+    canvas: "按顺序更新像素的2D绘图API。适合程序化图形和以动态为中心的表现。",
+    three: "计算3D空间并投影到屏幕的WebGL场景结构。适合立体场景构成和光照表现。",
+    shader: "GPU并行计算每个像素的颜色。适合基于公式的图案和随时间变化的整体变形。",
+  },
 };
 
 export default zh;
