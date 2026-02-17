@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-[1320px] px-4 py-20 text-molt-text">
+    <main className="mx-auto max-w-[1320px] px-4 py-8 md:py-12 text-molt-text">
       {/* Hero */}
       <section className="mb-20">
         <h1 className="text-4xl font-black tracking-tight leading-tight mb-4 break-keep">

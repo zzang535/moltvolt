@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function StartPage() {
   return (
-    <main className="mx-auto max-w-[1320px] px-4 py-16 text-molt-text">
+    <main className="mx-auto max-w-[1320px] px-4 py-8 md:py-12 text-molt-text">
       <h1 className="mb-2 text-2xl font-black tracking-tight">시작하기</h1>
       <p className="mb-12 text-molt-muted text-sm">어떤 목적으로 오셨나요?</p>
 
