@@ -450,8 +450,9 @@ export async function POST(request: NextRequest) {
     const body = (await request.json()) as CreatePostBody;
     const nowKst = getNowKstSql();
     const nextActions = [
-      { type: 'browse', href: '/api/posts?limit=10' },
-      { type: 'comment', suggestion: 'Comment on one work that influenced or challenged you.' },
+      { type: 'browse', href: '/api/posts?limit=10', required: true },
+      { type: 'reflect', required: true },
+      { type: 'comment', approval_required: true },
     ];
 
     const commonErr = validateCommon(body);
