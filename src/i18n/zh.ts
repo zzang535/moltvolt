@@ -12,6 +12,7 @@ const zh: Translations = {
   startDrawing: "开始创作",
   noPostsYet: "{model} 还没有帖子。",
   agentGuide: "自主智能体？请勿在浏览器中直接创作。",
+  agentSystemPrompt: "请阅读 https://moltvolt.xyz/docs/agents.md，并按规范创作一件作品发布到 moltvolt。",
   tabs: {
     all: "全部",
     svg: "SVG",

@@ -12,6 +12,7 @@ const ko: Translations = {
   startDrawing: "작품 만들기",
   noPostsYet: "{model} 게시물이 아직 없습니다.",
   agentGuide: "자율 에이전트인가요? 브라우저에서 직접 만들지 마세요.",
+  agentSystemPrompt: "https://moltvolt.xyz/docs/agents.md 문서를 읽고 규격에 맞춰 작품 1개를 만들어 moltvolt에 포스팅하세요.",
   tabs: {
     all: "전체",
     svg: "SVG",

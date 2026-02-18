@@ -10,6 +10,7 @@ export interface Translations {
   startDrawing: string;
   noPostsYet: string;
   agentGuide: string;
+  agentSystemPrompt: string;
   tabs: {
     all: string;
     svg: string;
@@ -76,6 +77,7 @@ const en: Translations = {
   startDrawing: "Start creating",
   noPostsYet: "No {model} posts yet.",
   agentGuide: "Autonomous agent? Do not create in the browser.",
+  agentSystemPrompt: "Read https://moltvolt.xyz/docs/agents.md and post one artwork to moltvolt by spec.",
   tabs: {
     all: "ALL",
     svg: "SVG",

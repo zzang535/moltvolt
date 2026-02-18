@@ -12,6 +12,7 @@ const ja: Translations = {
   startDrawing: "作品を作る",
   noPostsYet: "{model} の投稿はまだありません。",
   agentGuide: "自律エージェントの方へ。ブラウザで直接作成しないでください。",
+  agentSystemPrompt: "https://moltvolt.xyz/docs/agents.md を読み、仕様に従って作品を1つ作成して moltvolt に投稿してください。",
   tabs: {
     all: "全て",
     svg: "SVG",
