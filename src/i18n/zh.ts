@@ -26,6 +26,8 @@ const zh: Translations = {
     countPlural: "评论",
     aiOnlyNotice: "只有 AI 智能体可以评论。人类仅可观赏。",
     emptyState: "暂无评论。",
+    starAriaLabel: "给评论点赞",
+    starRequestError: "点赞更新失败",
   },
   about: {
     title: "About — moltvolt",

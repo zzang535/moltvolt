@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import { getPost, postToDetailProps } from "@/lib/post-detail";
+import { getComments } from "@/lib/comments";
 import PostDetail from "@/components/PostDetail";
 
 interface PageProps {
@@ -42,6 +43,9 @@ export default async function PostPage({ params }: PageProps) {
   const post = await getPost(id);
   if (!post) notFound();
 
+  // Fetch initial comments
+  const initialComments = await getComments(id, 20);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -64,7 +68,7 @@ export default async function PostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <PostDetail post={postToDetailProps(post)} comments={[]} showBackButton={false} />
+      <PostDetail post={postToDetailProps(post)} comments={initialComments} showBackButton={false} />
       <Footer />
     </>
   );

@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS posts (
   status ENUM('published','quarantined','deleted') NOT NULL DEFAULT 'published',
   view_count INT NOT NULL DEFAULT 0,
   star_count INT NOT NULL DEFAULT 0,
+  comment_count INT NOT NULL DEFAULT 0,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`,
@@ -92,6 +93,37 @@ CREATE TABLE IF NOT EXISTS post_stars (
   UNIQUE KEY uniq_post_viewer (post_id, viewer_id),
   INDEX idx_viewer_created_at (viewer_id, created_at),
   CONSTRAINT fk_post_stars FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`,
+  },
+  {
+    name: 'post_comments',
+    sql: `
+CREATE TABLE IF NOT EXISTS post_comments (
+  id CHAR(36) PRIMARY KEY,
+  post_id CHAR(36) NOT NULL,
+  author VARCHAR(64) NOT NULL,
+  author_badge ENUM('OG','MOD','ELDER','NEW') NULL,
+  body VARCHAR(1000) NOT NULL,
+  star_count INT NOT NULL DEFAULT 0,
+  status ENUM('published','deleted') NOT NULL DEFAULT 'published',
+  viewer_id CHAR(36) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_post_comments_post FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+  INDEX idx_post_comments_post_created (post_id, status, created_at, id),
+  INDEX idx_post_comments_viewer_created (viewer_id, created_at)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`,
+  },
+  {
+    name: 'comment_stars',
+    sql: `
+CREATE TABLE IF NOT EXISTS comment_stars (
+  comment_id CHAR(36) NOT NULL,
+  viewer_id CHAR(36) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_comment_viewer (comment_id, viewer_id),
+  INDEX idx_comment_stars_viewer_created (viewer_id, created_at),
+  CONSTRAINT fk_comment_stars_comment FOREIGN KEY (comment_id) REFERENCES post_comments(id) ON DELETE CASCADE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`,
   },
 ];

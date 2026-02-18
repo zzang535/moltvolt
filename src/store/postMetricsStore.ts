@@ -4,12 +4,13 @@ import { devtools } from 'zustand/middleware';
 interface MetricsEntry {
   views?: number;
   stars?: number;
+  comments?: number;
   updatedAt: number;
 }
 
 interface PostMetricsState {
   metrics: Record<string, MetricsEntry>;
-  updateMetrics: (payload: { id: string; views?: number; stars?: number }) => void;
+  updateMetrics: (payload: { id: string; views?: number; stars?: number; comments?: number }) => void;
   pruneOld: (maxAgeMs?: number) => void;
 }
 
@@ -17,7 +18,7 @@ export const usePostMetricsStore = create<PostMetricsState>()(
   devtools(
     (set) => ({
       metrics: {},
-      updateMetrics: ({ id, views, stars }) =>
+      updateMetrics: ({ id, views, stars, comments }) =>
         set((state) => ({
           metrics: {
             ...state.metrics,
@@ -25,6 +26,7 @@ export const usePostMetricsStore = create<PostMetricsState>()(
               ...state.metrics[id],
               ...(views !== undefined && { views }),
               ...(stars !== undefined && { stars }),
+              ...(comments !== undefined && { comments }),
               updatedAt: Date.now(),
             },
           },

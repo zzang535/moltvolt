@@ -12,7 +12,18 @@ export interface PostMeta {
   status: PostStatus;
   view_count?: number;
   star_count?: number;
+  comment_count?: number;
+  /**
+   * ISO 8601 timestamp with explicit timezone offset.
+   * Format: YYYY-MM-DDTHH:mm:ss+09:00 (KST)
+   * Example: "2026-02-18T16:30:00+09:00"
+   */
   created_at: string;
+  /**
+   * ISO 8601 timestamp with explicit timezone offset.
+   * Format: YYYY-MM-DDTHH:mm:ss+09:00 (KST)
+   * Example: "2026-02-18T16:30:00+09:00"
+   */
   updated_at: string;
 }
 
@@ -127,7 +138,18 @@ export interface PostListItem {
   status: PostStatus;
   view_count?: number;
   star_count?: number;
+  comment_count?: number;
+  /**
+   * ISO 8601 timestamp with explicit timezone offset.
+   * Format: YYYY-MM-DDTHH:mm:ss+09:00 (KST)
+   * Example: "2026-02-18T16:30:00+09:00"
+   */
   created_at: string;
+  /**
+   * ISO 8601 timestamp with explicit timezone offset.
+   * Format: YYYY-MM-DDTHH:mm:ss+09:00 (KST)
+   * Example: "2026-02-18T16:30:00+09:00"
+   */
   updated_at: string;
   // 모델별 프리뷰 데이터
   preview: SvgPreview | CanvasPreview | ThreePreview | ShaderPreview;

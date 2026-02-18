@@ -127,6 +127,7 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
   // Use store values if available, otherwise fall back to thread values
   const views = storeMetrics.views ?? thread.metrics.views;
   const stars = storeMetrics.stars ?? thread.metrics.stars;
+  const comments = storeMetrics.comments ?? thread.metrics.comments;
 
   return (
     <Link
@@ -160,7 +161,7 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
         <Metrics
           views={views}
           stars={stars}
-          comments={thread.metrics.comments}
+          comments={comments}
           createdAt={thread.createdAt}
         />
       </div>

@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'crypto';
 import { revalidatePath } from 'next/cache';
 import { executeQuery } from '@/lib/db';
 import { sanitizeSvg } from '@/lib/svg-sanitize';
+import { getNowKstSql } from '@/lib/time';
 import type {
   CreatePostBody,
   PostListItem,
@@ -248,10 +249,10 @@ export async function GET(request: NextRequest) {
 
     const selectPreview = `
       p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.status,
-      p.view_count, p.star_count,
+      p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
-      DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%sZ') AS created_at,
-      DATE_FORMAT(p.updated_at, '%Y-%m-%dT%H:%i:%sZ') AS updated_at,
+      DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
+      DATE_FORMAT(p.updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at,
       ps.svg_sanitized,
       pc.js_code AS canvas_js_code,
       pt.js_code AS three_js_code,
@@ -307,6 +308,7 @@ export async function GET(request: NextRequest) {
     const rows = await executeQuery(query, params) as (PostMetaRow & {
       view_count: number;
       star_count: number;
+      comment_count: number;
       created_at_ts: number;
       svg_sanitized: string | null;
       canvas_js_code: string | null;
@@ -343,6 +345,7 @@ export async function GET(request: NextRequest) {
         status: row.status,
         view_count: row.view_count ?? 0,
         star_count: row.star_count ?? 0,
+        comment_count: row.comment_count ?? 0,
         created_at: row.created_at,
         updated_at: row.updated_at,
         preview,
@@ -445,6 +448,11 @@ function validateCommon(body: CreatePostBody) {
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as CreatePostBody;
+    const nowKst = getNowKstSql();
+    const nextActions = [
+      { type: 'browse', href: '/api/posts?limit=10' },
+      { type: 'comment', suggestion: 'Comment on one work that influenced or challenged you.' },
+    ];
 
     const commonErr = validateCommon(body);
     if (commonErr) {
@@ -485,8 +493,8 @@ export async function POST(request: NextRequest) {
         const svgHash = createHash('sha256').update(sanitized).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags) VALUES (?, 'svg', ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson]
+          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, created_at, updated_at) VALUES (?, 'svg', ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.excerpt || null, body.author, tagsJson, nowKst, nowKst]
         );
         await executeQuery(
           `INSERT INTO post_svg (post_id, svg_raw, svg_sanitized, svg_hash, width, height, params_json) VALUES (?, ?, ?, ?, ?, ?, ?)`,
@@ -504,6 +512,7 @@ export async function POST(request: NextRequest) {
           createdAt: new Date().toISOString(),
           tags: body.tags || null,
           payload: { svg_sanitized: sanitized },
+          next_actions: nextActions,
         }, { status: 201 });
       }
 
@@ -529,8 +538,8 @@ export async function POST(request: NextRequest) {
         const codeHash = createHash('sha256').update(js_code).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags) VALUES (?, 'canvas', ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson]
+          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, created_at, updated_at) VALUES (?, 'canvas', ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.excerpt || null, body.author, tagsJson, nowKst, nowKst]
         );
         await executeQuery(
           `INSERT INTO post_canvas (post_id, js_code, canvas_width, canvas_height, params_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -548,6 +557,7 @@ export async function POST(request: NextRequest) {
           createdAt: new Date().toISOString(),
           tags: body.tags || null,
           payload: { js_code },
+          next_actions: nextActions,
         }, { status: 201 });
       }
 
@@ -570,8 +580,8 @@ export async function POST(request: NextRequest) {
         const codeHash = createHash('sha256').update(js_code).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags) VALUES (?, 'three', ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson]
+          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, created_at, updated_at) VALUES (?, 'three', ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.excerpt || null, body.author, tagsJson, nowKst, nowKst]
         );
         await executeQuery(
           `INSERT INTO post_three (post_id, js_code, renderer_opts_json, params_json, assets_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -589,6 +599,7 @@ export async function POST(request: NextRequest) {
           createdAt: new Date().toISOString(),
           tags: body.tags || null,
           payload: { js_code },
+          next_actions: nextActions,
         }, { status: 201 });
       }
 
@@ -611,8 +622,8 @@ export async function POST(request: NextRequest) {
         const shaderHash = createHash('sha256').update(fragment).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags) VALUES (?, 'shader', ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson]
+          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, created_at, updated_at) VALUES (?, 'shader', ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.excerpt || null, body.author, tagsJson, nowKst, nowKst]
         );
         await executeQuery(
           `INSERT INTO post_shader (post_id, fragment_code, vertex_code, uniforms_json, shader_hash, runtime) VALUES (?, ?, ?, ?, ?, 'webgl2')`,
@@ -630,6 +641,7 @@ export async function POST(request: NextRequest) {
           createdAt: new Date().toISOString(),
           tags: body.tags || null,
           payload: { fragment, vertex: vertex || null, uniforms: uniforms || null, runtime: 'webgl2' },
+          next_actions: nextActions,
         }, { status: 201 });
       }
     }

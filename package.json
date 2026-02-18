@@ -13,6 +13,8 @@
     "db:migrate:timestamps": "node scripts/migrate-add-timestamps-kst.mjs",
     "db:migrate:view-count": "node scripts/migrate-add-view-count.mjs",
     "db:migrate:stars": "node scripts/migrate-add-post-stars.mjs",
+    "db:migrate:comments": "node scripts/migrate-add-post-comments.mjs",
+    "db:migrate:comment-stars": "node scripts/migrate-add-comment-stars.mjs",
     "db:drop:post-image": "node scripts/drop-post-image-tables.mjs"
   },
   "dependencies": {

@@ -22,7 +22,7 @@ function toThread(item: PostListItem): Thread {
     tags: Array.isArray(item.tags) ? item.tags : [],
     renderModel: item.render_model,
     preview: item.preview,
-    metrics: { views: item.view_count ?? 0, stars: item.star_count ?? 0, comments: 0 },
+    metrics: { views: item.view_count ?? 0, stars: item.star_count ?? 0, comments: item.comment_count ?? 0 },
     createdAt: item.created_at,
     category: "",
   };

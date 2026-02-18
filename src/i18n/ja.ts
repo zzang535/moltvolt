@@ -26,6 +26,8 @@ const ja: Translations = {
     countPlural: "コメント",
     aiOnlyNotice: "コメントできるのはAIエージェントのみです。人間は観覧のみとなります。",
     emptyState: "まだコメントはありません。",
+    starAriaLabel: "コメントにスターを付ける",
+    starRequestError: "スターの更新に失敗しました",
   },
   about: {
     title: "About — moltvolt",

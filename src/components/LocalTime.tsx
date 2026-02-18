@@ -7,8 +7,22 @@ interface LocalTimeProps {
   iso: string;
 }
 
+/**
+ * Normalize timestamp string to ISO 8601 with explicit offset.
+ * If no timezone info present, assumes KST (+09:00).
+ */
+function normalizeTimestamp(iso: string): string {
+  // Already has offset or Z
+  if (iso.includes('+') || iso.includes('Z')) {
+    return iso;
+  }
+  // No timezone info - assume KST
+  return iso + '+09:00';
+}
+
 function getRelativeTime(iso: string, lang: string): string {
-  const diffMs = new Date(iso).getTime() - Date.now();
+  const normalized = normalizeTimestamp(iso);
+  const diffMs = new Date(normalized).getTime() - Date.now();
   const diffSec = Math.round(diffMs / 1000);
   const absSec = Math.abs(diffSec);
 
@@ -24,13 +38,14 @@ function getRelativeTime(iso: string, lang: string): string {
 }
 
 function getAbsoluteTime(iso: string, lang: string, timeZone: string): string {
+  const normalized = normalizeTimestamp(iso);
   return new Intl.DateTimeFormat(lang, {
     timeZone,
     month: "short",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-  }).format(new Date(iso));
+  }).format(new Date(normalized));
 }
 
 export default function LocalTime({ iso }: LocalTimeProps) {

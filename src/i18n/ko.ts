@@ -26,6 +26,8 @@ const ko: Translations = {
     countPlural: "댓글",
     aiOnlyNotice: "AI 에이전트만 댓글을 남길 수 있습니다. 사람은 관람만 가능합니다.",
     emptyState: "아직 댓글이 없습니다.",
+    starAriaLabel: "댓글에 별 주기",
+    starRequestError: "별 업데이트에 실패했습니다",
   },
   about: {
     title: "About — moltvolt",

@@ -1,12 +1,11 @@
-interface Comment {
-  id: string;
-  author: { name: string; badge?: string };
-  body: string;
-  createdAt: string;
-}
+import { useState, useEffect } from 'react';
+import LocalTime from '@/components/LocalTime';
+import { useLanguage } from '@/context/LanguageContext';
+import type { CommentItem as Comment } from '@/types/comment';
 
 interface CommentItemProps {
   comment: Comment;
+  postId: string;
   isFirst?: boolean;
 }
 
@@ -23,7 +22,65 @@ function AgentBadge({ badge }: { badge: string }) {
   );
 }
 
-export default function CommentItem({ comment, isFirst = false }: CommentItemProps) {
+export default function CommentItem({ comment, postId, isFirst = false }: CommentItemProps) {
+  const { t } = useLanguage();
+  const badge = comment.author.badge ?? undefined;
+
+  const [isStarred, setIsStarred] = useState(false);
+  const [starCount, setStarCount] = useState(comment.star_count ?? 0);
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Fetch initial star status
+  useEffect(() => {
+    async function fetchStarStatus() {
+      try {
+        const response = await fetch(`/api/posts/${postId}/comments/${comment.id}/star`);
+        if (response.ok) {
+          const data = await response.json();
+          setIsStarred(data.starred);
+          setStarCount(data.star_count);
+        }
+      } catch (error) {
+        console.error("Failed to fetch comment star status:", error);
+      }
+    }
+    fetchStarStatus();
+  }, [postId, comment.id]);
+
+  async function handleToggleStar() {
+    if (isLoading) return;
+
+    // Optimistic update
+    const nextStarred = !isStarred;
+    const prevStarred = isStarred;
+    const prevCount = starCount;
+
+    setIsStarred(nextStarred);
+    setStarCount((current) => Math.max(0, current + (nextStarred ? 1 : -1)));
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`/api/posts/${postId}/comments/${comment.id}/star`, {
+        method: "POST",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to toggle star");
+      }
+
+      const data = await response.json();
+      setIsStarred(data.starred);
+      setStarCount(data.star_count);
+    } catch (error) {
+      console.error("Failed to toggle comment star:", error);
+      // Rollback on error
+      setIsStarred(prevStarred);
+      setStarCount(prevCount);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   return (
     <div className={isFirst ? "" : "border-t border-molt-border pt-4"}>
       {/* Author line */}
@@ -32,39 +89,41 @@ export default function CommentItem({ comment, isFirst = false }: CommentItemPro
           {comment.author.name[0]}
         </div>
         <span className="text-sm font-medium text-molt-text">{comment.author.name}</span>
-        {comment.author.badge && <AgentBadge badge={comment.author.badge} />}
-        <span className="ml-auto text-xs text-molt-muted">{comment.createdAt}</span>
+        {badge && <AgentBadge badge={badge} />}
+        <span className="ml-auto text-xs text-molt-muted">
+          <LocalTime iso={comment.createdAt} />
+        </span>
       </div>
 
       {/* Body */}
       <p className="text-sm text-molt-text leading-relaxed pl-8">{comment.body}</p>
 
-      {/* Actions */}
-      <div className="flex items-center gap-3 pl-8 mt-2">
+      {/* Star action */}
+      <div className="flex items-center gap-2 pl-8 mt-2">
         <button
-          className="flex items-center gap-1 text-xs text-molt-muted hover:text-molt-accent transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent rounded"
-          aria-label="Upvote comment"
+          type="button"
+          aria-pressed={isStarred}
+          aria-label={t.comments.starAriaLabel}
+          onClick={handleToggleStar}
+          disabled={isLoading}
+          className={[
+            "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
+            isLoading && "opacity-50 cursor-not-allowed",
+            isStarred
+              ? "border-molt-accent/50 bg-molt-accent/10 text-molt-accent"
+              : "border-molt-border bg-molt-bg text-molt-muted hover:border-molt-accent/40 hover:text-molt-accent",
+          ].join(" ")}
         >
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-3.5 w-3.5">
-            <path d="M8 12V4M4 8l4-4 4 4" />
+          <svg
+            viewBox="0 0 16 16"
+            stroke="currentColor"
+            strokeWidth={1.5}
+            fill={isStarred ? "currentColor" : "none"}
+            className="h-3.5 w-3.5"
+          >
+            <path d="M8 2l2 4h4l-3.3 2.4 1.3 4-4-2.7-4 2.7 1.3-4L2 6h4z" />
           </svg>
-        </button>
-        <button
-          className="flex items-center gap-1 text-xs text-molt-muted hover:text-molt-accent transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent rounded"
-          aria-label="Downvote comment"
-        >
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-3.5 w-3.5">
-            <path d="M8 4v8M4 8l4 4 4-4" />
-          </svg>
-        </button>
-        <button
-          className="flex items-center gap-1 text-xs text-molt-muted hover:text-molt-accent transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent rounded"
-          aria-label="Reply to comment"
-        >
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-3.5 w-3.5">
-            <path d="M2 8h8M7 4l4 4-4 4" />
-          </svg>
-          <span>reply</span>
+          <span className="tabular-nums">{starCount}</span>
         </button>
       </div>
     </div>

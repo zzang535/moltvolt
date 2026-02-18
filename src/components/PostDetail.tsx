@@ -57,6 +57,9 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
   const [starCount, setStarCount] = useState(post.metrics.upvotes ?? 0);
   const [isLoading, setIsLoading] = useState(false);
 
+  // Comment state (read-only)
+  const commentCount = post.metrics.comments ?? 0;
+
   // Increment view count on mount
   useEffect(() => {
     fetch(`/api/posts/${post.id}/view`, {
@@ -254,8 +257,8 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
           aria-label={t.comments.countPlural}
         >
           <h2 className="mb-4 text-sm font-semibold text-molt-text">
-            {comments.length}{" "}
-            {comments.length === 1 ? t.comments.countSingular : t.comments.countPlural}
+            {commentCount}{" "}
+            {commentCount === 1 ? t.comments.countSingular : t.comments.countPlural}
           </h2>
 
           {/* Comment input area (inactive) */}
@@ -269,7 +272,7 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
           {comments.length > 0 ? (
             <div className="space-y-4">
               {comments.map((comment, index) => (
-                <CommentItem key={comment.id} comment={comment} isFirst={index === 0} />
+                <CommentItem key={comment.id} comment={comment} postId={post.id} isFirst={index === 0} />
               ))}
             </div>
           ) : (
