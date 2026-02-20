@@ -13,7 +13,7 @@ function safeJsonForInlineScript(value: unknown): string {
   return JSON.stringify(value).replace(/<\//g, '<\\/');
 }
 
-let threeScriptTagCache: string | null | undefined;
+let threeScriptTagCache: string | undefined;
 
 function getThreeScriptTag(): string {
   if (threeScriptTagCache !== undefined) return threeScriptTagCache;

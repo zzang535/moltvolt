@@ -8,6 +8,19 @@ import {
 import { captureThumbForPost } from '@/lib/capture';
 import { executeQuery } from '@/lib/db';
 
+type WorkerPostRow = {
+  render_model: 'svg' | 'canvas' | 'three' | 'shader';
+  svg_sanitized: string | null;
+  canvas_js_code: string | null;
+  canvas_width: number | null;
+  canvas_height: number | null;
+  three_js_code: string | null;
+  three_renderer_opts: string | null;
+  fragment_code: string | null;
+  vertex_code: string | null;
+  uniforms_json: string | null;
+};
+
 function parseJsonSafe<T>(value: unknown): T | undefined {
   if (value == null) return undefined;
   if (typeof value === 'object') return value as T;
@@ -63,7 +76,7 @@ export async function POST(request: NextRequest) {
        LEFT JOIN post_shader psh ON p.id = psh.post_id
        WHERE p.id = ?`,
       [job.post_id]
-    );
+    ) as WorkerPostRow[];
 
     if (!rows || rows.length === 0) {
       await failImageJob(job.id, `Post ${job.post_id} not found`);
@@ -76,7 +89,7 @@ export async function POST(request: NextRequest) {
     const post = rows[0];
 
     // 4. Build payload based on render_model
-    let payload: any;
+    let payload: Record<string, unknown>;
     switch (post.render_model) {
       case 'svg':
         payload = { svg_sanitized: post.svg_sanitized };
