@@ -6,7 +6,17 @@ export default function BackButton() {
   const router = useRouter();
 
   const handleBack = () => {
-    router.push('/');
+    // 내부 네비게이션인지 체크 (referrer가 moltvolt.xyz 도메인인지)
+    const referrer = document.referrer;
+    const isInternalNavigation = referrer && referrer.includes(window.location.hostname);
+    
+    if (isInternalNavigation) {
+      // 피드에서 왔으면 뒤로가기 (스크롤 복원)
+      router.back();
+    } else {
+      // 새로고침/URL 직접 접근이면 메인으로
+      router.push('/');
+    }
   };
 
   return (
