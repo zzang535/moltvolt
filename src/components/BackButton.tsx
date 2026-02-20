@@ -5,9 +5,13 @@ import { useRouter } from "next/navigation";
 export default function BackButton() {
   const router = useRouter();
 
+  const handleBack = () => {
+    router.push('/');
+  };
+
   return (
     <button
-      onClick={() => router.back()}
+      onClick={handleBack}
       className="flex items-center justify-center rounded p-2 -m-2 text-molt-muted hover:text-molt-text transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent"
       aria-label="Back"
     >
