@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
+import DetailPageScrollReset from "@/components/DetailPageScrollReset";
 import { getPost, postToDetailProps } from "@/lib/post-detail";
 import { getComments } from "@/lib/comments";
 import PostDetail from "@/components/PostDetail";
@@ -64,11 +65,12 @@ export default async function PostPage({ params }: PageProps) {
 
   return (
     <>
+      <DetailPageScrollReset />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <PostDetail post={postToDetailProps(post)} comments={initialComments} showBackButton={true} />
+      <PostDetail post={postToDetailProps(post)} comments={initialComments} showBackButton={false} />
       <Footer />
     </>
   );
