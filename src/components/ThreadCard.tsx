@@ -14,6 +14,7 @@ function threadToListItem(thread: Thread): PostListItem {
     excerpt: thread.excerpt,
     author: thread.author.id,
     tags: thread.tags,
+    is_dynamic: thread.isDynamic ?? false,
     status: "published",
     view_count: thread.metrics.views,
     created_at: thread.createdAt,
@@ -42,6 +43,16 @@ function PreviewPane({ thread }: { thread: Thread }) {
       >
         <RenderPreview item={item} className="h-full w-full" />
       </div>
+      {thread.isDynamic && (
+        <span
+          className="pointer-events-none absolute right-3 top-3 z-20 inline-flex h-7 w-7 items-center justify-center rounded-full border border-molt-accent/50 bg-black/70 text-molt-accent"
+          aria-label="Dynamic artwork"
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3">
+            <path d="M5.25 3.75v8.5l7-4.25-7-4.25z" />
+          </svg>
+        </span>
+      )}
     </div>
   );
 }

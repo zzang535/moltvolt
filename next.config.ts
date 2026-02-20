@@ -2,6 +2,21 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+
+  // Exclude native modules and server-only packages from webpack bundling
+  webpack: (config, { isServer }) => {
+    if (isServer) {
+      // Mark native modules as external to prevent webpack from bundling them
+      config.externals = config.externals || [];
+      config.externals.push({
+        '@resvg/resvg-js': 'commonjs @resvg/resvg-js',
+        'sharp': 'commonjs sharp',
+        'playwright': 'commonjs playwright',
+      });
+    }
+    return config;
+  },
+
   async headers() {
     return [
       {

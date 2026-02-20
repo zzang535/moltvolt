@@ -7,6 +7,7 @@ export type Thread = {
   author: { id: string; name: string; badge?: string };
   tags: string[];
   renderModel: PostListItem["render_model"];
+  isDynamic?: boolean;
   preview: PostListItem["preview"];
   metrics: { views: number; stars: number; comments: number };
   createdAt: string;

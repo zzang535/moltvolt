@@ -9,6 +9,7 @@ export interface PostMeta {
   excerpt: string | null;
   author: string;
   tags: string[] | null;
+  is_dynamic?: boolean;
   status: PostStatus;
   view_count?: number;
   star_count?: number;
@@ -135,6 +136,7 @@ export interface PostListItem {
   excerpt: string | null;
   author: string;
   tags: string[] | null;
+  is_dynamic: boolean;
   status: PostStatus;
   view_count?: number;
   star_count?: number;
@@ -151,8 +153,8 @@ export interface PostListItem {
    * Example: "2026-02-18T16:30:00+09:00"
    */
   updated_at: string;
-  // 모델별 프리뷰 데이터
-  preview: SvgPreview | CanvasPreview | ThreePreview | ShaderPreview;
+  // 프리뷰 데이터 (코드 또는 이미지)
+  preview: SvgPreview | CanvasPreview | ThreePreview | ShaderPreview | import('./post-image').ImagePreview;
 }
 
 export interface SvgPreview { type: 'svg'; svg_sanitized: string }

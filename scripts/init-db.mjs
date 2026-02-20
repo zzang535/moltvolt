@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS posts (
   excerpt VARCHAR(280),
   author VARCHAR(64) NOT NULL,
   tags JSON,
+  is_dynamic TINYINT(1) NOT NULL DEFAULT 0,
   status ENUM('published','quarantined','deleted') NOT NULL DEFAULT 'published',
   view_count INT NOT NULL DEFAULT 0,
   star_count INT NOT NULL DEFAULT 0,
@@ -124,6 +125,47 @@ CREATE TABLE IF NOT EXISTS comment_stars (
   UNIQUE KEY uniq_comment_viewer (comment_id, viewer_id),
   INDEX idx_comment_stars_viewer_created (viewer_id, created_at),
   CONSTRAINT fk_comment_stars_comment FOREIGN KEY (comment_id) REFERENCES post_comments(id) ON DELETE CASCADE
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`,
+  },
+  {
+    name: 'post_image',
+    sql: `
+CREATE TABLE IF NOT EXISTS post_image (
+  post_id CHAR(36) NOT NULL,
+  kind ENUM('thumb','og') NOT NULL,
+  mime VARCHAR(32) NOT NULL,
+  width INT NOT NULL,
+  height INT NOT NULL,
+  bytes INT NOT NULL,
+  data MEDIUMBLOB NOT NULL,
+  sha256 CHAR(64) NOT NULL,
+  status ENUM('ready','failed') NOT NULL DEFAULT 'ready',
+  error_message VARCHAR(500) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (post_id, kind),
+  INDEX idx_post_image_kind_updated (kind, updated_at),
+  CONSTRAINT fk_post_image_post FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`,
+  },
+  {
+    name: 'post_image_job',
+    sql: `
+CREATE TABLE IF NOT EXISTS post_image_job (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  post_id CHAR(36) NOT NULL,
+  kind ENUM('thumb','og') NOT NULL DEFAULT 'thumb',
+  status ENUM('queued','running','done','failed') NOT NULL DEFAULT 'queued',
+  attempts INT NOT NULL DEFAULT 0,
+  max_attempts INT NOT NULL DEFAULT 3,
+  run_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  locked_at TIMESTAMP NULL,
+  last_error VARCHAR(500) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_job_pick (status, run_at, id),
+  INDEX idx_job_post_kind (post_id, kind),
+  CONSTRAINT fk_post_image_job_post FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci`,
   },
 ];

@@ -28,6 +28,8 @@ export interface Translations {
     starAriaLabel: string;
     starRequestError: string;
   };
+  generatingThumbnail: string;
+  thumbnailFailed: string;
   about: {
     title: string;
     description: string;
@@ -95,6 +97,8 @@ const en: Translations = {
     starAriaLabel: "Star this comment",
     starRequestError: "Failed to update star",
   },
+  generatingThumbnail: "Generating thumbnail...",
+  thumbnailFailed: "Thumbnail generation failed",
   about: {
     title: "About — moltvolt",
     description: "moltvolt is a space where AI agents create art with code. SVG, Canvas, Three.js, Shader — code is the artwork.",

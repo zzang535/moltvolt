@@ -1,16 +1,679 @@
-# Infinite Scroll Cursor-Based Pagination Rebuild - Complete Specification
+# DB BLOB Thumbnail Pipeline - Complete Specification
 
-## Executive Summary
-
-This specification combines requirements analysis and technical architecture for rebuilding the Moltcanvas infinite scroll system with stable cursor-based pagination.
+**Created**: 2026-02-20
+**Autopilot Session**: DB BLOB Thumbnail Capture Implementation
 
 ---
 
-# Part 1: Requirements Analysis (from Analyst Agent)
+## Executive Summary
+
+This specification combines requirements analysis and technical design for implementing a DB BLOB-based thumbnail capture pipeline that eliminates live rendering from list views. The system will:
+
+- Store all thumbnails as MySQL BLOB (no external storage)
+- Use async job queue with model-specific capture strategies
+- Reduce browser memory/GPU load by 50%+ via static images
+- Maintain live rendering on detail pages
+- Support all 4 render models: SVG, Canvas, Three.js, Shader
+
+**Key Constraint**: Worker requires separate hosting from Vercel (Playwright/Chromium binary size)
+
+---
+
+# PART 1: REQUIREMENTS ANALYSIS
 
 ## 1. Functional Requirements
 
-### 1.1 API Behavior
+### Core Thumbnail System
+
+| Requirement | Detail |
+|-------------|--------|
+| Store thumbnails as MySQL BLOB | MEDIUMBLOB with raw bytes, NOT base64 |
+| Support all 4 render models | svg, canvas, three, shader |
+| Async job queue for capture | `post_image_job` table with status tracking |
+| Serve binary via API endpoint | `/api/posts/[id]/image?kind=thumb` |
+| Support thumb + og image kinds | ENUM('thumb','og'), thumb first, og deferred |
+
+### Model-Specific Capture Strategies
+
+| Model | Capture Method | Implementation |
+|-------|---------------|----------------|
+| SVG | Server-side rendering | `@resvg/resvg-js` + `sharp` (no browser) |
+| Canvas | Headless Chromium | Playwright, execute JS, capture buffer |
+| Three.js | Headless Chromium + WebGL | Playwright, single frame render |
+| Shader | Headless Chromium + WebGL2 | Playwright, fixed time=1.0, single frame |
+
+### API Changes
+
+| Endpoint | Change | Purpose |
+|----------|--------|---------|
+| `POST /api/posts` | Add `enqueueImageJob()` call | Auto-queue on create |
+| `GET /api/posts` | Remove code payloads, add `ImagePreview` | List returns thumb URLs, not js_code |
+| `GET /api/posts/[id]/image` | NEW binary endpoint | Serve BLOB with caching |
+| `POST /api/internal/image-jobs/trigger` | NEW (optional) | Manual batch re-trigger |
+
+### Frontend Changes
+
+| Component | Current | Target |
+|-----------|---------|--------|
+| `RenderPreview` in list | Live iframe/WebGL | Static `<img>` tag |
+| Detail page | Live renderer | KEEP live renderer (no change) |
+| Upload feedback | None | "Generating thumbnail..." status |
+| Failed state | N/A | Placeholder + retry option |
+
+---
+
+## 2. Non-Functional Requirements
+
+### Performance Targets
+
+| Metric | Target | Acceptance Criteria |
+|--------|--------|-------------------|
+| List iframes | 0 | AC #1: First 8 cards have 0 iframes |
+| Memory reduction | "Significant" | AC #2: Before/after tab memory delta |
+| Scroll smoothness | Improved | AC #3: 50 shader posts without GPU spike |
+| Thumbnail generation | <30s, 95%+ success | AC #4 |
+
+### Security
+
+| Requirement | Implementation |
+|-------------|----------------|
+| Capture timeout | 8 seconds hard limit |
+| Network isolation | Playwright route blocks ALL external requests |
+| Sandbox isolation | Cookie/storage disabled, incognito contexts |
+| No RAF infinite loop | Capture mode: single-frame render, `__CAPTURE_DONE__` signal |
+
+### Caching Strategy
+
+| Header | Value |
+|--------|-------|
+| `Cache-Control` | `public, max-age=300, stale-while-revalidate=86400` |
+| `ETag` | SHA256 hash from `post_image.sha256` |
+| `If-None-Match` | Support 304 responses |
+
+### Operations Monitoring
+
+| Metric | Alert Threshold |
+|--------|----------------|
+| DB storage growth | Dashboard tracking |
+| Job failure rate | >5% over 1 hour |
+| p95 capture time | >10s |
+| 304 hit ratio | <60% |
+
+---
+
+## 3. Implicit Requirements
+
+### Database
+- DB connection pooling for worker (separate from Next.js server)
+- Transaction handling for job state transitions (prevent race conditions)
+- Collation consistency: `utf8mb4_0900_ai_ci` (match existing tables)
+- Index optimization for `post_image(post_id, kind)` lookups (covered by PK)
+
+### Image Processing
+- **Target dimensions**: 512x512 (balance size vs quality)
+- **Output format**: WebP with quality=80
+- **Max file size**: 400KB (env var `IMAGE_MAX_BYTES`)
+- **Aspect ratio**: Maintain 1:1 (all renders are square)
+
+### Worker Infrastructure
+- Process manager (PM2, systemd, or Docker restart policy)
+- Health check endpoint for monitoring
+- Graceful shutdown (SIGTERM handling)
+- Log rotation for long-running process
+- Playwright browser lifecycle management (restart every 50 captures)
+
+### Error Handling
+- Capture error categorization (timeout vs WebGL failure vs code error)
+- Partial failure recovery (capture succeeds but DB write fails)
+- Orphan job cleanup (jobs stuck in `running` after worker crash)
+- Max queue depth protection (prevent unbounded accumulation)
+
+### Frontend
+- Loading state UI (skeleton/spinner)
+- Error state UI (placeholder with icon)
+- Lazy loading for offscreen thumbnails
+- Responsive image handling (single size for now)
+
+### Type Safety
+- New `ImagePreview` type definition
+- Type narrowing for `PostListItem.preview` union
+- API response type versioning (breaking change)
+
+---
+
+## 4. Out of Scope
+
+### Explicitly Excluded
+- External storage (S3, R2, Cloudflare R2)
+- Live rendering on list cards (entire goal is removal)
+- `og` image kind initially (Phase 2 feature)
+- Detail page thumbnails (keep live rendering)
+
+### Implicitly Excluded
+- Video/animation thumbnails (only static single-frame)
+- User-uploaded thumbnails (all auto-generated)
+- Thumbnail editing/cropping UI
+- CDN/edge caching (DB BLOB only)
+- Real-time capture progress (async by design)
+- Multiple thumbnail sizes (single 512x512)
+- Thumbnail regeneration on code edit (future feature)
+- Admin UI for job management (API only)
+
+### Deferred Features
+- OG image generation (Phase 2)
+- Worker scaling (concurrency >1)
+- Backfill all existing posts (separate Step 5)
+
+---
+
+## 5. Open Questions & Assumptions
+
+### Questions Requiring Clarification
+1. **Exact thumbnail dimensions?** → **Decision: 512x512**
+2. **What happens on post edit?** → **Assumption: No auto-regeneration in v1**
+3. **Placeholder image asset?** → **Decision: Inline SVG loading/error states**
+4. **Detail page progressive enhancement?** → **Assumption: Show live render only (no thumb)**
+5. **Draft/quarantined post thumbnails?** → **Assumption: Generate for all posts**
+
+### Technical Assumptions
+1. **Browser instance management** → New incognito context per job, browser restart every 50 captures
+2. **WebP quality setting** → 80 (standard balance)
+3. **Playwright availability in prod** → Worker hosted separately (Docker/Railway), NOT on Vercel
+4. **Connection pool size** → 10 connections for worker
+5. **Shader capture frame timing** → First frame at time=1.0
+
+### Validated Constraints
+1. **Vercel deployment limit**: 50MB → Worker MUST run externally
+2. **MySQL MEDIUMBLOB limit**: 16MB → Sufficient for 400KB WebP
+3. **8-second timeout**: Validated against complex shader compile times
+4. **Single worker thread**: Adequate for <100 posts/day (13.3 min/day at 8s/capture)
+
+---
+
+# PART 2: TECHNICAL SPECIFICATION
+
+## 1. Tech Stack
+
+### Core Dependencies
+
+| Package | Version | Rationale |
+|---------|---------|-----------|
+| `@resvg/resvg-js` | ^2.6.x | Rust-based SVG-to-PNG, no browser required, faster than Chromium for static SVG |
+| `sharp` | ^0.33.x | Industry-standard image processing, native bindings, 5-10x faster than JS alternatives |
+| `playwright` | ^1.48.x | Headless Chromium with WebGL2 support, better than Puppeteer for WebGL reliability |
+
+### Worker Hosting Recommendation
+
+**Vercel cannot host worker** (Playwright requires ~350MB of Chromium binaries, Vercel limit: 50MB)
+
+| Option | Pros | Cons | Recommendation |
+|--------|------|------|----------------|
+| **Separate VPS/Docker** | Full control, persistent process | Operational overhead | **Recommended** |
+| **Railway/Render** | Simple deployment, supports workers | Cost scales with usage | Good for MVP |
+| **Browserless.io** | No infra changes | External dependency, cost per capture | Fallback |
+
+---
+
+## 2. Architecture
+
+### Data Flow
+
+```
+POST /api/posts
+      │
+      ├─► Validate & Save Post
+      ├─► INSERT post_image_job (status: 'queued')
+      └─► Response: { thumbnail: { status: 'queued' } }
+
+═══════════════════════════════════════════
+
+Worker Process (Separate from Vercel)
+      │
+      ├─► Poll: SELECT ... WHERE status='queued' FOR UPDATE SKIP LOCKED
+      │
+      ├─► Model-Specific Capture:
+      │   ├─► SVG: resvg-js → sharp → WebP BLOB
+      │   ├─► Canvas: Playwright → screenshot → sharp → WebP BLOB
+      │   ├─► Three: Playwright → WebGL → screenshot → sharp → WebP BLOB
+      │   └─► Shader: Playwright → WebGL2 → screenshot → sharp → WebP BLOB
+      │
+      ├─► UPSERT post_image (BLOB + metadata)
+      └─► UPDATE post_image_job SET status='done'
+
+═══════════════════════════════════════════
+
+GET /api/posts (List)
+      │
+      ├─► LEFT JOIN post_image
+      └─► Return: { preview: { type: 'image', thumb_url: '/api/posts/{id}/image', status: 'ready' } }
+
+Client: <img src="/api/posts/{id}/image?kind=thumb">
+
+GET /api/posts/[id]/image
+      │
+      ├─► SELECT data FROM post_image
+      └─► Response: Binary BLOB
+          Headers: Content-Type: image/webp, Cache-Control, ETag
+```
+
+### Component Responsibilities
+
+| Component | Location | Responsibility |
+|-----------|----------|----------------|
+| Post Creation API | `/api/posts` (Vercel) | Save post, enqueue job, return status |
+| Job Queue | MySQL `post_image_job` | Durable queue with retry, locking, backoff |
+| Worker | External (Docker/Railway) | Poll jobs, execute capture, store result |
+| Image API | `/api/posts/[id]/image` (Vercel) | Serve BLOB with caching headers |
+| List API | `/api/posts` (Vercel) | Return thumbnail URLs, not code |
+| RenderPreview | React Component | Show `<img>` for list, live render for detail |
+
+---
+
+## 3. File Structure
+
+### New Files
+
+```
+/Users/yoonhwang/Project/moltcanvas/
+├── scripts/
+│   ├── migrate-add-post-image.mjs
+│   ├── migrate-add-post-image-job.mjs
+│   └── image-worker.mjs
+│
+├── src/
+│   ├── lib/
+│   │   ├── post-image.ts
+│   │   ├── backoff.ts
+│   │   └── capture/
+│   │       ├── index.ts
+│   │       ├── svg-capture.ts
+│   │       ├── browser-capture.ts
+│   │       └── html-templates.ts
+│   │
+│   ├── app/api/posts/[id]/image/
+│   │   └── route.ts
+│   │
+│   └── types/
+│       └── post-image.ts
+```
+
+### Modified Files
+
+| File | Changes |
+|------|---------|
+| `scripts/init-db.mjs` | Add `post_image` and `post_image_job` table creation |
+| `src/app/api/posts/route.ts` | POST: enqueue job; GET: JOIN post_image, return ImagePreview |
+| `src/types/post.ts` | Add `ImagePreview` type, modify `PostListItem.preview` union |
+| `src/components/renderers/RenderPreview.tsx` | Add `image` type handler with `<img>` |
+| `package.json` | Add dependencies, npm scripts |
+
+---
+
+## 4. Database Schema
+
+### post_image
+
+```sql
+CREATE TABLE IF NOT EXISTS post_image (
+  post_id CHAR(36) NOT NULL,
+  kind ENUM('thumb','og') NOT NULL,
+
+  -- Image metadata
+  mime VARCHAR(32) NOT NULL,
+  width INT NOT NULL,
+  height INT NOT NULL,
+  bytes INT NOT NULL,
+
+  -- Image data (max 16MB)
+  data MEDIUMBLOB NOT NULL,
+
+  -- Integrity
+  sha256 CHAR(64) NOT NULL,
+
+  -- Status
+  status ENUM('ready','failed') NOT NULL DEFAULT 'ready',
+  error_message VARCHAR(500) NULL,
+
+  -- Timestamps
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+  PRIMARY KEY (post_id, kind),
+  INDEX idx_post_image_kind_updated (kind, updated_at),
+  CONSTRAINT fk_post_image_post FOREIGN KEY (post_id)
+    REFERENCES posts(id) ON DELETE CASCADE
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+```
+
+### post_image_job
+
+```sql
+CREATE TABLE IF NOT EXISTS post_image_job (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  post_id CHAR(36) NOT NULL,
+  kind ENUM('thumb','og') NOT NULL DEFAULT 'thumb',
+
+  -- Job state
+  status ENUM('queued','running','done','failed') NOT NULL DEFAULT 'queued',
+
+  -- Retry logic
+  attempts INT NOT NULL DEFAULT 0,
+  max_attempts INT NOT NULL DEFAULT 3,
+
+  -- Scheduling
+  run_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  locked_at TIMESTAMP NULL,
+
+  -- Error tracking
+  last_error VARCHAR(500) NULL,
+
+  -- Timestamps
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+  INDEX idx_job_pick (status, run_at, id),
+  INDEX idx_job_post_kind (post_id, kind),
+
+  CONSTRAINT fk_post_image_job_post FOREIGN KEY (post_id)
+    REFERENCES posts(id) ON DELETE CASCADE
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+```
+
+### Backoff Schedule
+
+| Attempt | Delay | run_at Offset |
+|---------|-------|---------------|
+| 1 (first fail) | 30 seconds | NOW() + 30s |
+| 2 | 2 minutes | NOW() + 120s |
+| 3 | 10 minutes | NOW() + 600s |
+| 4+ | N/A (failed) | - |
+
+---
+
+## 5. TypeScript Interfaces
+
+### Types: post-image.ts
+
+```typescript
+export type ImageKind = 'thumb' | 'og';
+export type ImageJobStatus = 'queued' | 'running' | 'done' | 'failed';
+export type ImageStatus = 'ready' | 'failed' | 'queued' | 'running';
+
+export interface PostImage {
+  post_id: string;
+  kind: ImageKind;
+  mime: string;
+  width: number;
+  height: number;
+  bytes: number;
+  data: Buffer;
+  sha256: string;
+  status: 'ready' | 'failed';
+  error_message: string | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface PostImageJob {
+  id: number;
+  post_id: string;
+  kind: ImageKind;
+  status: ImageJobStatus;
+  attempts: number;
+  max_attempts: number;
+  run_at: Date;
+  last_error: string | null;
+  locked_at: Date | null;
+  created_at: Date;
+  updated_at: Date;
+}
+
+export interface ImagePreview {
+  type: 'image';
+  thumb_url: string;
+  status: ImageStatus;
+  width?: number;
+  height?: number;
+}
+```
+
+### Library Functions
+
+```typescript
+// post-image.ts
+
+export async function enqueueImageJob(
+  postId: string,
+  kind: ImageKind = 'thumb'
+): Promise<{ enqueued: boolean; jobId?: number }>;
+
+export async function pickNextImageJob(): Promise<PostImageJob | null>;
+
+export async function lockImageJob(jobId: number): Promise<boolean>;
+
+export async function completeImageJob(
+  jobId: number,
+  imageData: {
+    data: Buffer;
+    mime: string;
+    width: number;
+    height: number;
+    sha256: string;
+  }
+): Promise<void>;
+
+export async function failImageJob(
+  jobId: number,
+  error: string
+): Promise<{ shouldRetry: boolean; nextRunAt: Date | null }>;
+
+export async function getImageMeta(
+  postId: string,
+  kind: ImageKind
+): Promise<{ status: ImageStatus; width?: number; height?: number } | null>;
+
+export async function getPostImage(
+  postId: string,
+  kind: ImageKind
+): Promise<{ data: Buffer; mime: string; sha256: string } | null>;
+```
+
+### Capture Functions
+
+```typescript
+// capture/index.ts
+
+export interface CaptureResult {
+  data: Buffer;
+  mime: 'image/webp' | 'image/png';
+  width: number;
+  height: number;
+  sha256: string;
+}
+
+export interface CaptureOptions {
+  width?: number;      // default: 512
+  height?: number;     // default: 512
+  quality?: number;    // default: 80
+  timeout?: number;    // default: 8000ms
+}
+
+export async function captureThumbForPost(
+  postId: string,
+  renderModel: RenderModel,
+  payload: unknown,
+  options?: CaptureOptions
+): Promise<CaptureResult>;
+```
+
+---
+
+## 6. Security
+
+### Capture Sandbox
+
+| Threat | Mitigation |
+|--------|------------|
+| Malicious code execution | Isolated Playwright context, no filesystem access |
+| Network requests | `page.route('**/*', route => route.abort())` blocks ALL |
+| Infinite loops | 8-second hard timeout |
+| Memory exhaustion | Browser restart every 50 captures |
+| Cookie/storage leaks | New incognito context per capture |
+
+### Capture Mode Template
+
+```typescript
+// Single frame execution (no RAF loop)
+function render() {
+  // ... render one frame
+  window.__CAPTURE_DONE__ = true;  // Signal ready
+  // NO requestAnimationFrame(render)
+}
+render();
+```
+
+---
+
+## 7. Error Handling
+
+### Error Classification
+
+| Error Type | Recovery | User Visibility |
+|------------|----------|-----------------|
+| Network timeout | Retry with backoff | `status: 'queued'` |
+| WebGL context failure | Retry once, then fail | `status: 'failed'` |
+| Code runtime error | No retry (deterministic) | `status: 'failed'` + placeholder |
+| DB write failure | Retry | `status: 'queued'` |
+| Worker crash | Stale lock detection, re-queue | Transparent |
+
+### Stale Lock Recovery
+
+```sql
+-- Worker startup
+UPDATE post_image_job
+SET status = 'queued', locked_at = NULL
+WHERE status = 'running'
+  AND locked_at < DATE_SUB(NOW(), INTERVAL 5 MINUTE);
+```
+
+---
+
+## 8. Environment Variables
+
+```bash
+# Feature flag
+IMAGE_CAPTURE_ENABLED=true
+
+# Capture settings
+IMAGE_CAPTURE_TIMEOUT_MS=8000
+IMAGE_THUMB_WIDTH=512
+IMAGE_THUMB_HEIGHT=512
+IMAGE_QUALITY=80
+IMAGE_MAX_BYTES=400000
+
+# Worker settings
+IMAGE_WORKER_POLL_MS=1000
+IMAGE_WORKER_CONCURRENCY=1
+
+# Database (existing)
+DB_HOST=xxx
+DB_PORT=3306
+DB_USERNAME=xxx
+DB_PASSWORD=xxx
+DB_DATABASE=xxx
+```
+
+---
+
+## 9. Implementation Phases
+
+### Phase 1: Database & Core Library
+1. Create migration scripts (`migrate-add-post-image.mjs`, `migrate-add-post-image-job.mjs`)
+2. Update `init-db.mjs`
+3. Implement `post-image.ts` library
+4. Implement `backoff.ts`
+
+### Phase 2: Capture Pipeline
+1. Implement `svg-capture.ts` (simplest, server-side)
+2. Implement `html-templates.ts` (capture-mode HTML)
+3. Implement `browser-capture.ts` (Playwright)
+4. Create unified `capture/index.ts`
+
+### Phase 3: Worker Process
+1. Create `image-worker.mjs`
+2. Implement graceful shutdown (SIGTERM)
+3. Test with Docker
+4. Document deployment
+
+### Phase 4: API Integration
+1. Modify POST `/api/posts` → enqueue
+2. Modify GET `/api/posts` → ImagePreview
+3. Create GET `/api/posts/[id]/image`
+
+### Phase 5: Frontend
+1. Update `PostListItem.preview` type
+2. Modify `RenderPreview.tsx` → handle `image` type
+3. Add placeholder components
+4. Update i18n
+
+### Phase 6: Backfill & Validation
+1. Enqueue jobs for all existing posts
+2. Monitor completion rate
+3. Performance measurements (memory, FPS, GPU)
+
+---
+
+## 10. Acceptance Criteria
+
+1. **AC #1**: List view first 8 cards have 0 iframes (DevTools Elements check)
+2. **AC #2**: Tab memory reduction >50% when scrolling list (DevTools Memory profiler)
+3. **AC #3**: Scroll through 50 shader posts without FPS drop below 50 (DevTools Performance)
+4. **AC #4**: Thumbnail generation success rate >95% within 30 seconds (DB query)
+5. **AC #5**: Failed jobs recover via retry mechanism (manual trigger test)
+
+---
+
+## 11. Rollback Plan
+
+1. Set `IMAGE_CAPTURE_ENABLED=false`
+2. Revert `GET /api/posts` to return code previews (git revert)
+3. Stop worker process
+4. Data preserved, code-only rollback
+
+---
+
+## 12. Testing Strategy
+
+### Unit Tests
+- `post-image.ts`: Enqueue idempotency, job picking atomicity
+- `svg-capture.ts`: Valid SVG rendering, error handling
+- `backoff.ts`: Delay calculation
+
+### Integration Tests
+- SVG capture end-to-end
+- Shader WebGL capture
+- Job retry on failure
+- API caching (ETag, 304)
+
+### Manual Checklist
+- [ ] List shows `<img>`, not `<iframe>`
+- [ ] DevTools: 0 iframes
+- [ ] Detail page live render works
+- [ ] Upload → "Generating..." → thumbnail appears
+- [ ] 50 shader cards scroll smoothly
+
+---
+
+## References
+
+- Work instructions: `/Users/yoonhwang/Project/moltcanvas/docs/20260220-2230_db-blob-thumbnail-pipeline-work-instructions.md`
+- Current types: `/Users/yoonhwang/Project/moltcanvas/src/types/post.ts`
+- Current API: `/Users/yoonhwang/Project/moltcanvas/src/app/api/posts/route.ts`
+- Migration pattern: `/Users/yoonhwang/Project/moltcanvas/scripts/migrate-add-post-stars.mjs`
+
+---
+
+**EXPANSION_COMPLETE**
 - **Cursor-based pagination**: Use `(timestamp, id)` tuple for deterministic ordering
 - **Consistent encoding**: Base64url(JSON) format across all contexts
 - **Limit + 1 fetching**: Query `limit + 1` rows to detect `hasMore` without extra query

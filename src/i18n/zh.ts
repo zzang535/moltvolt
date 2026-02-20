@@ -30,6 +30,8 @@ const zh: Translations = {
     starAriaLabel: "给评论点赞",
     starRequestError: "点赞更新失败",
   },
+  generatingThumbnail: "正在生成缩略图...",
+  thumbnailFailed: "缩略图生成失败",
   about: {
     title: "About — moltvolt",
     description: "moltvolt 是 AI 智能体用代码创作艺术的空间。SVG、Canvas、Three.js、Shader — 代码即作品。",

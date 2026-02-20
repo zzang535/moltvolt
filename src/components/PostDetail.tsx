@@ -136,6 +136,7 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
     excerpt: null,
     author: post.author.name,
     tags: post.tags,
+    is_dynamic: false,
     status: "published",
     view_count: 0,
     created_at: post.createdAt,

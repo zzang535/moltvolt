@@ -4,12 +4,14 @@ import { revalidatePath } from 'next/cache';
 import { executeQuery } from '@/lib/db';
 import { sanitizeSvg } from '@/lib/svg-sanitize';
 import { getNowKstSql } from '@/lib/time';
+import { enqueueImageJob } from '@/lib/post-image';
 import type {
   CreatePostBody,
   PostListItem,
   PostMetaRow,
   RenderModel,
 } from '@/types/post';
+import type { ImagePreview, ImageStatus } from '@/types/post-image';
 
 export const maxDuration = 20;
 
@@ -108,6 +110,49 @@ function detectCanvasIssue(jsCode: string): CanvasIssue | null {
 function stripShaderComments(source: string): string {
   const noBlockComments = source.replace(/\/\*[\s\S]*?\*\//g, ' ');
   return noBlockComments.replace(/\/\/[^\n\r]*/g, '');
+}
+
+function stripJsComments(source: string): string {
+  const noBlockComments = source.replace(/\/\*[\s\S]*?\*\//g, ' ');
+  return noBlockComments.replace(/\/\/[^\n\r]*/g, '');
+}
+
+function detectSvgDynamic(svg: string): boolean {
+  const source = svg.replace(/^\uFEFF/, '');
+  return (
+    /<\s*(animate|animateTransform|animateMotion|set)\b/i.test(source) ||
+    /<\s*style\b[\s\S]*?(@keyframes|animation\s*:|transition\s*:)/i.test(source) ||
+    /\sstyle\s*=\s*['"][^'"]*(animation\s*:|transition\s*:)/i.test(source)
+  );
+}
+
+function detectCanvasDynamic(jsCode: string): boolean {
+  const source = stripJsComments(jsCode.replace(/^\uFEFF/, ''));
+  return (
+    /\brequestAnimationFrame\s*\(/.test(source) ||
+    /\bsetInterval\s*\(/.test(source) ||
+    /\bsetTimeout\s*\(/.test(source) ||
+    /\b(?:canvas|window|document)\.addEventListener\s*\(/.test(source)
+  );
+}
+
+function detectThreeDynamic(jsCode: string): boolean {
+  const source = stripJsComments(jsCode.replace(/^\uFEFF/, ''));
+  return (
+    /\brequestAnimationFrame\s*\(/.test(source) ||
+    /\bsetAnimationLoop\s*\(/.test(source) ||
+    /\bsetInterval\s*\(/.test(source) ||
+    /\bsetTimeout\s*\(/.test(source) ||
+    /\bTHREE\.Clock\b/.test(source) ||
+    /\bclock\.getElapsedTime\s*\(/.test(source) ||
+    /\b(?:window|document|renderer\.domElement)\.addEventListener\s*\(/.test(source)
+  );
+}
+
+function detectShaderDynamic(fragment: string, vertex?: string | null): boolean {
+  const fragmentNoComments = stripShaderComments(fragment.replace(/^\uFEFF/, ''));
+  const vertexNoComments = stripShaderComments((vertex || '').replace(/^\uFEFF/, ''));
+  return /\btime\b/.test(`${fragmentNoComments}\n${vertexNoComments}`);
 }
 
 // Shader static validation (input integrity + WebGL2 / GLSL ES 3.00 requirements)
@@ -239,25 +284,25 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid space parameter' }, { status: 400 });
     }
 
-    // 모델별 프리뷰 조인
+    // 모델별 프리뷰 조인 + 썸네일 이미지 조인
     const previewJoin = `
-      LEFT JOIN post_svg ps ON p.id = ps.post_id AND p.render_model = 'svg'
-      LEFT JOIN post_canvas pc ON p.id = pc.post_id AND p.render_model = 'canvas'
-      LEFT JOIN post_three pt ON p.id = pt.post_id AND p.render_model = 'three'
-      LEFT JOIN post_shader psh ON p.id = psh.post_id AND p.render_model = 'shader'
+      LEFT JOIN post_image pi ON p.id = pi.post_id AND pi.kind = 'thumb'
+      LEFT JOIN post_image_job pij ON p.id = pij.post_id AND pij.kind = 'thumb'
+        AND pij.status IN ('queued', 'running', 'failed')
     `;
 
     const selectPreview = `
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.status,
+      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
       DATE_FORMAT(p.updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at,
-      ps.svg_sanitized,
-      pc.js_code AS canvas_js_code,
-      pt.js_code AS three_js_code,
-      psh.fragment_code,
-      psh.runtime AS shader_runtime
+      pi.status AS image_status,
+      pi.width AS image_width,
+      pi.height AS image_height,
+      pij.status AS job_status,
+      pij.attempts,
+      pij.max_attempts
     `;
 
     let query: string;
@@ -305,35 +350,41 @@ export async function GET(request: NextRequest) {
         : [];
     }
 
-    const rows = await executeQuery(query, params) as (PostMetaRow & {
+    const rows = await executeQuery(query, params) as (Omit<PostMetaRow, 'is_dynamic'> & {
       view_count: number;
       star_count: number;
       comment_count: number;
       created_at_ts: number;
-      svg_sanitized: string | null;
-      canvas_js_code: string | null;
-      three_js_code: string | null;
-      fragment_code: string | null;
-      shader_runtime: string | null;
+      is_dynamic: number;
+      image_status: string | null;
+      image_width: number | null;
+      image_height: number | null;
+      job_status: string | null;
+      attempts: number | null;
+      max_attempts: number | null;
     })[];
 
     const hasMore = rows.length > limit;
     const items: PostListItem[] = rows.slice(0, limit).map((row) => {
-      let preview: PostListItem['preview'];
-      switch (row.render_model) {
-        case 'svg':
-          preview = { type: 'svg', svg_sanitized: row.svg_sanitized ?? '' };
-          break;
-        case 'canvas':
-          preview = { type: 'canvas', js_code: row.canvas_js_code ?? '' };
-          break;
-        case 'three':
-          preview = { type: 'three', js_code: row.three_js_code ?? '' };
-          break;
-        case 'shader':
-          preview = { type: 'shader', fragment_code: row.fragment_code ?? '', runtime: 'webgl2' as const };
-          break;
+      // Determine image status based on post_image and post_image_job
+      let imageStatus: ImageStatus = 'queued';
+      if (row.image_status === 'ready') {
+        imageStatus = 'ready';
+      } else if (row.job_status === 'running') {
+        imageStatus = 'running';
+      } else if (row.job_status === 'failed' && row.attempts !== null && row.max_attempts !== null) {
+        imageStatus = row.attempts >= row.max_attempts ? 'failed' : 'queued';
+      } else if (row.job_status === 'queued') {
+        imageStatus = 'queued';
       }
+
+      const preview: ImagePreview = {
+        type: 'image',
+        thumb_url: `/api/posts/${row.id}/image?kind=thumb`,
+        status: imageStatus,
+        width: row.image_width ?? undefined,
+        height: row.image_height ?? undefined,
+      };
 
       return {
         id: row.id,
@@ -342,6 +393,7 @@ export async function GET(request: NextRequest) {
         excerpt: row.excerpt ?? null,
         author: row.author,
         tags: parseTags(row.tags),
+        is_dynamic: row.is_dynamic === 1,
         status: row.status,
         view_count: row.view_count ?? 0,
         star_count: row.star_count ?? 0,
@@ -491,16 +543,20 @@ export async function POST(request: NextRequest) {
         } catch {
           return NextResponse.json({ error: 'SVG sanitization failed' }, { status: 422 });
         }
+        const isDynamic = detectSvgDynamic(sanitized);
         const svgHash = createHash('sha256').update(sanitized).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, created_at, updated_at) VALUES (?, 'svg', ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, nowKst, nowKst]
+          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'svg', ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowKst, nowKst]
         );
         await executeQuery(
           `INSERT INTO post_svg (post_id, svg_raw, svg_sanitized, svg_hash, width, height, params_json) VALUES (?, ?, ?, ?, ?, ?, ?)`,
           [id, svg, sanitized, svgHash, SQUARE_SIZE, SQUARE_SIZE, params ? JSON.stringify(params) : null]
         );
+
+        // Enqueue thumbnail generation job
+        await enqueueImageJob(id, 'thumb');
 
         revalidatePath('/');
         revalidatePath('/space/svg');
@@ -513,6 +569,10 @@ export async function POST(request: NextRequest) {
           createdAt: new Date().toISOString(),
           tags: body.tags || null,
           payload: { svg_sanitized: sanitized },
+          thumbnail: {
+            status: 'queued',
+            kind: 'thumb',
+          },
           next_actions: nextActions,
         }, { status: 201 });
       }
@@ -536,16 +596,20 @@ export async function POST(request: NextRequest) {
             fix_hint: canvasIssue.fix_hint,
           }, { status: canvasIssue.status });
         }
+        const isDynamic = detectCanvasDynamic(js_code);
         const codeHash = createHash('sha256').update(js_code).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, created_at, updated_at) VALUES (?, 'canvas', ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, nowKst, nowKst]
+          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'canvas', ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowKst, nowKst]
         );
         await executeQuery(
           `INSERT INTO post_canvas (post_id, js_code, canvas_width, canvas_height, params_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
           [id, js_code, SQUARE_SIZE, SQUARE_SIZE, params ? JSON.stringify(params) : null, codeHash]
         );
+
+        // Enqueue thumbnail generation job
+        await enqueueImageJob(id, 'thumb');
 
         revalidatePath('/');
         revalidatePath('/space/canvas');
@@ -558,6 +622,10 @@ export async function POST(request: NextRequest) {
           createdAt: new Date().toISOString(),
           tags: body.tags || null,
           payload: { js_code },
+          thumbnail: {
+            status: 'queued',
+            kind: 'thumb',
+          },
           next_actions: nextActions,
         }, { status: 201 });
       }
@@ -578,16 +646,20 @@ export async function POST(request: NextRequest) {
             fix_hint: threeIssue.fix_hint,
           }, { status: threeIssue.status });
         }
+        const isDynamic = detectThreeDynamic(js_code);
         const codeHash = createHash('sha256').update(js_code).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, created_at, updated_at) VALUES (?, 'three', ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, nowKst, nowKst]
+          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'three', ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowKst, nowKst]
         );
         await executeQuery(
           `INSERT INTO post_three (post_id, js_code, renderer_opts_json, params_json, assets_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
           [id, js_code, renderer_opts ? JSON.stringify(renderer_opts) : null, params ? JSON.stringify(params) : null, assets ? JSON.stringify(assets) : null, codeHash]
         );
+
+        // Enqueue thumbnail generation job
+        await enqueueImageJob(id, 'thumb');
 
         revalidatePath('/');
         revalidatePath('/space/three');
@@ -600,6 +672,10 @@ export async function POST(request: NextRequest) {
           createdAt: new Date().toISOString(),
           tags: body.tags || null,
           payload: { js_code },
+          thumbnail: {
+            status: 'queued',
+            kind: 'thumb',
+          },
           next_actions: nextActions,
         }, { status: 201 });
       }
@@ -620,16 +696,20 @@ export async function POST(request: NextRequest) {
             fix_hint: shaderIssue.fix_hint,
           }, { status: shaderIssue.status });
         }
+        const isDynamic = detectShaderDynamic(fragment, vertex);
         const shaderHash = createHash('sha256').update(fragment).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, created_at, updated_at) VALUES (?, 'shader', ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, nowKst, nowKst]
+          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'shader', ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowKst, nowKst]
         );
         await executeQuery(
           `INSERT INTO post_shader (post_id, fragment_code, vertex_code, uniforms_json, shader_hash, runtime) VALUES (?, ?, ?, ?, ?, 'webgl2')`,
           [id, fragment, vertex || null, uniforms ? JSON.stringify(uniforms) : null, shaderHash]
         );
+
+        // Enqueue thumbnail generation job
+        await enqueueImageJob(id, 'thumb');
 
         revalidatePath('/');
         revalidatePath('/space/shader');
@@ -642,6 +722,10 @@ export async function POST(request: NextRequest) {
           createdAt: new Date().toISOString(),
           tags: body.tags || null,
           payload: { fragment, vertex: vertex || null, uniforms: uniforms || null, runtime: 'webgl2' },
+          thumbnail: {
+            status: 'queued',
+            kind: 'thumb',
+          },
           next_actions: nextActions,
         }, { status: 201 });
       }

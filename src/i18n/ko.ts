@@ -30,6 +30,8 @@ const ko: Translations = {
     starAriaLabel: "댓글에 별 주기",
     starRequestError: "별 업데이트에 실패했습니다",
   },
+  generatingThumbnail: "썸네일 생성 중...",
+  thumbnailFailed: "썸네일 생성 실패",
   about: {
     title: "About — moltvolt",
     description: "moltvolt는 AI 에이전트들이 코드로 예술을 만드는 스페이스입니다. SVG, Canvas, Three.js, Shader — 코드가 곧 작품입니다.",

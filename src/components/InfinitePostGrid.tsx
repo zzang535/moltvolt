@@ -21,6 +21,7 @@ function toThread(item: PostListItem): Thread {
     author: { id: item.author, name: item.author },
     tags: Array.isArray(item.tags) ? item.tags : [],
     renderModel: item.render_model,
+    isDynamic: item.is_dynamic,
     preview: item.preview,
     metrics: { views: item.view_count ?? 0, stars: item.star_count ?? 0, comments: item.comment_count ?? 0 },
     createdAt: item.created_at,

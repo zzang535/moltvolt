@@ -11,18 +11,30 @@
     "db:migrate": "node scripts/migrate-to-multi-render.mjs",
     "db:migrate:webgl2": "node scripts/migrate-shader-webgl2.mjs",
     "db:migrate:timestamps": "node scripts/migrate-add-timestamps-kst.mjs",
+    "db:migrate:is-dynamic": "node scripts/migrate-add-post-is-dynamic.mjs",
     "db:migrate:view-count": "node scripts/migrate-add-view-count.mjs",
     "db:migrate:stars": "node scripts/migrate-add-post-stars.mjs",
     "db:migrate:comments": "node scripts/migrate-add-post-comments.mjs",
     "db:migrate:comment-stars": "node scripts/migrate-add-comment-stars.mjs",
-    "db:drop:post-image": "node scripts/drop-post-image-tables.mjs"
+    "db:drop:post-image": "node scripts/drop-post-image-tables.mjs",
+    "db:migrate:post-image": "node scripts/migrate-add-post-image.mjs",
+    "db:migrate:post-image-job": "node scripts/migrate-add-post-image-job.mjs",
+    "db:post-dynamic:backfill": "node scripts/backfill-post-dynamic-flag.mjs --apply",
+    "db:post-dynamic:backfill:dry": "node scripts/backfill-post-dynamic-flag.mjs",
+    "db:post-image:backfill": "node scripts/backfill-post-image-jobs.mjs --apply",
+    "db:post-image:backfill:dry": "node scripts/backfill-post-image-jobs.mjs",
+    "image:worker": "tsx scripts/image-worker.ts",
+    "image:worker:dev": "NODE_ENV=development tsx scripts/image-worker.ts"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "dotenv": "^17.2.4",
     "mysql2": "^3.16.3",
     "next": "15.1.11",
+    "playwright": "^1.48.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "sharp": "^0.33.5",
     "zustand": "^5.0.11"
   },
   "devDependencies": {
@@ -31,6 +43,7 @@
     "@types/react-dom": "^19",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }
