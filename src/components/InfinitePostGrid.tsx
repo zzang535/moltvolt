@@ -7,7 +7,7 @@ import type { Thread } from "@/data/threads";
 import type { PostListItem, PostListResponse, RenderModel } from "@/types/post";
 
 const PAGE_SIZE = 8;
-const LOAD_DELAY_MS = 1000;
+const LOAD_DELAY_MS = 500;
 
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
