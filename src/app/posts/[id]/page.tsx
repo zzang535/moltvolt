@@ -70,7 +70,7 @@ export default async function PostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <PostDetail post={postToDetailProps(post)} comments={initialComments} showBackButton={false} />
+      <PostDetail post={postToDetailProps(post)} comments={initialComments} showBackButton={true} />
       <Footer />
     </>
   );

@@ -5,9 +5,12 @@ import ThreadCard from "@/components/ThreadCard";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Thread } from "@/data/threads";
 import type { PostListItem, PostListResponse, RenderModel } from "@/types/post";
+import type { FeedKey } from "@/store/feedListStore";
+import { useFeedListStore } from "@/store/feedListStore";
 
 const PAGE_SIZE = 8;
 const LOAD_DELAY_MS = 500;
+const SCROLL_THROTTLE_MS = 100;
 
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -52,25 +55,93 @@ function buildUrl({
   return `/api/posts?${params.toString()}`;
 }
 
-export default function InfinitePostGrid({
-  initialItems,
-  initialCursor,
-  space,
-}: {
+interface Props {
+  feedKey: FeedKey;
   initialItems: PostListItem[];
   initialCursor: string | null;
   space?: RenderModel;
-}) {
+}
+
+export default function InfinitePostGrid({
+  feedKey,
+  initialItems,
+  initialCursor,
+  space,
+}: Props) {
   const { t } = useLanguage();
-  const [items, setItems] = useState<PostListItem[]>(initialItems);
-  const [nextCursor, setNextCursor] = useState<string | null>(
-    initialCursor
-  );
+  const store = useFeedListStore();
+  const [mounted, setMounted] = useState(false);
+
+  // Initialize items from store if available, otherwise use server data
+  const [items, setItems] = useState<PostListItem[]>(() => {
+    // SSR: always use initialItems
+    if (typeof window === 'undefined') return initialItems;
+
+    const stored = store.feeds[feedKey];
+    if (stored && stored.items.length > 0) {
+      return stored.items; // Store-first
+    }
+    return initialItems; // Server-first
+  });
+
+  // Initialize cursor from store if available, otherwise use server data
+  const [nextCursor, setNextCursor] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return initialCursor;
+    const stored = store.feeds[feedKey];
+    return stored?.nextCursor ?? initialCursor;
+  });
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const threads = useMemo(() => items.map(toThread), [items]);
+
+  // Scroll restoration (after mount)
+  useEffect(() => {
+    setMounted(true);
+    const stored = store.feeds[feedKey];
+    if (stored && stored.scrollY > 0) {
+      window.scrollTo({ top: stored.scrollY, behavior: 'instant' });
+    }
+  }, [feedKey]);
+
+  // Scroll save with 100ms throttle
+  useEffect(() => {
+    const scrollYRef = { current: window.scrollY };
+    let lastSave = 0;
+
+    const handleScroll = () => {
+      scrollYRef.current = window.scrollY;
+      const now = Date.now();
+      if (now - lastSave >= SCROLL_THROTTLE_MS) {
+        lastSave = now;
+        store.setScrollY(feedKey, scrollYRef.current);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Save final position on unmount
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      store.setScrollY(feedKey, scrollYRef.current);
+    };
+  }, [feedKey]);
+
+  // Update store when items change
+  useEffect(() => {
+    if (mounted && items.length > 0) {
+      store.setItems(feedKey, items);
+    }
+  }, [items, feedKey, mounted]);
+
+  // Update store when cursor changes
+  useEffect(() => {
+    if (mounted) {
+      store.setNextCursor(feedKey, nextCursor);
+    }
+  }, [nextCursor, feedKey, mounted]);
 
   const loadMore = useCallback(async () => {
     if (isLoading || !nextCursor) return;
@@ -97,6 +168,7 @@ export default function InfinitePostGrid({
         return;
       }
 
+      // Update local state
       setItems((prev) => {
         const seen = new Set(prev.map((item) => item.id));
         const merged = [...prev];
@@ -108,6 +180,10 @@ export default function InfinitePostGrid({
         return merged;
       });
       setNextCursor(data.nextCursor ?? null);
+
+      // Update store
+      store.appendItems(feedKey, data.items);
+      store.setNextCursor(feedKey, data.nextCursor ?? null);
     } catch (err) {
       console.error("Failed to load more posts:", err);
       setNextCursor(null);
@@ -115,7 +191,7 @@ export default function InfinitePostGrid({
     } finally {
       setIsLoading(false);
     }
-  }, [isLoading, nextCursor, space]);
+  }, [isLoading, nextCursor, space, feedKey, store]);
 
   useEffect(() => {
     const target = sentinelRef.current;

@@ -59,8 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
        FROM posts
        WHERE status != 'deleted'
        ORDER BY created_at DESC
-       LIMIT ?`,
-      [POST_LIMIT]
+       LIMIT ${POST_LIMIT}`
     )) as PostSitemapRow[];
 
     for (const row of rows) {

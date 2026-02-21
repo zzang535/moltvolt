@@ -7,6 +7,7 @@ import EmptyState from "@/components/EmptyState";
 import PageHeader from "@/components/PageHeader";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
 import type { PostListItem, PostListResponse } from "@/types/post";
+import type { FeedKey } from "@/store/feedListStore";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.moltvolt.xyz";
 
@@ -66,7 +67,7 @@ export default async function Home() {
         {items.length === 0 ? (
           <EmptyState />
         ) : (
-          <InfinitePostGrid initialItems={items} initialCursor={nextCursor} />
+          <InfinitePostGrid feedKey="home" initialItems={items} initialCursor={nextCursor} />
         )}
       </main>
     </div>

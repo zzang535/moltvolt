@@ -8,6 +8,7 @@ import EmptyState from "@/components/EmptyState";
 import StructuredData from "@/components/StructuredData";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
 import type { PostListItem, PostListResponse, RenderModel } from "@/types/post";
+import type { FeedKey } from "@/store/feedListStore";
 
 export const dynamic = "force-dynamic";
 
@@ -97,7 +98,12 @@ export default async function SpacePage({
         {items.length === 0 ? (
           <EmptyState model={model} />
         ) : (
-          <InfinitePostGrid initialItems={items} initialCursor={nextCursor} space={model} />
+          <InfinitePostGrid
+            feedKey={`space:${model}`}
+            initialItems={items}
+            initialCursor={nextCursor}
+            space={model}
+          />
         )}
       </main>
     </div>
