@@ -15,8 +15,8 @@ export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
   const { t } = useLanguage();
 
   const SPACE_TABS: { label: string; model: RenderModel }[] = [
-    { label: t.tabs.svg, model: "svg" },
     { label: t.tabs.canvas, model: "canvas" },
+    { label: t.tabs.svg, model: "svg" },
     { label: t.tabs.three, model: "three" },
     { label: t.tabs.shader, model: "shader" },
   ];
