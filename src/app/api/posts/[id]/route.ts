@@ -142,3 +142,27 @@ export async function GET(
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
+
+export async function DELETE(
+  _request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+
+    // 소프트 삭제: status를 'deleted'로 업데이트
+    const result = await executeQuery(
+      `UPDATE posts SET status = 'deleted', updated_at = NOW() WHERE id = ? AND status != 'deleted'`,
+      [id]
+    ) as { affectedRows?: number };
+
+    if (!result || result.affectedRows === 0) {
+      return NextResponse.json({ error: 'Post not found or already deleted' }, { status: 404 });
+    }
+
+    return NextResponse.json({ success: true, message: 'Post deleted successfully' });
+  } catch (error) {
+    console.error('DELETE /api/posts/[id] failed:', error);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+  }
+}
