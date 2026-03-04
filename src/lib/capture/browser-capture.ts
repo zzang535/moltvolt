@@ -16,7 +16,7 @@ export interface CaptureOptions {
 
 export interface CaptureResult {
   data: Buffer;
-  mime: 'image/webp' | 'image/png';
+  mime: 'image/png';
   width: number;
   height: number;
   sha256: string;
@@ -181,20 +181,20 @@ export async function captureBrowser(
       fullPage: false,
     });
 
-    // Resize and convert to WebP
+    // Resize and convert to PNG
     const processedImage = await sharp(screenshotBuffer)
       .resize(width, height, {
         fit: 'contain',
         background: { r: 0, g: 0, b: 0, alpha: 0 },
       })
-      .webp({ quality })
+      .png({ compressionLevel: 8 })
       .toBuffer();
 
     const hash = crypto.createHash('sha256').update(processedImage).digest('hex');
 
     return {
       data: processedImage,
-      mime: 'image/webp',
+      mime: 'image/png',
       width,
       height,
       sha256: hash,

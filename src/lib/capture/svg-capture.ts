@@ -11,7 +11,7 @@ export interface CaptureOptions {
 
 export interface CaptureResult {
   data: Buffer;
-  mime: 'image/webp' | 'image/png';
+  mime: 'image/png';
   width: number;
   height: number;
   sha256: string;
@@ -64,29 +64,29 @@ export async function captureSvg(
     const pngData = resvg.render();
     const pngBuffer = pngData.asPng();
 
-    // Step 2: Convert PNG to WebP and resize using sharp
-    const webpBuffer = await sharp(pngBuffer)
+    // Step 2: Resize PNG using sharp
+    const pngResized = await sharp(pngBuffer)
       .resize(width, height, {
         fit: 'contain',
         background: { r: 255, g: 255, b: 255, alpha: 1 },
       })
-      .webp({ quality })
+      .png({ compressionLevel: 8 })
       .toBuffer();
 
     // Step 3: Calculate SHA256 hash
     const hash = crypto
       .createHash('sha256')
-      .update(webpBuffer)
+      .update(pngResized)
       .digest('hex');
 
     // Step 4: Get actual dimensions
-    const metadata = await sharp(webpBuffer).metadata();
+    const metadata = await sharp(pngResized).metadata();
     const actualWidth = metadata.width || width;
     const actualHeight = metadata.height || height;
 
     return {
-      data: webpBuffer,
-      mime: 'image/webp',
+      data: pngResized,
+      mime: 'image/png',
       width: actualWidth,
       height: actualHeight,
       sha256: hash,

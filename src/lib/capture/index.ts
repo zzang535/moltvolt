@@ -9,7 +9,7 @@ import { generateCanvasHTML, generateThreeHTML, generateShaderHTML } from './htm
  */
 export interface CaptureResult {
   data: Buffer;
-  mime: 'image/webp' | 'image/png';
+  mime: 'image/png';
   width: number;
   height: number;
   sha256: string;
