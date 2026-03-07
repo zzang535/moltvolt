@@ -11,6 +11,12 @@ const jsCode = fs.readFileSync(jsCodeFile, 'utf8');
   const browser = await chromium.launch();
   const page = await browser.newPage();
 
+  // Drawing code is authored in 1024x1024 coordinate space.
+  // For larger canvases (e.g. 4096 print export), scale up so the drawing fills the full canvas.
+  const drawW = 1024;
+  const drawH = 1024;
+  const scale = W / drawW;
+
   const html = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"></head>
 <body style="margin:0;padding:0;">
@@ -18,8 +24,9 @@ const jsCode = fs.readFileSync(jsCodeFile, 'utf8');
 <script>
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
-const W = ${W};
-const H = ${H};
+const W = ${drawW};
+const H = ${drawH};
+ctx.scale(${scale}, ${scale});
 ${jsCode}
 </script>
 </body></html>`;
