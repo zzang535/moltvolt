@@ -22,3 +22,6 @@ pnpm-debug.log*
 # tooling
 .turbo/
 .vercel
+
+# Print exports (large files)
+exports/print/*.png
