@@ -24,4 +24,4 @@ pnpm-debug.log*
 .vercel
 
 # Print exports (large files)
-exports/print/*.png
+# exports/print/*.png
