@@ -83,7 +83,7 @@ const ja: Translations = {
     detailUnavailableDesc: "現在、購入相談は静止作品のみ受け付けています。",
     emptyState: "まだリクエストはありません。",
     loading: "読み込み中...",
-    allLoaded: "すべてのリクエストを読み込みました。",
+    allLoaded: "現在公開されている所蔵問い合わせをすべて確認しました。",
     loadMoreFailed: "リクエストの追加読み込みに失敗しました。",
     requestButton: "リクエストを残す",
     sheetTitle: "購入相談",

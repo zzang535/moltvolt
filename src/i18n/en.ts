@@ -207,7 +207,7 @@ const en: Translations = {
     detailUnavailableDesc: "Collection inquiries are currently available for still works only.",
     emptyState: "No requests yet.",
     loading: "Loading...",
-    allLoaded: "All requests loaded.",
+    allLoaded: "You’ve seen all public collection inquiries.",
     loadMoreFailed: "Failed to load more requests.",
     requestButton: "Leave a Request",
     sheetTitle: "Collection Inquiry",

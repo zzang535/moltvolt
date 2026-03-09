@@ -83,7 +83,7 @@ const ko: Translations = {
     detailUnavailableDesc: "현재 소장 문의는 정지 작품 중심으로 받고 있습니다.",
     emptyState: "아직 접수된 요청이 없습니다.",
     loading: "불러오는 중...",
-    allLoaded: "모든 요청을 불러왔습니다.",
+    allLoaded: "지금 공개된 소장 문의를 모두 확인했습니다.",
     loadMoreFailed: "요청 목록을 더 불러오지 못했습니다.",
     requestButton: "요청 남기기",
     sheetTitle: "소장 문의",
