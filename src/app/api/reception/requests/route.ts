@@ -120,13 +120,16 @@ export async function POST(request: NextRequest) {
     const postRows = await executeQuery(
       `SELECT id, title
        FROM posts
-       WHERE id = ? AND status = 'published'
+       WHERE id = ? AND status = 'published' AND is_dynamic = 0
        LIMIT 1`,
       [body.post_id]
     ) as { id: string; title: string }[];
 
     if (!postRows || postRows.length === 0) {
-      return NextResponse.json({ error: 'post_id is invalid or not published' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'post_id is invalid, not published, or not collectible' },
+        { status: 400 }
+      );
     }
 
     const post = postRows[0];

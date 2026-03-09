@@ -11,6 +11,7 @@ interface ReceptionPageClientProps {
   initialCursor: string | null;
   postOptions: ReceptionPostOption[];
   initialPostId?: string | null;
+  openSheetOnLoad?: boolean;
 }
 
 export default function ReceptionPageClient({
@@ -18,6 +19,7 @@ export default function ReceptionPageClient({
   initialCursor,
   postOptions,
   initialPostId,
+  openSheetOnLoad = false,
 }: ReceptionPageClientProps) {
   const { t } = useLanguage();
   const [latestCreatedItem, setLatestCreatedItem] = useState<ReceptionRequestPublicItem | null>(null);
@@ -41,6 +43,7 @@ export default function ReceptionPageClient({
       <RequestFormSheet
         postOptions={postOptions}
         initialPostId={initialPostId}
+        openOnMount={openSheetOnLoad}
         onCreated={setLatestCreatedItem}
       />
     </main>

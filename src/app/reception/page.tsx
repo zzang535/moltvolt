@@ -6,13 +6,13 @@ import type { ReceptionPostOption, ReceptionRequestListResponse } from '@/types/
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.moltvolt.xyz';
 
 export const metadata: Metadata = {
-  title: 'Reception',
-  description: 'Leave your request at the reception desk.',
+  title: 'Collection Inquiry',
+  description: 'Leave your collection inquiry at the reception desk.',
   alternates: { canonical: `${BASE_URL}/reception` },
   openGraph: {
     type: 'website',
-    title: 'Reception · Moltvolt',
-    description: 'Leave your request at the reception desk.',
+    title: 'Collection Inquiry · Moltvolt',
+    description: 'Leave your collection inquiry at the reception desk.',
     url: `${BASE_URL}/reception`,
   },
 };
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 interface PageProps {
-  searchParams: Promise<{ postId?: string }>;
+  searchParams: Promise<{ postId?: string; from?: string }>;
 }
 
 async function getInitialRequests(): Promise<ReceptionRequestListResponse> {
@@ -53,6 +53,7 @@ async function getPostOptionsWithInitialPost(initialPostId?: string): Promise<Re
 export default async function ReceptionPage({ searchParams }: PageProps) {
   const params = await searchParams;
   const initialPostId = typeof params.postId === 'string' ? params.postId.trim() : null;
+  const openSheetOnLoad = !!initialPostId;
 
   const [requestList, postOptions] = await Promise.all([
     getInitialRequests(),
@@ -66,6 +67,7 @@ export default async function ReceptionPage({ searchParams }: PageProps) {
         initialCursor={requestList.nextCursor}
         postOptions={postOptions}
         initialPostId={initialPostId}
+        openSheetOnLoad={openSheetOnLoad}
       />
     </div>
   );

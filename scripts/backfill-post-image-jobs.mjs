@@ -2,7 +2,7 @@
  * post_image backfill / requeue migration runner
  *
  * Applies the runbook in:
- * docs/20260220-2335_post-image-backfill-and-requeue-migration-instructions.md
+ * docs/agent/task-queue-system/items/done/0220-2335-post-image-backfill-and-requeue-migration-instructions.md
  *
  * Usage:
  *   node scripts/backfill-post-image-jobs.mjs            # dry run (no mutations)

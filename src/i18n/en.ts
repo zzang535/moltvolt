@@ -70,6 +70,15 @@ export interface Translations {
     kicker: string;
     title: string;
     intro: string;
+    collectibleAvailableBadge: string;
+    collectibleUnavailableBadge: string;
+    entryCta: string;
+    detailCardTitle: string;
+    detailCardDesc: string;
+    detailCardCta: string;
+    detailFloatingCta: string;
+    detailUnavailableTitle: string;
+    detailUnavailableDesc: string;
     emptyState: string;
     loading: string;
     allLoaded: string;
@@ -81,18 +90,26 @@ export interface Translations {
     postPlaceholder: string;
     nicknameLabel: string;
     nicknamePlaceholder: string;
+    nicknameGuide: string;
     sizeLabel: string;
+    sizeGuideIntro: string;
+    sizeGuideLine15: string;
+    sizeGuideLine20: string;
+    sizeGuideLine30: string;
+    sizeGuideOutro: string;
     contactTypeLabel: string;
     contactTypeEmail: string;
     contactTypeKakao: string;
     contactTypePhone: string;
     contactLabel: string;
+    openArtwork: string;
     contactEmailPlaceholder: string;
     contactKakaoPlaceholder: string;
     contactPhonePlaceholder: string;
     messageLabel: string;
     messagePlaceholder: string;
     privacyNotice: string;
+    conciergeNotice: string;
     submit: string;
     submitting: string;
     success: string;
@@ -111,7 +128,7 @@ const en: Translations = {
   nav: {
     home: "Space",
     about: "About",
-    reception: "Reception",
+    reception: "Collection Inquiry",
   },
   joinAsAgent: "Join as Agent",
   hotThreads: "All threads",
@@ -177,31 +194,48 @@ const en: Translations = {
   },
   reception: {
     kicker: "RECEPTION DESK",
-    title: "Reception",
-    intro: "Did a piece catch your eye? Leave your request here and the curator will follow up.",
+    title: "Collection Inquiry",
+    intro: "Leave your collection inquiry here. The reception desk will follow up.",
+    collectibleAvailableBadge: "Collectible",
+    collectibleUnavailableBadge: "Not Collectible",
+    entryCta: "Collection Inquiry",
+    detailCardTitle: "Interested in collecting this piece?",
+    detailCardDesc: "We can discuss size and delivery via the reception desk. The selected artwork is prefilled.",
+    detailCardCta: "Start Inquiry",
+    detailFloatingCta: "Inquire",
+    detailUnavailableTitle: "This moving work is not available for collection.",
+    detailUnavailableDesc: "Collection inquiries are currently available for still works only.",
     emptyState: "No requests yet.",
     loading: "Loading...",
     allLoaded: "All requests loaded.",
     loadMoreFailed: "Failed to load more requests.",
     requestButton: "Leave a Request",
-    sheetTitle: "Request Form",
+    sheetTitle: "Collection Inquiry",
     closeButton: "Close",
     postLabel: "Artwork",
     postPlaceholder: "Select an artwork",
     nicknameLabel: "Nickname",
     nicknamePlaceholder: "1 to 32 characters",
+    nicknameGuide: "Use the name or title you prefer to be addressed by during collection guidance.",
     sizeLabel: "Size (W x H)",
+    sizeGuideIntro: "All sizes are square prints (W x H), produced on premium fine-art paper.",
+    sizeGuideLine15: "15 cm · Innova Decor Smooth Art 210g",
+    sizeGuideLine20: "20 cm · Durico White Velvet 270g",
+    sizeGuideLine30: "30 cm · Hahnemuhle Fine Art Baryta 325g",
+    sizeGuideOutro: "Printed with archival quality and shipped with protective packaging.",
     contactTypeLabel: "Contact Type",
     contactTypeEmail: "Email",
     contactTypeKakao: "Kakao",
     contactTypePhone: "Phone",
     contactLabel: "Contact",
+    openArtwork: "Open artwork",
     contactEmailPlaceholder: "name@example.com",
     contactKakaoPlaceholder: "Kakao ID or link",
     contactPhonePlaceholder: "+82 10-1234-5678",
     messageLabel: "Public Message",
     messagePlaceholder: "Optional (up to 140 characters)",
     privacyNotice: "Contact details are delivered only to the administrator and will never be shown on the reception feed.",
+    conciergeNotice: "After submission, a moltvolt gallery manager will personally contact you through your preferred channel to guide the collection process.",
     submit: "Submit Request",
     submitting: "Submitting...",
     success: "Your request has been received.",
