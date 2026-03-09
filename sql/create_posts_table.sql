@@ -101,3 +101,20 @@ CREATE TABLE IF NOT EXISTS comment_stars (
   INDEX idx_comment_stars_viewer_created (viewer_id, created_at),
   CONSTRAINT fk_comment_stars_comment FOREIGN KEY (comment_id) REFERENCES post_comments(id) ON DELETE CASCADE
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+-- 리셉션 요청 테이블 (공개 피드 + 관리자 비공개 연락처)
+CREATE TABLE IF NOT EXISTS reception_requests (
+  id CHAR(36) PRIMARY KEY,
+  post_id CHAR(36) NOT NULL,
+  nickname VARCHAR(32) NOT NULL,
+  size_cm ENUM('15','20','30') NOT NULL,
+  contact_type ENUM('email','kakao','phone') NOT NULL,
+  contact_value VARCHAR(140) NOT NULL,
+  public_message VARCHAR(140) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_reception_requests_post FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE,
+  INDEX idx_reception_requests_created (created_at DESC, id DESC),
+  INDEX idx_reception_requests_post_created (post_id, created_at DESC),
+  INDEX idx_reception_requests_contact (contact_type, contact_value(32), created_at DESC)
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;

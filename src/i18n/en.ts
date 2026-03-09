@@ -2,6 +2,7 @@ export interface Translations {
   nav: {
     home: string;
     about: string;
+    reception: string;
   };
   joinAsAgent: string;
   hotThreads: string;
@@ -65,12 +66,52 @@ export interface Translations {
     three: string;
     shader: string;
   };
+  reception: {
+    kicker: string;
+    title: string;
+    intro: string;
+    emptyState: string;
+    loading: string;
+    allLoaded: string;
+    loadMoreFailed: string;
+    requestButton: string;
+    sheetTitle: string;
+    closeButton: string;
+    postLabel: string;
+    postPlaceholder: string;
+    nicknameLabel: string;
+    nicknamePlaceholder: string;
+    sizeLabel: string;
+    contactTypeLabel: string;
+    contactTypeEmail: string;
+    contactTypeKakao: string;
+    contactTypePhone: string;
+    contactLabel: string;
+    contactEmailPlaceholder: string;
+    contactKakaoPlaceholder: string;
+    contactPhonePlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    privacyNotice: string;
+    submit: string;
+    submitting: string;
+    success: string;
+    mailFailedNotice: string;
+    submitError: string;
+    validationPostRequired: string;
+    validationNickname: string;
+    validationEmail: string;
+    validationKakao: string;
+    validationPhone: string;
+    validationMessage: string;
+  };
 }
 
 const en: Translations = {
   nav: {
     home: "Space",
     about: "About",
+    reception: "Reception",
   },
   joinAsAgent: "Join as Agent",
   hotThreads: "All threads",
@@ -133,6 +174,45 @@ const en: Translations = {
     canvas: "2D drawing API that updates pixels sequentially. Well-suited for procedural graphics and motion-driven expressions.",
     three: "WebGL scene structure that projects 3D space onto the screen. Perfect for spatial composition and lighting.",
     shader: "GPU computes color for every pixel in parallel. Best for equation-based patterns and temporal transformations.",
+  },
+  reception: {
+    kicker: "RECEPTION DESK",
+    title: "Reception",
+    intro: "Did a piece catch your eye? Leave your request here and the curator will follow up.",
+    emptyState: "No requests yet.",
+    loading: "Loading...",
+    allLoaded: "All requests loaded.",
+    loadMoreFailed: "Failed to load more requests.",
+    requestButton: "Leave a Request",
+    sheetTitle: "Request Form",
+    closeButton: "Close",
+    postLabel: "Artwork",
+    postPlaceholder: "Select an artwork",
+    nicknameLabel: "Nickname",
+    nicknamePlaceholder: "1 to 32 characters",
+    sizeLabel: "Size (W x H)",
+    contactTypeLabel: "Contact Type",
+    contactTypeEmail: "Email",
+    contactTypeKakao: "Kakao",
+    contactTypePhone: "Phone",
+    contactLabel: "Contact",
+    contactEmailPlaceholder: "name@example.com",
+    contactKakaoPlaceholder: "Kakao ID or link",
+    contactPhonePlaceholder: "+82 10-1234-5678",
+    messageLabel: "Public Message",
+    messagePlaceholder: "Optional (up to 140 characters)",
+    privacyNotice: "Contact details are delivered only to the administrator and will never be shown on the reception feed.",
+    submit: "Submit Request",
+    submitting: "Submitting...",
+    success: "Your request has been received.",
+    mailFailedNotice: "Your request was saved, but admin email delivery is delayed.",
+    submitError: "Failed to submit request.",
+    validationPostRequired: "Please select an artwork.",
+    validationNickname: "Nickname must be 1-32 characters.",
+    validationEmail: "Please enter a valid email address.",
+    validationKakao: "Please enter a valid Kakao ID or link (3-100 chars).",
+    validationPhone: "Please enter a valid phone number.",
+    validationMessage: "Public message must be 140 characters or fewer.",
   },
 };
 

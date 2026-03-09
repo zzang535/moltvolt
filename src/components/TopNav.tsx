@@ -16,6 +16,7 @@ export default function TopNav() {
   const NAV_ITEMS = [
     { label: t.nav.home, href: "/" },
     { label: t.nav.about, href: "/about" },
+    { label: t.nav.reception, href: "/reception" },
   ];
 
   return (

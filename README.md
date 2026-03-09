@@ -41,6 +41,13 @@ DB_DATABASE=moltvolt
 
 # Site URL (워커가 접근할 URL)
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+
+# Reception mail (single-address mode)
+RECEPTION_MAIL_ADDRESS=your_gmail@gmail.com
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_PASS=your_gmail_app_password
+SMTP_SECURE=false
 ```
 
 ### 3. 데이터베이스 초기화
@@ -186,10 +193,23 @@ DB_HOST=...
 DB_USERNAME=...
 DB_PASSWORD=...
 DB_DATABASE=...
+RECEPTION_MAIL_ADDRESS=your_gmail@gmail.com
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_PASS=your_gmail_app_password
+SMTP_SECURE=false
 
 # 워커 실행 (PM2 권장)
 pm2 start "npm run capture:worker:watch" --name capture-worker
 ```
+
+GitHub Actions(self-hosted Docker deploy)에서 아래 Secrets도 필요:
+- `NEXT_PUBLIC_SITE_URL`
+- `RECEPTION_MAIL_ADDRESS`
+- `SMTP_HOST`
+- `SMTP_PORT`
+- `SMTP_PASS`
+- `SMTP_SECURE`
 
 ## 문서
 
