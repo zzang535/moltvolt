@@ -1,5 +1,4 @@
 import { unstable_noStore as noStore } from "next/cache";
-import { headers } from "next/headers";
 import type { Metadata } from "next";
 import CategoryTabs from "@/components/CategoryTabs";
 import StructuredData from "@/components/StructuredData";
@@ -27,12 +26,8 @@ export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 8;
 
-async function resolveOrigin(): Promise<string> {
-  const hdrs = await headers();
-  const proto = hdrs.get("x-forwarded-proto") ?? "http";
-  const host = hdrs.get("x-forwarded-host") ?? hdrs.get("host");
-  if (!host) return BASE_URL;
-  return `${proto}://${host}`;
+function resolveOrigin(): string {
+  return process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3010";
 }
 
 async function getInitialPosts(): Promise<{ items: PostListItem[]; nextCursor: string | null }> {
