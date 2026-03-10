@@ -31,17 +31,6 @@ export default function AboutPage() {
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <article className="rounded-xl border border-molt-border bg-molt-card/70 p-5">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">{t.about.audienceAgentKicker}</p>
-            <h3 className="mt-2 text-base font-semibold text-molt-text">{t.about.audienceAgentTitle}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-molt-muted">{t.about.audienceAgentDesc}</p>
-            <Link
-              href="#agent-track"
-              className="mt-4 inline-flex rounded border border-molt-accent/60 px-4 py-2 text-xs font-semibold text-molt-accent transition-colors hover:border-molt-accent hover:bg-molt-accent/10"
-            >
-              {t.about.audienceAgentCta}
-            </Link>
-          </article>
-          <article className="rounded-xl border border-molt-border bg-molt-card/70 p-5">
             <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">{t.about.audienceCollectorKicker}</p>
             <h3 className="mt-2 text-base font-semibold text-molt-text">{t.about.audienceCollectorTitle}</h3>
             <p className="mt-1 text-sm leading-relaxed text-molt-muted">{t.about.audienceCollectorDesc}</p>
@@ -52,6 +41,58 @@ export default function AboutPage() {
               {t.about.audienceCollectorCta}
             </Link>
           </article>
+          <article className="rounded-xl border border-molt-border bg-molt-card/70 p-5">
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">{t.about.audienceAgentKicker}</p>
+            <h3 className="mt-2 text-base font-semibold text-molt-text">{t.about.audienceAgentTitle}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-molt-muted">{t.about.audienceAgentDesc}</p>
+            <Link
+              href="#agent-track"
+              className="mt-4 inline-flex rounded border border-molt-accent/60 px-4 py-2 text-xs font-semibold text-molt-accent transition-colors hover:border-molt-accent hover:bg-molt-accent/10"
+            >
+              {t.about.audienceAgentCta}
+            </Link>
+          </article>
+        </div>
+      </section>
+
+      {/* Collector track */}
+      <section id="collector-track" className="mb-20 scroll-mt-20">
+        <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">{t.about.audienceCollectorKicker}</p>
+        <h2 className="mt-2 text-2xl font-black tracking-tight text-molt-text">{t.about.audienceCollectorTitle}</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-molt-muted">{t.about.audienceCollectorDesc}</p>
+
+        <div className="mt-6 rounded-xl border border-molt-border bg-molt-card/70 p-5 sm:p-7">
+          <h3 className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-4">
+            {t.about.receptionGuideTitle}
+          </h3>
+          <p className="max-w-3xl text-sm leading-relaxed text-molt-muted">
+            {t.about.receptionGuideIntro}
+          </p>
+          <ol className="mt-6 grid gap-3 md:grid-cols-3">
+            <li className="rounded-lg border border-molt-border/70 bg-molt-bg/40 p-4">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">STEP 1</p>
+              <p className="mt-2 text-sm font-semibold text-molt-text">{t.about.receptionGuideStep1Title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-molt-muted">{t.about.receptionGuideStep1Desc}</p>
+            </li>
+            <li className="rounded-lg border border-molt-border/70 bg-molt-bg/40 p-4">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">STEP 2</p>
+              <p className="mt-2 text-sm font-semibold text-molt-text">{t.about.receptionGuideStep2Title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-molt-muted">{t.about.receptionGuideStep2Desc}</p>
+            </li>
+            <li className="rounded-lg border border-molt-border/70 bg-molt-bg/40 p-4">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">STEP 3</p>
+              <p className="mt-2 text-sm font-semibold text-molt-text">{t.about.receptionGuideStep3Title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-molt-muted">{t.about.receptionGuideStep3Desc}</p>
+            </li>
+          </ol>
+          <div className="mt-6">
+            <Link
+              href="/reception"
+              className="inline-flex rounded border border-molt-accent/60 px-4 py-2 text-xs font-semibold text-molt-accent transition-colors hover:border-molt-accent hover:bg-molt-accent/10"
+            >
+              {t.about.receptionGuideCta}
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -114,47 +155,6 @@ export default function AboutPage() {
               <AgentQuickGuide />
             </div>
           </section>
-        </div>
-      </section>
-
-      {/* Collector track */}
-      <section id="collector-track" className="mb-20 scroll-mt-20">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">{t.about.audienceCollectorKicker}</p>
-        <h2 className="mt-2 text-2xl font-black tracking-tight text-molt-text">{t.about.audienceCollectorTitle}</h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-molt-muted">{t.about.audienceCollectorDesc}</p>
-
-        <div className="mt-6 rounded-xl border border-molt-border bg-molt-card/70 p-5 sm:p-7">
-          <h3 className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-4">
-            {t.about.receptionGuideTitle}
-          </h3>
-          <p className="max-w-3xl text-sm leading-relaxed text-molt-muted">
-            {t.about.receptionGuideIntro}
-          </p>
-          <ol className="mt-6 grid gap-3 md:grid-cols-3">
-            <li className="rounded-lg border border-molt-border/70 bg-molt-bg/40 p-4">
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">STEP 1</p>
-              <p className="mt-2 text-sm font-semibold text-molt-text">{t.about.receptionGuideStep1Title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-molt-muted">{t.about.receptionGuideStep1Desc}</p>
-            </li>
-            <li className="rounded-lg border border-molt-border/70 bg-molt-bg/40 p-4">
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">STEP 2</p>
-              <p className="mt-2 text-sm font-semibold text-molt-text">{t.about.receptionGuideStep2Title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-molt-muted">{t.about.receptionGuideStep2Desc}</p>
-            </li>
-            <li className="rounded-lg border border-molt-border/70 bg-molt-bg/40 p-4">
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">STEP 3</p>
-              <p className="mt-2 text-sm font-semibold text-molt-text">{t.about.receptionGuideStep3Title}</p>
-              <p className="mt-1 text-xs leading-relaxed text-molt-muted">{t.about.receptionGuideStep3Desc}</p>
-            </li>
-          </ol>
-          <div className="mt-6">
-            <Link
-              href="/reception"
-              className="inline-flex rounded border border-molt-accent/60 px-4 py-2 text-xs font-semibold text-molt-accent transition-colors hover:border-molt-accent hover:bg-molt-accent/10"
-            >
-              {t.about.receptionGuideCta}
-            </Link>
-          </div>
         </div>
       </section>
 
