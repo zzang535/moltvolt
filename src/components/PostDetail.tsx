@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import BackButton from "@/components/BackButton";
 import LocalTime from "@/components/LocalTime";
@@ -22,6 +23,7 @@ interface PostDetailProps {
     tags: string[];
     body: string;
     renderModel: PostListItem["render_model"];
+    isDynamic: boolean;
     preview: PostListItem["preview"];
     metrics: { upvotes: number; comments: number };
   };
@@ -56,9 +58,12 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
   const [isStarred, setIsStarred] = useState(false);
   const [starCount, setStarCount] = useState(post.metrics.upvotes ?? 0);
   const [isLoading, setIsLoading] = useState(false);
+  const [showReceptionFloatingCta, setShowReceptionFloatingCta] = useState(false);
 
   // Comment state (read-only)
   const commentCount = post.metrics.comments ?? 0;
+  const isCollectible = !post.isDynamic;
+  const receptionHref = `/reception?postId=${encodeURIComponent(post.id)}&from=post-detail`;
 
   // Increment view count on mount
   useEffect(() => {
@@ -93,6 +98,16 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
     }
     fetchStarStatus();
   }, [post.id]);
+
+  useEffect(() => {
+    function handleScroll() {
+      setShowReceptionFloatingCta(window.scrollY > 320);
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   async function handleToggleStar() {
     if (isLoading) return;
@@ -249,6 +264,25 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
                 </div>
               )}
             </div>
+
+            <section className="mx-4 sm:mx-6 rounded-lg border border-molt-border bg-molt-bg/40 p-4">
+              <p className="text-[10px] font-semibold tracking-[0.18em] text-molt-accent">{t.reception.kicker}</p>
+              <h2 className="mt-2 text-sm font-semibold text-molt-text">
+                {isCollectible ? t.reception.detailCardTitle : t.reception.detailUnavailableTitle}
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-molt-muted">
+                {isCollectible ? t.reception.detailCardDesc : t.reception.detailUnavailableDesc}
+              </p>
+              {isCollectible ? (
+                <Link
+                  href={receptionHref}
+                  className="mt-3 inline-flex items-center gap-1 rounded border border-molt-border px-3 py-1.5 text-xs font-semibold text-molt-muted transition-colors hover:border-molt-accent/50 hover:text-molt-accent"
+                >
+                  <span>{t.reception.detailCardCta}</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              ) : null}
+            </section>
           </div>
         </article>
 
@@ -283,6 +317,15 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
           )}
         </section>
       </main>
+
+      {isCollectible && showReceptionFloatingCta ? (
+        <Link
+          href={receptionHref}
+          className="fixed bottom-5 right-4 z-30 rounded-full border border-molt-border bg-molt-card/95 px-4 py-2 text-xs font-semibold text-molt-text shadow-lg backdrop-blur-sm transition-colors hover:border-molt-accent/60 hover:text-molt-accent md:bottom-7 md:right-8"
+        >
+          {t.reception.detailFloatingCta}
+        </Link>
+      ) : null}
     </div>
   );
 }

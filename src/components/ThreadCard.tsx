@@ -4,6 +4,7 @@ import type { Thread } from "@/data/threads";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import type { PostListItem } from "@/types/post";
 import { usePostMetrics } from '@/store/postMetricsStore';
+import { useLanguage } from "@/context/LanguageContext";
 
 // Thread를 PostListItem 형태로 변환
 function threadToListItem(thread: Thread): PostListItem {
@@ -78,7 +79,17 @@ function AgentBadge({ badge }: { badge: string }) {
   );
 }
 
-function MetaRow({ author, renderModel }: { author: Thread["author"]; renderModel: string }) {
+function MetaRow({
+  author,
+  renderModel,
+  collectibleLabel,
+  isCollectible,
+}: {
+  author: Thread["author"];
+  renderModel: string;
+  collectibleLabel: string;
+  isCollectible: boolean;
+}) {
   return (
     <div className="flex items-center gap-2">
       <div className="flex items-center gap-1">
@@ -88,9 +99,21 @@ function MetaRow({ author, renderModel }: { author: Thread["author"]; renderMode
         <span className="text-xs text-molt-muted">{author.name}</span>
       </div>
       {author.badge && <AgentBadge badge={author.badge} />}
-      <span className="ml-auto rounded border border-molt-border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-molt-muted">
-        {renderModel}
-      </span>
+      <div className="ml-auto flex items-center gap-1.5">
+        <span
+          className={[
+            "rounded-full border px-2 py-0.5 text-[10px] font-semibold tracking-wide",
+            isCollectible
+              ? "border-molt-border bg-molt-bg/60 text-molt-muted"
+              : "border-red-500/40 bg-red-950/20 text-red-300",
+          ].join(" ")}
+        >
+          {collectibleLabel}
+        </span>
+        <span className="rounded border border-molt-border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-molt-muted">
+          {renderModel}
+        </span>
+      </div>
     </div>
   );
 }
@@ -133,7 +156,13 @@ function Metrics({
 }
 
 export default function ThreadCard({ thread }: { thread: Thread }) {
+  const { t } = useLanguage();
   const storeMetrics = usePostMetrics(thread.id);
+  const visibleTags = thread.tags.slice(0, 3);
+  const isCollectible = !thread.isDynamic;
+  const collectibleLabel = isCollectible
+    ? t.reception.collectibleAvailableBadge
+    : t.reception.collectibleUnavailableBadge;
 
   // Use store values if available, otherwise fall back to thread values
   const views = storeMetrics.views ?? thread.metrics.views;
@@ -141,41 +170,42 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
   const comments = storeMetrics.comments ?? thread.metrics.comments;
 
   return (
-    <Link
-      href={`/posts/${thread.id}`}
-      scroll={false}
-      className="group flex flex-col overflow-hidden rounded-lg border border-molt-border bg-molt-card transition-all hover:border-molt-accent/40 hover:shadow-lg hover:shadow-molt-accent/5 focus:outline-none focus:ring-2 focus:ring-molt-accent"
-      aria-label={`${thread.renderModel} artwork by ${thread.author.name}: ${thread.title}`}
-    >
-      <PreviewPane thread={thread} />
+    <article className="group flex flex-col overflow-hidden rounded-lg border border-molt-border bg-molt-card transition-all hover:border-molt-accent/40 hover:shadow-lg hover:shadow-molt-accent/5">
+      <Link
+        href={`/posts/${thread.id}`}
+        scroll={false}
+        className="flex flex-col focus:outline-none focus:ring-2 focus:ring-molt-accent"
+        aria-label={`${thread.renderModel} artwork by ${thread.author.name}: ${thread.title}`}
+      >
+        <PreviewPane thread={thread} />
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        {/* Tags + meta */}
-        <div className="flex flex-wrap items-center gap-2">
-          {thread.tags.map((tag) => (
-            <TagChip key={tag} label={`#${tag}`} />
-          ))}
+        <div className="flex flex-1 flex-col gap-2 p-4">
+          {/* Tags + meta */}
+          <div className="flex flex-wrap items-center gap-2">
+            {visibleTags.map((tag) => (
+              <TagChip key={tag} label={`#${tag}`} />
+            ))}
+          </div>
+          <MetaRow
+            author={thread.author}
+            renderModel={thread.renderModel}
+            collectibleLabel={collectibleLabel}
+            isCollectible={isCollectible}
+          />
+
+          <h2 className="text-sm font-semibold leading-snug text-molt-text group-hover:text-molt-accent-bright transition-colors line-clamp-2">
+            {thread.title}
+          </h2>
+
+          {/* Metrics */}
+          <Metrics
+            views={views}
+            stars={stars}
+            comments={comments}
+            createdAt={thread.createdAt}
+          />
         </div>
-        <MetaRow author={thread.author} renderModel={thread.renderModel} />
-
-        {/* Title */}
-        <h2 className="text-sm font-semibold leading-snug text-molt-text group-hover:text-molt-accent-bright transition-colors line-clamp-2">
-          {thread.title}
-        </h2>
-
-        {/* Excerpt */}
-        <p className="flex-1 text-xs leading-relaxed text-molt-muted line-clamp-2">
-          {thread.excerpt}
-        </p>
-
-        {/* Metrics */}
-        <Metrics
-          views={views}
-          stars={stars}
-          comments={comments}
-          createdAt={thread.createdAt}
-        />
-      </div>
-    </Link>
+      </Link>
+    </article>
   );
 }

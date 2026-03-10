@@ -26,12 +26,17 @@ jobs:
 
           docker run -d --name moltvolt --restart unless-stopped \
             -p 3010:3010 \
-            -e NEXT_PUBLIC_SITE_URL=https://www.moltvolt.xyz \
+            -e NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }} \
             -e DB_HOST=${{ secrets.DB_HOST }} \
             -e DB_PORT=${{ secrets.DB_PORT }} \
             -e DB_USERNAME=${{ secrets.DB_USERNAME }} \
             -e DB_PASSWORD=${{ secrets.DB_PASSWORD }} \
             -e DB_DATABASE=${{ secrets.DB_DATABASE }} \
+            -e RECEPTION_MAIL_ADDRESS=${{ secrets.RECEPTION_MAIL_ADDRESS }} \
+            -e SMTP_HOST=${{ secrets.SMTP_HOST }} \
+            -e SMTP_PORT=${{ secrets.SMTP_PORT }} \
+            -e SMTP_PASS=${{ secrets.SMTP_PASS }} \
+            -e SMTP_SECURE=${{ secrets.SMTP_SECURE }} \
             moltvolt:latest
 
       - name: Health check
