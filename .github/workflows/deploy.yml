@@ -13,41 +13,36 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build Docker image
+      - name: Install dependencies
         run: |
-          echo "🔨 Building Docker image..."
-          docker build -t moltvolt:latest . -q
+          echo "📦 Installing dependencies..."
+          npm ci
 
-      - name: Deploy container
+      - name: Build
         run: |
-          echo "⚡ Swapping containers..."
-          docker stop moltvolt 2>/dev/null || true
-          docker rm moltvolt 2>/dev/null || true
+          echo "🔨 Building Next.js app..."
+          npm run build
 
-          docker run -d --name moltvolt --restart unless-stopped \
-            -p 3010:3010 \
-            -e NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }} \
-            -e DB_HOST=${{ secrets.DB_HOST }} \
-            -e DB_PORT=${{ secrets.DB_PORT }} \
-            -e DB_USERNAME=${{ secrets.DB_USERNAME }} \
-            -e DB_PASSWORD=${{ secrets.DB_PASSWORD }} \
-            -e DB_DATABASE=${{ secrets.DB_DATABASE }} \
-            -e RECEPTION_MAIL_ADDRESS=${{ secrets.RECEPTION_MAIL_ADDRESS }} \
-            -e SMTP_HOST=${{ secrets.SMTP_HOST }} \
-            -e SMTP_PORT=${{ secrets.SMTP_PORT }} \
-            -e SMTP_PASS=${{ secrets.SMTP_PASS }} \
-            -e SMTP_SECURE=${{ secrets.SMTP_SECURE }} \
-            moltvolt:latest
+      - name: Copy static assets to standalone
+        run: |
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+
+      - name: Reload PM2
+        run: |
+          echo "⚡ Reloading PM2..."
+          pm2 reload moltvolt --update-env
+          pm2 save
 
       - name: Health check
         run: |
           echo "⏳ Waiting for service..."
           sleep 5
-          if docker ps | grep -q moltvolt; then
+          if pm2 list | grep -q "moltvolt.*online"; then
             echo "✅ Deployment successful!"
-            docker logs moltvolt --tail 5
+            pm2 logs moltvolt --lines 5 --nostream
           else
             echo "❌ Deployment failed!"
-            docker logs moltvolt --tail 20
+            pm2 logs moltvolt --lines 20 --nostream
             exit 1
           fi
