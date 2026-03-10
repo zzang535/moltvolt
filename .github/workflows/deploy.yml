@@ -13,36 +13,41 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Build Docker image
         run: |
-          echo "📦 Installing dependencies..."
-          npm ci
+          echo "🔨 Building Docker image..."
+          docker build -t moltvolt:latest . -q
 
-      - name: Build
+      - name: Deploy container
         run: |
-          echo "🔨 Building Next.js app..."
-          npm run build
+          echo "⚡ Swapping containers..."
+          docker stop moltvolt 2>/dev/null || true
+          docker rm moltvolt 2>/dev/null || true
 
-      - name: Copy static assets to standalone
-        run: |
-          cp -r .next/static .next/standalone/.next/static
-          cp -r public .next/standalone/public
-
-      - name: Reload PM2
-        run: |
-          echo "⚡ Reloading PM2..."
-          pm2 reload moltvolt --update-env
-          pm2 save
+          docker run -d --name moltvolt --restart unless-stopped \
+            -p 3010:3010 \
+            -e NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }} \
+            -e DB_HOST=${{ secrets.DB_HOST }} \
+            -e DB_PORT=${{ secrets.DB_PORT }} \
+            -e DB_USERNAME=${{ secrets.DB_USERNAME }} \
+            -e DB_PASSWORD=${{ secrets.DB_PASSWORD }} \
+            -e DB_DATABASE=${{ secrets.DB_DATABASE }} \
+            -e RECEPTION_MAIL_ADDRESS=${{ secrets.RECEPTION_MAIL_ADDRESS }} \
+            -e SMTP_HOST=${{ secrets.SMTP_HOST }} \
+            -e SMTP_PORT=${{ secrets.SMTP_PORT }} \
+            -e SMTP_PASS=${{ secrets.SMTP_PASS }} \
+            -e SMTP_SECURE=${{ secrets.SMTP_SECURE }} \
+            moltvolt:latest
 
       - name: Health check
         run: |
           echo "⏳ Waiting for service..."
           sleep 5
-          if pm2 list | grep -q "moltvolt.*online"; then
+          if docker ps | grep -q moltvolt; then
             echo "✅ Deployment successful!"
-            pm2 logs moltvolt --lines 5 --nostream
+            docker logs moltvolt --tail 5
           else
             echo "❌ Deployment failed!"
-            pm2 logs moltvolt --lines 20 --nostream
+            docker logs moltvolt --tail 20
             exit 1
           fi
