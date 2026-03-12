@@ -159,7 +159,7 @@ export async function POST(request: NextRequest) {
 // GET으로 상태 확인
 export async function GET() {
   return NextResponse.json({
-    status: 'Worker endpoint ready',
-    usage: 'POST to process one job'
+    status: 'Thumbnail worker endpoint ready',
+    usage: 'POST to process one thumbnail job'
   });
 }

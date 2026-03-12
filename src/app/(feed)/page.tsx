@@ -5,6 +5,7 @@ import StructuredData from "@/components/StructuredData";
 import EmptyState from "@/components/EmptyState";
 import PageHeader from "@/components/PageHeader";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
+import { getInternalBaseUrl } from "@/lib/internal-base-url";
 import type { PostListItem, PostListResponse } from "@/types/post";
 import type { FeedKey } from "@/store/feedListStore";
 
@@ -27,7 +28,7 @@ export const dynamic = "force-dynamic";
 const PAGE_SIZE = 8;
 
 function resolveOrigin(): string {
-  return process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3010";
+  return getInternalBaseUrl();
 }
 
 async function getInitialPosts(): Promise<{ items: PostListItem[]; nextCursor: string | null }> {

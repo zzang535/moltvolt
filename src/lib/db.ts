@@ -17,6 +17,8 @@ const dbConfig = {
 
 let pool: mysql.Pool | null = null;
 let poolError = false;
+let keepaliveIntervalId: NodeJS.Timeout | null = null;
+let keepaliveInFlight = false;
 
 function createPool(): mysql.Pool {
   try {
@@ -36,7 +38,21 @@ function getPool(): mysql.Pool {
     console.log('🔄 Creating new connection pool...');
     pool = createPool();
   }
+  startDBKeepalive();
   return pool;
+}
+
+async function resetPool() {
+  poolError = true;
+
+  if (pool) {
+    try {
+      await pool.end();
+    } catch {
+      // ignore
+    }
+    pool = null;
+  }
 }
 
 export async function connectDB() {
@@ -71,16 +87,7 @@ export async function executeQuery(query: string, params: unknown[] = []) {
     } catch (error) {
       console.error(`❌ Query execution failed (attempt ${attempt}/${maxRetries}):`, error);
       lastError = error;
-      poolError = true;
-
-      if (pool) {
-        try {
-          await pool.end();
-        } catch {
-          // ignore
-        }
-        pool = null;
-      }
+      await resetPool();
 
       if (attempt < maxRetries) {
         const waitTime = 1000 * attempt;
@@ -95,8 +102,65 @@ export async function executeQuery(query: string, params: unknown[] = []) {
   throw lastError;
 }
 
+async function runKeepalive() {
+  if (keepaliveInFlight) {
+    return;
+  }
+
+  keepaliveInFlight = true;
+
+  try {
+    const currentPool = getPool();
+    const connection = await currentPool.getConnection();
+    try {
+      await connection.query('SELECT 1');
+    } finally {
+      connection.release();
+    }
+  } catch (error) {
+    console.error('❌ DB keepalive failed:', error);
+    await resetPool();
+  } finally {
+    keepaliveInFlight = false;
+  }
+}
+
+export function startDBKeepalive() {
+  if (keepaliveIntervalId) {
+    return;
+  }
+
+  const enabled = process.env.DB_KEEPALIVE_ENABLED !== 'false';
+  const intervalMs = parseInt(process.env.DB_KEEPALIVE_INTERVAL_MS || '30000', 10);
+
+  if (!enabled) {
+    console.log('⚠️  DB keepalive disabled (DB_KEEPALIVE_ENABLED=false)');
+    return;
+  }
+
+  console.log(`💓 Starting DB keepalive (interval: ${intervalMs}ms)`);
+
+  keepaliveIntervalId = setInterval(() => {
+    void runKeepalive();
+  }, intervalMs);
+  keepaliveIntervalId.unref?.();
+
+  process.on('SIGTERM', stopDBKeepalive);
+  process.on('SIGINT', stopDBKeepalive);
+}
+
+export function stopDBKeepalive() {
+  if (keepaliveIntervalId) {
+    clearInterval(keepaliveIntervalId);
+    keepaliveIntervalId = null;
+    console.log('🛑 DB keepalive stopped');
+  }
+}
+
 export async function closeDB() {
   try {
+    stopDBKeepalive();
+
     if (pool) {
       await pool.end();
       pool = null;

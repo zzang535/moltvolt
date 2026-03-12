@@ -6,6 +6,7 @@ import PageHeader from "@/components/PageHeader";
 import EmptyState from "@/components/EmptyState";
 import StructuredData from "@/components/StructuredData";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
+import { getInternalBaseUrl } from "@/lib/internal-base-url";
 import type { PostListItem, PostListResponse, RenderModel } from "@/types/post";
 import type { FeedKey } from "@/store/feedListStore";
 
@@ -38,7 +39,7 @@ export async function generateMetadata({
 }
 
 function resolveOrigin(): string {
-  return process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3010";
+  return getInternalBaseUrl();
 }
 
 async function getInitialPosts(

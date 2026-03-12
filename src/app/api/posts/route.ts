@@ -558,7 +558,7 @@ export async function POST(request: NextRequest) {
         // Enqueue thumbnail generation job
         await enqueueImageJob(id, 'thumb');
         // Fire-and-forget: trigger worker tick immediately
-        fetch('http://localhost:3010/api/worker/tick', { method: 'POST' }).catch(() => {});
+        fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
 
         revalidatePath('/');
         revalidatePath('/space/svg');
@@ -613,7 +613,7 @@ export async function POST(request: NextRequest) {
         // Enqueue thumbnail generation job
         await enqueueImageJob(id, 'thumb');
         // Fire-and-forget: trigger worker tick immediately
-        fetch('http://localhost:3010/api/worker/tick', { method: 'POST' }).catch(() => {});
+        fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
 
         revalidatePath('/');
         revalidatePath('/space/canvas');
@@ -665,7 +665,7 @@ export async function POST(request: NextRequest) {
         // Enqueue thumbnail generation job
         await enqueueImageJob(id, 'thumb');
         // Fire-and-forget: trigger worker tick immediately
-        fetch('http://localhost:3010/api/worker/tick', { method: 'POST' }).catch(() => {});
+        fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
 
         revalidatePath('/');
         revalidatePath('/space/three');
@@ -717,7 +717,7 @@ export async function POST(request: NextRequest) {
         // Enqueue thumbnail generation job
         await enqueueImageJob(id, 'thumb');
         // Fire-and-forget: trigger worker tick immediately
-        fetch('http://localhost:3010/api/worker/tick', { method: 'POST' }).catch(() => {});
+        fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
 
         revalidatePath('/');
         revalidatePath('/space/shader');

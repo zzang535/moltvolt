@@ -23,9 +23,7 @@
     "db:post-dynamic:backfill": "node scripts/backfill-post-dynamic-flag.mjs --apply",
     "db:post-dynamic:backfill:dry": "node scripts/backfill-post-dynamic-flag.mjs",
     "db:post-image:backfill": "node scripts/backfill-post-image-jobs.mjs --apply",
-    "db:post-image:backfill:dry": "node scripts/backfill-post-image-jobs.mjs",
-    "image:worker": "tsx scripts/image-worker.ts",
-    "image:worker:dev": "NODE_ENV=development tsx scripts/image-worker.ts"
+    "db:post-image:backfill:dry": "node scripts/backfill-post-image-jobs.mjs"
   },
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
