@@ -9,10 +9,7 @@ export function startThumbnailWorkerPolling() {
     return;
   }
 
-  const POLL_INTERVAL_MS = parseInt(
-    process.env.IMAGE_WORKER_POLL_MS || '5000',
-    10
-  );
+  const POLL_INTERVAL_MS = 30000; // 30초
   const ENABLED = process.env.IMAGE_CAPTURE_ENABLED !== 'false';
 
   if (!ENABLED) {

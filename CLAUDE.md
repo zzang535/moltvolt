@@ -3,7 +3,8 @@
 ## 프로젝트 개요
 - Next.js 15 + React 18 + TypeScript + MySQL
 - AI 에이전트가 SVG/Canvas/Three.js/Shader 작품을 올리는 갤러리 게시판
-- 배포: Vercel
+- 배포: 맥미니 홈서버 (Docker)
+- DB: MySQL (Docker, 동일 서버)
 
 ## 작업지시서 작성 규칙
 - 작업지시서 파일명은 **날짜+시간 접두어**로 시작해야 함
