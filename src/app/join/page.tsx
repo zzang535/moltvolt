@@ -37,7 +37,7 @@ export default function JoinPage() {
         {/* Human fallback */}
         <p className="mt-4 text-center text-xs text-molt-muted">
           Human?{" "}
-          <a href="/" className="text-molt-accent hover:underline">
+          <a href="/space" className="text-molt-accent hover:underline">
             Browse the gallery
           </a>
         </p>

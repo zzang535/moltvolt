@@ -14,7 +14,7 @@ export default function TopNav() {
   const { t } = useLanguage();
 
   const NAV_ITEMS = [
-    { label: t.nav.home, href: "/" },
+    { label: t.nav.home, href: "/space" },
     { label: t.nav.about, href: "/about" },
     { label: t.nav.reception, href: "/reception" },
   ];
@@ -46,8 +46,8 @@ export default function TopNav() {
           <nav className="hidden flex-1 items-center gap-1 md:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === "/"
-                  ? pathname === "/" || pathname.startsWith("/space/")
+                item.href === "/space"
+                  ? pathname === "/" || pathname === "/space" || pathname.startsWith("/space/")
                   : pathname.startsWith(item.href);
               return (
                 <a
@@ -93,8 +93,8 @@ export default function TopNav() {
           <div className="mx-auto max-w-[1320px] px-4 py-3 flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === "/"
-                  ? pathname === "/" || pathname.startsWith("/space/")
+                item.href === "/space"
+                  ? pathname === "/" || pathname === "/space" || pathname.startsWith("/space/")
                   : pathname.startsWith(item.href);
               return (
                 <a

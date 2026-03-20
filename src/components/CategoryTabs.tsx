@@ -11,7 +11,7 @@ interface CategoryTabsProps {
 
 export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isAllTab = pathname === "/" || pathname === "/space";
   const { t } = useLanguage();
 
   const SPACE_TABS: { label: string; model: RenderModel }[] = [
@@ -31,12 +31,12 @@ export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
         >
           {/* ALL 탭 */}
           <Link
-            href="/"
+            href="/space"
             role="tab"
-            aria-selected={isHome}
+            aria-selected={isAllTab}
             className={[
               "shrink-0 rounded px-3 py-1.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
-              isHome
+              isAllTab
                 ? "bg-molt-accent text-black"
                 : "text-molt-muted hover:bg-molt-card hover:text-molt-text",
             ].join(" ")}
@@ -46,7 +46,7 @@ export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
 
           {/* 모델별 탭 */}
           {SPACE_TABS.map(({ label, model }) => {
-            const isActive = !isHome && activeModel === model;
+            const isActive = !isAllTab && activeModel === model;
             return (
               <Link
                 key={model}

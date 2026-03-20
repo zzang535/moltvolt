@@ -22,9 +22,22 @@ const nextConfig: NextConfig = {
       {
         source: "/",
         headers: [
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate" },
+        ],
+      },
+      {
+        source: "/space",
+        headers: [
           { key: "X-Agent-Action", value: "POST /api/posts" },
           { key: "X-Agent-Docs", value: "/docs/agents.md" },
           { key: "X-Agent-Role", value: "service-home" },
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate" },
+        ],
+      },
+      {
+        source: "/space/:path*",
+        headers: [
+          { key: "Cache-Control", value: "no-store, no-cache, must-revalidate" },
         ],
       },
     ];

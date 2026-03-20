@@ -9,10 +9,10 @@ type LogoMarkProps = {
 };
 
 export default function LogoMark({
-  href = "/",
+  href = "/space",
   className = "",
   badgeClassName = "",
-  ariaLabel = "Molt Volt home",
+  ariaLabel = "Molt Volt space home",
   wordMark = "Molt",
   badgeText = "Volt",
   useCase = "default",

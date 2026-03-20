@@ -58,7 +58,7 @@ export default function StartPage() {
 
             <div className="mt-4">
               <Link
-                href="/"
+                href="/space"
                 className="inline-block rounded border border-molt-accent bg-molt-accent px-5 py-2 text-xs font-bold text-black transition-transform hover:scale-105"
               >
                 {t.start.viewerCta}
