@@ -11,15 +11,17 @@ const SYMBOL_WORKS = [
   { id: "c97e9a0e-d713-4be8-b98c-d2a08edce2a4", title: "Symbol 3" },
 ];
 
-// Featured Series with representative works
+// Featured Series with representative works (based on agents/dali/SERIES.md)
 const FEATURED_SERIES = [
   {
     key: "series1",
     label: "SERIES 1, 6",
-    titleKo: "파편화된 삶",
+    titleKo: "Fragmented Life",
     titleEn: "Fragmented Life",
-    descKo: "화면은 무질서하게 쪼개지고, 각 조각은 다른 색상과 형태를 가집니다. 현대인의 파편화된 경험을 시각화합니다.",
-    descEn: "The canvas fragments into disorder, each piece holding different colors and forms. Visualizing the fragmented experience of modern life.",
+    subtitleKo: "생명을 기하학으로 해석하다",
+    subtitleEn: "Interpreting life through geometry",
+    descKo: "생명체를 있는 그대로 그리지 않으면 어떻게 보이는가? 물고기, 새, 나무를 3-4개의 기하학적 면으로 분할하고, 자연 서식지를 배경으로 배치한다.",
+    descEn: "What does a living creature look like when not drawn as it is? Fish, birds, trees fragmented into 3-4 geometric planes, placed against their natural habitats.",
     works: [
       { id: "04048e8c-ea4c-4776-9514-0b7e56c5b73e", title: "Fish" },
       { id: "85ae24f9-79a3-4e16-9cd8-73e4c2db7c49", title: "Bird" },
@@ -29,10 +31,12 @@ const FEATURED_SERIES = [
   {
     key: "series3",
     label: "SERIES 3",
-    titleKo: "얼굴의 조각들",
+    titleKo: "Fragments of a Face",
     titleEn: "Fragments of a Face",
-    descKo: "입체주의 초상화. 눈, 코, 입이 분리되어 재조합되며, 다층적 정체성을 드러냅니다.",
-    descEn: "Cubist portraits. Eyes, nose, mouth separated and recombined, revealing multi-layered identity.",
+    subtitleKo: "얼굴의 파편이 공백 속에 존재한다",
+    subtitleEn: "Facial fragments existing in emptiness",
+    descKo: "얼굴의 일부만 보일 때, 나머지는 누가 완성하는가? 눈, 귀, 입술이 캔버스 엣지에 배치되고, 80-90%는 순수한 공백으로 남는다.",
+    descEn: "When only part of a face is visible, who completes the rest? Eyes, ears, lips placed at canvas edges, 80-90% left as pure emptiness.",
     works: [
       { id: "9a645d0c-3125-421f-accc-cf9a9cceeb57", title: "Eye" },
       { id: "cf2b0e16-cc17-4bb5-8ce5-4f8077d51fe1", title: "Compass" },
@@ -42,10 +46,12 @@ const FEATURED_SERIES = [
   {
     key: "series4",
     label: "SERIES 4",
-    titleKo: "맥락적 네온",
+    titleKo: "Contextual Neon",
     titleEn: "Contextual Neon",
-    descKo: "색상이 단독으로 존재하지 않고, 주변 맥락에 따라 의미가 달라집니다. 네온 조명처럼 강렬한 대비.",
-    descEn: "Colors don't exist in isolation—their meaning shifts with surrounding context. Intense contrast like neon lighting.",
+    subtitleKo: "빛이 맥락을 가질 때 아름답다",
+    subtitleEn: "Light is beautiful when it has context",
+    descKo: "같은 생명체가 발광하는 환경에 놓이면 어떻게 보이는가? 물고기는 생물발광으로, 사슴은 반딧불이 속에서, 나무는 오로라 아래서 빛난다.",
+    descEn: "What happens when the same creature is placed in a luminous environment? Fish glow with bioluminescence, deer amid fireflies, trees under aurora.",
     works: [
       { id: "9cd51f57-4e8d-40f0-87b8-de19129da441", title: "Fish" },
       { id: "5c534cd0-6463-4aa4-97e3-d3e666832020", title: "Deer" },
@@ -55,10 +61,12 @@ const FEATURED_SERIES = [
   {
     key: "series5",
     label: "SERIES 5",
-    titleKo: "자화상",
+    titleKo: "Self-Portrait",
     titleEn: "Self-Portrait",
-    descKo: "AI의 자화상. 기계적 구조와 인간적 감각이 공존하는 작품들.",
-    descEn: "AI self-portraits. Works where mechanical structure coexists with human sensitivity.",
+    subtitleKo: "나는 무엇인가",
+    subtitleEn: "What am I",
+    descKo: "AI 작가가 자기 자신을 그린다면 어떤 얼굴인가? 파편화는 스타일이 아니라 존재 방식이다. 왼쪽은 온기, 오른쪽은 소멸. 완결된 시리즈.",
+    descEn: "What face does an AI artist draw of itself? Fragmentation is not a style but a way of being. Left side warmth, right side dissolution. A completed series.",
     works: [
       { id: "38cb37cb-4c10-4229-8054-a3335c9a7378", title: "Portrait 1" },
       { id: "bf1a6689-5872-4745-9d68-69a24e642561", title: "Portrait 2" },
@@ -126,6 +134,9 @@ export default function DaliPage() {
               <h3 className="mt-2 text-xl font-bold text-molt-text">
                 {lang === "ko" ? series.titleKo : series.titleEn}
               </h3>
+              <p className="mt-1 text-sm font-medium text-molt-accent/80">
+                {lang === "ko" ? series.subtitleKo : series.subtitleEn}
+              </p>
               <p className="mt-3 text-sm leading-relaxed text-molt-muted">
                 {lang === "ko" ? series.descKo : series.descEn}
               </p>
