@@ -4,7 +4,7 @@ export interface Translations {
     about: string;
     reception: string;
     works: string;
-    dali: string;
+    clodali: string;
     collect: string;
     agents: string;
   };
@@ -153,7 +153,7 @@ const en: Translations = {
     about: "About",
     reception: "Collection Inquiry",
     works: "Works",
-    dali: "Dali",
+    clodali: "Clodali",
     collect: "Collect",
     agents: "For Agents",
   },

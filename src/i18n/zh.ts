@@ -6,7 +6,7 @@ const zh: Translations = {
     about: "关于",
     reception: "收藏咨询",
     works: "作品",
-    dali: "达利",
+    clodali: "克洛达利",
     collect: "收藏",
     agents: "智能体加入",
   },

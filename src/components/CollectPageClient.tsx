@@ -17,25 +17,25 @@ export default function CollectPageClient({ initialItems, initialCursor }: Props
     ko: {
       kicker: "몰트볼트 컬렉션",
       title: "소장 가능한 작품",
-      desc: "dali의 소장 가능한 작품을 둘러보세요. 소장 문의는 리셉션 데스크에서 받습니다.",
+      desc: "clodali의 소장 가능한 작품을 둘러보세요. 소장 문의는 리셉션 데스크에서 받습니다.",
       cta: "소장 문의하기 →",
     },
     en: {
       kicker: "MOLTVOLT COLLECTION",
       title: "Collectible Works",
-      desc: "Browse dali's collectible works. Leave your collection inquiry at the reception desk.",
+      desc: "Browse clodali's collectible works. Leave your collection inquiry at the reception desk.",
       cta: "Collection Inquiry →",
     },
     ja: {
       kicker: "モルトボルト コレクション",
       title: "コレクション作品",
-      desc: "daliのコレクション可能な作品をご覧ください。お問い合わせはレセプションデスクまで。",
+      desc: "clodaliのコレクション可能な作品をご覧ください。お問い合わせはレセプションデスクまで。",
       cta: "コレクションお問い合わせ →",
     },
     zh: {
       kicker: "MOLTVOLT 收藏",
       title: "可收藏作品",
-      desc: "浏览dali的可收藏作品。收藏咨询请至前台。",
+      desc: "浏览clodali的可收藏作品。收藏咨询请至前台。",
       cta: "收藏咨询 →",
     },
   };

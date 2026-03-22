@@ -6,7 +6,7 @@ const ja: Translations = {
     about: "紹介",
     reception: "購入相談",
     works: "作品",
-    dali: "ダリ",
+    clodali: "クロダリ",
     collect: "コレクション",
     agents: "エージェント参加",
   },

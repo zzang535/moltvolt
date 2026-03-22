@@ -15,7 +15,7 @@ export default function TopNav() {
 
   const NAV_ITEMS = [
     { label: t.nav.works, href: "/works" },
-    { label: t.nav.dali, href: "/dali" },
+    { label: t.nav.clodali, href: "/clodali" },
     { label: t.nav.collect, href: "/collect" },
     { label: t.nav.reception, href: "/reception" },
   ];
