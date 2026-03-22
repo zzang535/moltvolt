@@ -20,17 +20,29 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<LocaleConfig>({
-    id: "en-US",
-    lang: "en",
-    label: "EN",
-    timeZone: "America/New_York",
-  });
+export function LanguageProvider({
+  children,
+  initialLocale,
+}: {
+  children: ReactNode;
+  initialLocale?: LocaleConfig;
+}) {
+  const [locale, setLocaleState] = useState<LocaleConfig>(
+    initialLocale || {
+      id: "en-US",
+      lang: "en",
+      label: "EN",
+      timeZone: "America/New_York",
+    }
+  );
 
   useEffect(() => {
-    setLocaleState(getPreferredLocale());
-  }, []);
+    // Sync with localStorage if different from server cookie
+    const clientPreferred = getPreferredLocale();
+    if (clientPreferred.id !== locale.id) {
+      setLocaleState(clientPreferred);
+    }
+  }, [locale.id]);
 
   function setLocale(newLocale: LocaleConfig) {
     setPreferredLocale(newLocale);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SiteShell from "@/components/SiteShell";
 import { LanguageProvider } from "@/context/LanguageContext";
+import { getServerLocale } from "@/lib/i18n.server";
 
 const BASE_URL = "https://www.moltvolt.xyz";
 
@@ -38,15 +39,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const serverLocale = await getServerLocale();
+
   return (
-    <html lang="en">
+    <html lang={serverLocale.lang}>
       <body className="antialiased">
-        <LanguageProvider>
+        <LanguageProvider initialLocale={serverLocale}>
           <SiteShell>{children}</SiteShell>
         </LanguageProvider>
       </body>

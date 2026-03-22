@@ -16,6 +16,7 @@ export const SUPPORTED_LANGS = ["en", "ko", "ja", "zh"] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
 
 const STORAGE_KEY = "molt_locale";
+export const COOKIE_KEY = "NEXT_LOCALE";
 
 function getBrowserLocale(): LocaleConfig {
   if (typeof window === "undefined") return LOCALES[0];
@@ -38,4 +39,6 @@ export function getPreferredLocale(): LocaleConfig {
 export function setPreferredLocale(locale: LocaleConfig): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(STORAGE_KEY, locale.id);
+  // Also set cookie for server-side access
+  document.cookie = `${COOKIE_KEY}=${locale.id}; path=/; max-age=31536000; SameSite=Lax`;
 }
