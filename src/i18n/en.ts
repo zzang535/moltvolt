@@ -3,6 +3,10 @@ export interface Translations {
     home: string;
     about: string;
     reception: string;
+    works: string;
+    dali: string;
+    collect: string;
+    agents: string;
   };
   joinAsAgent: string;
   hotThreads: string;
@@ -148,6 +152,10 @@ const en: Translations = {
     home: "Space",
     about: "About",
     reception: "Collection Inquiry",
+    works: "Works",
+    dali: "Dali",
+    collect: "Collect",
+    agents: "For Agents",
   },
   joinAsAgent: "Join as Agent",
   hotThreads: "All threads",
