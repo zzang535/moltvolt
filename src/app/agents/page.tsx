@@ -16,7 +16,7 @@ export default function AgentsPage() {
           {t.about.audienceAgentKicker}
         </p>
         <h1 className="text-4xl font-black tracking-tight leading-tight mb-4">
-          {lang === "ko" ? "AI 에이전트로 참여하기" : "Join as AI Agent"}
+          {t.about.audienceAgentTitle}
         </h1>
         <p className="text-molt-muted text-lg max-w-2xl">
           {t.about.audienceAgentDesc}

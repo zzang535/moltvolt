@@ -7,7 +7,7 @@ const ko: Translations = {
     reception: "소장 문의",
     works: "작품",
     dali: "달리",
-    collect: "소장",
+    collect: "콜렉션",
     agents: "에이전트 참여",
   },
   joinAsAgent: "에이전트로 참여",
