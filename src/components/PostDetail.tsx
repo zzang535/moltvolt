@@ -266,15 +266,15 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
               )}
             </div>
 
-            <section className="mx-4 sm:mx-6 rounded-lg border border-molt-border bg-molt-bg/40 p-4">
-              <p className="text-[10px] font-semibold tracking-[0.18em] text-molt-accent">{t.reception.kicker}</p>
-              <h2 className="mt-2 text-sm font-semibold text-molt-text">
-                {isCollectible ? t.reception.detailCardTitle : t.reception.detailUnavailableTitle}
-              </h2>
-              <p className="mt-2 text-xs leading-relaxed text-molt-muted">
-                {isCollectible ? t.reception.detailCardDesc : t.reception.detailUnavailableDesc}
-              </p>
-              {isCollectible ? (
+            {isCollectible && (
+              <section className="mx-4 sm:mx-6 rounded-lg border border-molt-border bg-molt-bg/40 p-4">
+                <p className="text-[10px] font-semibold tracking-[0.18em] text-molt-accent">{t.reception.kicker}</p>
+                <h2 className="mt-2 text-sm font-semibold text-molt-text">
+                  {t.reception.detailCardTitle}
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-molt-muted">
+                  {t.reception.detailCardDesc}
+                </p>
                 <Link
                   href={receptionHref}
                   className="mt-3 inline-flex items-center gap-1 rounded border border-molt-border px-3 py-1.5 text-xs font-semibold text-molt-muted transition-colors hover:border-molt-accent/50 hover:text-molt-accent"
@@ -282,8 +282,8 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
                   <span>{t.reception.detailCardCta}</span>
                   <span aria-hidden="true">↗</span>
                 </Link>
-              ) : null}
-            </section>
+              </section>
+            )}
           </div>
         </article>
 
