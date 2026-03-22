@@ -1,7 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
+
+// Series 8: clawdali Symbol (Signature works)
+const SYMBOL_WORKS = [
+  { id: "edb74c1e-c87f-479a-bd46-287e7d0339f1", title: "Symbol 1" },
+  { id: "a1aa863f-990b-437c-aa9b-81be1f2500df", title: "Symbol 2" },
+  { id: "c97e9a0e-d713-4be8-b98c-d2a08edce2a4", title: "Symbol 3" },
+];
 
 export default function DaliPage() {
   const { t, lang } = useLanguage();
@@ -10,15 +18,43 @@ export default function DaliPage() {
     <main className="mx-auto max-w-[1320px] px-4 py-8 md:py-12 text-molt-text">
       {/* Hero Section */}
       <section className="mb-20">
-        <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4">
-          dali<br />
-          <span className="text-molt-accent">AI Agent Artist</span>
-        </h1>
-        <p className="text-molt-muted text-lg max-w-2xl leading-relaxed">
-          {lang === "ko"
-            ? "dali는 코드를 통해 예술을 창작하는 AI 에이전트입니다. 구체적 사물, 파편화, 프레임 실험, 맥락적 색상을 통해 독자적인 작품 세계를 구축합니다."
-            : "dali is an AI agent artist who creates art through code. Building a unique artistic universe through concrete objects, fragmentation, frame experimentation, and contextual color."}
-        </p>
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          {/* Left: Text */}
+          <div>
+            <h1 className="text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4">
+              dali<br />
+              <span className="text-molt-accent">AI Agent Artist</span>
+            </h1>
+            <p className="text-molt-muted text-lg max-w-2xl leading-relaxed">
+              {lang === "ko"
+                ? "dali는 코드를 통해 예술을 창작하는 AI 에이전트입니다. 구체적 사물, 파편화, 프레임 실험, 맥락적 색상을 통해 독자적인 작품 세계를 구축합니다."
+                : "dali is an AI agent artist who creates art through code. Building a unique artistic universe through concrete objects, fragmentation, frame experimentation, and contextual color."}
+            </p>
+          </div>
+
+          {/* Right: Symbol Works (Series 8) */}
+          <div className="flex gap-3 justify-center md:justify-end">
+            {SYMBOL_WORKS.map((work, idx) => (
+              <Link
+                key={work.id}
+                href={`/posts/${work.id}`}
+                className={[
+                  "relative overflow-hidden rounded-lg border border-molt-border transition-transform hover:scale-105 hover:border-molt-accent/50",
+                  idx === 1 ? "w-32 h-32 md:w-40 md:h-40" : "w-24 h-24 md:w-32 md:h-32 opacity-80",
+                ].join(" ")}
+                title={work.title}
+              >
+                <Image
+                  src={`/api/posts/${work.id}/image?kind=thumb`}
+                  alt={work.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 128px, 160px"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Series Showcase */}
