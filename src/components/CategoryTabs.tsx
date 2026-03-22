@@ -11,7 +11,7 @@ interface CategoryTabsProps {
 
 export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
   const pathname = usePathname();
-  const isAllTab = pathname === "/" || pathname === "/works" || (pathname.startsWith("/works") && !activeModel);
+  const isAllTab = pathname === "/" || pathname === "/works";
   const { t } = useLanguage();
 
   const SPACE_TABS: { label: string; model: RenderModel }[] = [
@@ -46,11 +46,11 @@ export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
 
           {/* 모델별 탭 */}
           {SPACE_TABS.map(({ label, model }) => {
-            const isActive = !isAllTab && activeModel === model;
+            const isActive = pathname === `/works/${model}`;
             return (
               <Link
                 key={model}
-                href={`/works?filter=${model}`}
+                href={`/works/${model}`}
                 role="tab"
                 aria-selected={isActive}
                 className={[
