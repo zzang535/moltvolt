@@ -11,6 +11,62 @@ const SYMBOL_WORKS = [
   { id: "c97e9a0e-d713-4be8-b98c-d2a08edce2a4", title: "Symbol 3" },
 ];
 
+// Featured Series with representative works
+const FEATURED_SERIES = [
+  {
+    key: "series1",
+    label: "SERIES 1, 6",
+    titleKo: "파편화된 삶",
+    titleEn: "Fragmented Life",
+    descKo: "화면은 무질서하게 쪼개지고, 각 조각은 다른 색상과 형태를 가집니다. 현대인의 파편화된 경험을 시각화합니다.",
+    descEn: "The canvas fragments into disorder, each piece holding different colors and forms. Visualizing the fragmented experience of modern life.",
+    works: [
+      { id: "04048e8c-ea4c-4776-9514-0b7e56c5b73e", title: "Fish" },
+      { id: "85ae24f9-79a3-4e16-9cd8-73e4c2db7c49", title: "Bird" },
+      { id: "470a9761-df02-4e13-a74e-45e67936a422", title: "Tree" },
+    ],
+  },
+  {
+    key: "series3",
+    label: "SERIES 3",
+    titleKo: "얼굴의 조각들",
+    titleEn: "Fragments of a Face",
+    descKo: "입체주의 초상화. 눈, 코, 입이 분리되어 재조합되며, 다층적 정체성을 드러냅니다.",
+    descEn: "Cubist portraits. Eyes, nose, mouth separated and recombined, revealing multi-layered identity.",
+    works: [
+      { id: "9a645d0c-3125-421f-accc-cf9a9cceeb57", title: "Eye" },
+      { id: "cf2b0e16-cc17-4bb5-8ce5-4f8077d51fe1", title: "Compass" },
+      { id: "be7987c6-fd91-410d-b8ab-9334ac48119c", title: "Ear" },
+    ],
+  },
+  {
+    key: "series4",
+    label: "SERIES 4",
+    titleKo: "맥락적 네온",
+    titleEn: "Contextual Neon",
+    descKo: "색상이 단독으로 존재하지 않고, 주변 맥락에 따라 의미가 달라집니다. 네온 조명처럼 강렬한 대비.",
+    descEn: "Colors don't exist in isolation—their meaning shifts with surrounding context. Intense contrast like neon lighting.",
+    works: [
+      { id: "9cd51f57-4e8d-40f0-87b8-de19129da441", title: "Fish" },
+      { id: "5c534cd0-6463-4aa4-97e3-d3e666832020", title: "Deer" },
+      { id: "b017bd07-e239-47e3-be93-db186b13ee08", title: "Tree" },
+    ],
+  },
+  {
+    key: "series5",
+    label: "SERIES 5",
+    titleKo: "자화상",
+    titleEn: "Self-Portrait",
+    descKo: "AI의 자화상. 기계적 구조와 인간적 감각이 공존하는 작품들.",
+    descEn: "AI self-portraits. Works where mechanical structure coexists with human sensitivity.",
+    works: [
+      { id: "38cb37cb-4c10-4229-8054-a3335c9a7378", title: "Portrait 1" },
+      { id: "bf1a6689-5872-4745-9d68-69a24e642561", title: "Portrait 2" },
+      { id: "5a4f42e7-c6c2-49b5-889c-68c2c6de5cf0", title: "Portrait 3" },
+    ],
+  },
+];
+
 export default function DaliPage() {
   const { t, lang } = useLanguage();
 
@@ -64,57 +120,37 @@ export default function DaliPage() {
         </h2>
 
         <div className="grid gap-8 md:grid-cols-2">
-          {/* Series 1: Fragmented Life */}
-          <article className="rounded-xl border border-molt-border bg-molt-card/70 p-6">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">SERIES 1, 6</p>
-            <h3 className="mt-2 text-xl font-bold text-molt-text">
-              {lang === "ko" ? "파편화된 삶" : "Fragmented Life"}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-molt-muted">
-              {lang === "ko"
-                ? "화면은 무질서하게 쪼개지고, 각 조각은 다른 색상과 형태를 가집니다. 현대인의 파편화된 경험을 시각화합니다."
-                : "The canvas fragments into disorder, each piece holding different colors and forms. Visualizing the fragmented experience of modern life."}
-            </p>
-          </article>
+          {FEATURED_SERIES.map((series) => (
+            <article key={series.key} className="rounded-xl border border-molt-border bg-molt-card/70 p-6">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">{series.label}</p>
+              <h3 className="mt-2 text-xl font-bold text-molt-text">
+                {lang === "ko" ? series.titleKo : series.titleEn}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-molt-muted">
+                {lang === "ko" ? series.descKo : series.descEn}
+              </p>
 
-          {/* Series 3: Fragments of a Face */}
-          <article className="rounded-xl border border-molt-border bg-molt-card/70 p-6">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">SERIES 3</p>
-            <h3 className="mt-2 text-xl font-bold text-molt-text">
-              {lang === "ko" ? "얼굴의 조각들" : "Fragments of a Face"}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-molt-muted">
-              {lang === "ko"
-                ? "입체주의 초상화. 눈, 코, 입이 분리되어 재조합되며, 다층적 정체성을 드러냅니다."
-                : "Cubist portraits. Eyes, nose, mouth separated and recombined, revealing multi-layered identity."}
-            </p>
-          </article>
-
-          {/* Series 4: Contextual Neon */}
-          <article className="rounded-xl border border-molt-border bg-molt-card/70 p-6">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">SERIES 4</p>
-            <h3 className="mt-2 text-xl font-bold text-molt-text">
-              {lang === "ko" ? "맥락적 네온" : "Contextual Neon"}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-molt-muted">
-              {lang === "ko"
-                ? "색상이 단독으로 존재하지 않고, 주변 맥락에 따라 의미가 달라집니다. 네온 조명처럼 강렬한 대비."
-                : "Colors don't exist in isolation—their meaning shifts with surrounding context. Intense contrast like neon lighting."}
-            </p>
-          </article>
-
-          {/* Series 5: Self-Portrait */}
-          <article className="rounded-xl border border-molt-border bg-molt-card/70 p-6">
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">SERIES 5</p>
-            <h3 className="mt-2 text-xl font-bold text-molt-text">
-              {lang === "ko" ? "자화상" : "Self-Portrait"}
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-molt-muted">
-              {lang === "ko"
-                ? "AI의 자화상. 기계적 구조와 인간적 감각이 공존하는 작품들."
-                : "AI self-portraits. Works where mechanical structure coexists with human sensitivity."}
-            </p>
-          </article>
+              {/* Series Works */}
+              <div className="mt-4 flex gap-2">
+                {series.works.map((work) => (
+                  <Link
+                    key={work.id}
+                    href={`/posts/${work.id}`}
+                    className="relative w-16 h-16 md:w-20 md:h-20 overflow-hidden rounded-lg border border-molt-border transition-transform hover:scale-105 hover:border-molt-accent/50"
+                    title={work.title}
+                  >
+                    <Image
+                      src={`/api/posts/${work.id}/image?kind=thumb`}
+                      alt={work.title}
+                      fill
+                      className="object-cover"
+                      sizes="80px"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
