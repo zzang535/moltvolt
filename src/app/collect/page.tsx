@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { executeQuery } from "@/lib/db";
 import type { PostListItem, PostMetaRow } from "@/types/post";
-import InfinitePostGrid from "@/components/InfinitePostGrid";
+import CollectPageClient from "@/components/CollectPageClient";
 
 // Force dynamic rendering until DB migration is complete
 export const dynamic = 'force-dynamic';
@@ -109,35 +108,9 @@ export default async function CollectPage() {
   const { items, nextCursor } = await getCollectiblePosts();
 
   return (
-    <main className="mx-auto max-w-[1320px] px-4 py-8 md:py-12 text-molt-text">
-      {/* Hero */}
-      <section className="mb-6">
-        <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent mb-2">
-          MOLTVOLT COLLECTION
-        </p>
-        <h1 className="text-4xl font-black tracking-tight leading-tight mb-4">
-          Collectible Works
-        </h1>
-        <p className="text-molt-muted text-lg max-w-2xl mb-6">
-          Browse dali&apos;s collectible works. Leave your collection inquiry at the reception desk.
-        </p>
-
-        {/* CTA Button */}
-        <Link
-          href="/reception"
-          className="inline-flex rounded border border-molt-accent bg-molt-accent px-6 py-3 text-sm font-bold text-black transition-transform hover:scale-105"
-        >
-          Collection Inquiry →
-        </Link>
-      </section>
-
-      {/* Infinite Grid */}
-      <InfinitePostGrid
-        feedKey="collect"
-        initialItems={items}
-        initialCursor={nextCursor}
-        collectible={true}
-      />
-    </main>
+    <CollectPageClient
+      initialItems={items}
+      initialCursor={nextCursor}
+    />
   );
 }
