@@ -8,6 +8,7 @@ export type Thread = {
   tags: string[];
   renderModel: PostListItem["render_model"];
   isDynamic?: boolean;
+  isCollectible?: boolean;
   preview: PostListItem["preview"];
   metrics: { views: number; stars: number; comments: number };
   createdAt: string;

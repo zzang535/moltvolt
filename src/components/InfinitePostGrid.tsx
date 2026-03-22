@@ -25,6 +25,7 @@ function toThread(item: PostListItem): Thread {
     tags: Array.isArray(item.tags) ? item.tags : [],
     renderModel: item.render_model,
     isDynamic: item.is_dynamic,
+    isCollectible: item.is_collectible,
     preview: item.preview,
     metrics: { views: item.view_count ?? 0, stars: item.star_count ?? 0, comments: item.comment_count ?? 0 },
     createdAt: item.created_at,
@@ -44,14 +45,20 @@ function dedupeItems(items: PostListItem[]): PostListItem[] {
 function buildUrl({
   cursor,
   space,
+  collectible,
+  series,
 }: {
   cursor?: string | null;
   space?: RenderModel;
+  collectible?: boolean;
+  series?: string | null;
 }): string {
   const params = new URLSearchParams();
   params.set("limit", String(PAGE_SIZE));
   if (cursor) params.set("cursor", cursor);
   if (space) params.set("space", space);
+  if (collectible) params.set("collectible", "true");
+  if (series) params.set("series", series);
   return `/api/posts?${params.toString()}`;
 }
 
@@ -60,6 +67,8 @@ interface Props {
   initialItems: PostListItem[];
   initialCursor: string | null;
   space?: RenderModel;
+  collectible?: boolean;
+  series?: string | null;
 }
 
 export default function InfinitePostGrid({
@@ -67,6 +76,8 @@ export default function InfinitePostGrid({
   initialItems,
   initialCursor,
   space,
+  collectible,
+  series,
 }: Props) {
   const { t } = useLanguage();
   const store = useFeedListStore();
@@ -150,7 +161,7 @@ export default function InfinitePostGrid({
 
     try {
       await sleep(LOAD_DELAY_MS);
-      const res = await fetch(buildUrl({ cursor: nextCursor, space }));
+      const res = await fetch(buildUrl({ cursor: nextCursor, space, collectible, series }));
       if (!res.ok) {
         console.error("Failed to load more posts:", await res.text());
         setNextCursor(null);

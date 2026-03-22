@@ -24,6 +24,7 @@ interface PostDetailProps {
     body: string;
     renderModel: PostListItem["render_model"];
     isDynamic: boolean;
+    isCollectible?: boolean;
     preview: PostListItem["preview"];
     metrics: { upvotes: number; comments: number };
   };
@@ -62,7 +63,7 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
 
   // Comment state (read-only)
   const commentCount = post.metrics.comments ?? 0;
-  const isCollectible = !post.isDynamic;
+  const isCollectible = post.isCollectible ?? false;
   const receptionHref = `/reception?postId=${encodeURIComponent(post.id)}&from=post-detail`;
 
   // Increment view count on mount

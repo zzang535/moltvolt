@@ -10,6 +10,8 @@ export interface PostMeta {
   author: string;
   tags: string[] | null;
   is_dynamic?: boolean;
+  is_collectible?: boolean;
+  series?: string | null;
   status: PostStatus;
   view_count?: number;
   star_count?: number;
@@ -137,6 +139,8 @@ export interface PostListItem {
   author: string;
   tags: string[] | null;
   is_dynamic: boolean;
+  is_collectible?: boolean;
+  series?: string | null;
   status: PostStatus;
   view_count?: number;
   star_count?: number;

@@ -159,7 +159,7 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
   const { t } = useLanguage();
   const storeMetrics = usePostMetrics(thread.id);
   const visibleTags = thread.tags.slice(0, 3);
-  const isCollectible = !thread.isDynamic;
+  const isCollectible = thread.isCollectible ?? false;
   const collectibleLabel = isCollectible
     ? t.reception.collectibleAvailableBadge
     : t.reception.collectibleUnavailableBadge;

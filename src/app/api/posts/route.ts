@@ -268,7 +268,7 @@ function parseTags(tags: string[] | string | null): string[] | null {
   return Array.isArray(tags) ? tags : (tags ? JSON.parse(tags) : null);
 }
 
-// GET /api/posts?limit=12&cursor=<base64(created_at|id)>&space=svg|canvas|three|shader
+// GET /api/posts?limit=12&cursor=<base64(created_at|id)>&space=svg|canvas|three|shader&collectible=true&series={name}
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -278,6 +278,8 @@ export async function GET(request: NextRequest) {
       : 12;
     const rawCursor = searchParams.get('cursor') || null;
     const space = searchParams.get('space') as RenderModel | null;
+    const collectible = searchParams.get('collectible') === 'true';
+    const series = searchParams.get('series') || null;
 
     // space 필터 유효성 검사
     if (space && !VALID_RENDER_MODELS.includes(space)) {
@@ -292,7 +294,7 @@ export async function GET(request: NextRequest) {
     `;
 
     const selectPreview = `
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.status,
+      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.is_collectible, p.series, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
@@ -309,7 +311,11 @@ export async function GET(request: NextRequest) {
     let params: unknown[];
 
     const spaceFilter = space ? 'AND p.render_model = ?' : '';
+    const collectibleFilter = collectible ? 'AND p.is_collectible = 1' : '';
+    const seriesFilter = series ? 'AND p.series = ?' : '';
+
     const spaceParam = space ? [space] : [];
+    const seriesParam = series ? [series] : [];
 
     if (rawCursor) {
       const parsed = decodeCursor(rawCursor);
@@ -326,14 +332,14 @@ export async function GET(request: NextRequest) {
         ${previewJoin}
         WHERE p.status = 'published'
           ${spaceFilter}
+          ${collectibleFilter}
+          ${seriesFilter}
           AND (UNIX_TIMESTAMP(p.created_at) < ? OR (UNIX_TIMESTAMP(p.created_at) = ? AND p.id < ?))
         ORDER BY p.created_at DESC, p.id DESC
         LIMIT ${limit + 1}
       `;
 
-      params = space
-        ? [space, ts, ts, parsed.id]
-        : [ts, ts, parsed.id];
+      params = [...spaceParam, ...seriesParam, ts, ts, parsed.id];
     } else {
       query = `
         SELECT ${selectPreview}
@@ -341,21 +347,23 @@ export async function GET(request: NextRequest) {
         ${previewJoin}
         WHERE p.status = 'published'
           ${spaceFilter}
+          ${collectibleFilter}
+          ${seriesFilter}
         ORDER BY p.created_at DESC, p.id DESC
         LIMIT ${limit + 1}
       `;
 
-      params = space
-        ? [space]
-        : [];
+      params = [...spaceParam, ...seriesParam];
     }
 
-    const rows = await executeQuery(query, params) as (Omit<PostMetaRow, 'is_dynamic'> & {
+    const rows = await executeQuery(query, params) as (Omit<PostMetaRow, 'is_dynamic' | 'is_collectible'> & {
       view_count: number;
       star_count: number;
       comment_count: number;
       created_at_ts: number;
       is_dynamic: number;
+      is_collectible: number;
+      series: string | null;
       image_status: string | null;
       image_width: number | null;
       image_height: number | null;
@@ -394,6 +402,8 @@ export async function GET(request: NextRequest) {
         author: row.author,
         tags: parseTags(row.tags),
         is_dynamic: row.is_dynamic === 1,
+        is_collectible: row.is_collectible === 1,
+        series: row.series ?? null,
         status: row.status,
         view_count: row.view_count ?? 0,
         star_count: row.star_count ?? 0,
