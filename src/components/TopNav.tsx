@@ -17,6 +17,7 @@ export default function TopNav() {
     { label: t.nav.works, href: "/works" },
     { label: t.nav.dali, href: "/dali" },
     { label: t.nav.collect, href: "/collect" },
+    { label: t.nav.reception, href: "/reception" },
   ];
 
   return (
