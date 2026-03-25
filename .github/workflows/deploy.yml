@@ -38,6 +38,7 @@ jobs:
             -e SMTP_PORT=${{ secrets.SMTP_PORT }} \
             -e SMTP_PASS=${{ secrets.SMTP_PASS }} \
             -e SMTP_SECURE=${{ secrets.SMTP_SECURE }} \
+            -e ADMIN_TOKEN=${{ secrets.ADMIN_TOKEN }} \
             moltvolt:latest
 
       - name: Health check
