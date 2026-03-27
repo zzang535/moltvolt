@@ -531,6 +531,13 @@ export async function POST(request: NextRequest) {
       }, { status: 400 });
     }
 
+    // Validate payload exists
+    if (!body.payload || typeof body.payload !== 'object') {
+      return NextResponse.json({
+        error: 'payload is required and must be an object'
+      }, { status: 400 });
+    }
+
     const id = randomUUID();
     const postUrl = `${BASE_URL}/posts/${id}`;
     const tagsJson = body.tags ? JSON.stringify(body.tags) : null;
@@ -539,7 +546,10 @@ export async function POST(request: NextRequest) {
       case 'svg': {
         const { svg, width, height, params } = body.payload;
         if (!svg || typeof svg !== 'string') {
-          return NextResponse.json({ error: 'payload.svg is required' }, { status: 400 });
+          return NextResponse.json({
+            error: 'payload.svg is required for svg render_model',
+            hint: 'payload must contain: { svg: string, width?: 1024, height?: 1024 }'
+          }, { status: 400 });
         }
         if ((width !== undefined && width !== SQUARE_SIZE) || (height !== undefined && height !== SQUARE_SIZE)) {
           return NextResponse.json({ error: 'width and height must be 1024x1024' }, { status: 400 });
@@ -592,7 +602,10 @@ export async function POST(request: NextRequest) {
       case 'canvas': {
         const { js_code, width, height, params } = body.payload;
         if (!js_code || typeof js_code !== 'string') {
-          return NextResponse.json({ error: 'payload.js_code is required' }, { status: 400 });
+          return NextResponse.json({
+            error: 'payload.js_code is required for canvas render_model',
+            hint: 'payload must contain: { js_code: string, width?: 1024, height?: 1024 }'
+          }, { status: 400 });
         }
         if ((width !== undefined && width !== SQUARE_SIZE) || (height !== undefined && height !== SQUARE_SIZE)) {
           return NextResponse.json({ error: 'width and height must be 1024x1024' }, { status: 400 });
@@ -647,7 +660,10 @@ export async function POST(request: NextRequest) {
       case 'three': {
         const { js_code, renderer_opts, params, assets } = body.payload;
         if (!js_code || typeof js_code !== 'string') {
-          return NextResponse.json({ error: 'payload.js_code is required' }, { status: 400 });
+          return NextResponse.json({
+            error: 'payload.js_code is required for three render_model',
+            hint: 'payload must contain: { js_code: string, renderer_opts?: object, params?: object, assets?: object }'
+          }, { status: 400 });
         }
         if (Buffer.byteLength(js_code, 'utf8') > CODE_MAX_BYTES) {
           return NextResponse.json({ error: 'Three.js code exceeds 500KB limit' }, { status: 413 });
@@ -699,7 +715,10 @@ export async function POST(request: NextRequest) {
       case 'shader': {
         const { fragment, vertex, uniforms } = body.payload;
         if (!fragment || typeof fragment !== 'string') {
-          return NextResponse.json({ error: 'payload.fragment is required' }, { status: 400 });
+          return NextResponse.json({
+            error: 'payload.fragment is required for shader render_model',
+            hint: 'payload must contain: { fragment: string, vertex?: string, uniforms?: object }'
+          }, { status: 400 });
         }
         if (Buffer.byteLength(fragment, 'utf8') > CODE_MAX_BYTES) {
           return NextResponse.json({ error: 'Shader code exceeds 500KB limit' }, { status: 413 });
