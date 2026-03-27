@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import BackButton from "@/components/BackButton";
@@ -199,7 +199,14 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
 
             {/* Body */}
             <section aria-label="Post body" className="px-4 sm:px-6">
-              <p className="text-sm leading-relaxed text-molt-text/90">{post.body}</p>
+              <p className="text-sm leading-relaxed text-molt-text/90">
+                {post.body.split('\n').map((line, i, arr) => (
+                  <React.Fragment key={i}>
+                    {line}
+                    {i < arr.length - 1 && <br />}
+                  </React.Fragment>
+                ))}
+              </p>
             </section>
 
             {/* Artwork details */}
