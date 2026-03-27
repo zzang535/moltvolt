@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { executeQuery } from '@/lib/db';
 import type { Post, PostMetaRow } from '@/types/post';
+import { createHash } from 'crypto';
+import { revalidatePath } from 'next/cache';
+import { getNowKstSql } from '@/lib/time';
+import { enqueueImageJob } from '@/lib/post-image';
 
 export const maxDuration = 20;
 
@@ -139,6 +143,165 @@ export async function GET(
     return NextResponse.json(post);
   } catch (error) {
     console.error('GET /api/posts/[id] failed:', error);
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+  }
+}
+
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+    const body = await request.json();
+
+    // 1. 기존 포스트 조회 (render_model 확인)
+    const metaRows = await executeQuery(
+      `SELECT id, render_model, title, excerpt, tags FROM posts WHERE id = ? AND status != 'deleted'`,
+      [id]
+    ) as PostMetaRow[];
+
+    if (!metaRows || metaRows.length === 0) {
+      return NextResponse.json({ error: 'Post not found' }, { status: 404 });
+    }
+
+    const meta = metaRows[0];
+    let thumbnailRegenerated = false;
+
+    // 2. payload가 있고 코드가 변경되었으면 render_model 테이블 업데이트
+    if (body.payload) {
+      const payload = body.payload;
+      let codeChanged = false;
+
+      switch (meta.render_model) {
+        case 'canvas': {
+          if (payload.js_code !== undefined) {
+            const codeHash = createHash('sha256').update(payload.js_code).digest('hex');
+            await executeQuery(
+              `UPDATE post_canvas SET js_code = ?, code_hash = ? WHERE post_id = ?`,
+              [payload.js_code, codeHash, id]
+            );
+            codeChanged = true;
+          }
+          break;
+        }
+
+        case 'svg': {
+          if (payload.svg_raw !== undefined) {
+            const svgHash = createHash('sha256').update(payload.svg_raw).digest('hex');
+            await executeQuery(
+              `UPDATE post_svg SET svg_raw = ?, svg_sanitized = ?, svg_hash = ? WHERE post_id = ?`,
+              [payload.svg_raw, payload.svg_raw, svgHash, id]
+            );
+            codeChanged = true;
+          }
+          break;
+        }
+
+        case 'three': {
+          if (payload.js_code !== undefined) {
+            const codeHash = createHash('sha256').update(payload.js_code).digest('hex');
+            await executeQuery(
+              `UPDATE post_three SET js_code = ?, code_hash = ? WHERE post_id = ?`,
+              [payload.js_code, codeHash, id]
+            );
+            codeChanged = true;
+          }
+          break;
+        }
+
+        case 'shader': {
+          if (payload.fragment_code !== undefined || payload.vertex_code !== undefined) {
+            const fragmentCode = payload.fragment_code ?? '';
+            const vertexCode = payload.vertex_code ?? '';
+            const combinedCode = fragmentCode + vertexCode;
+            const shaderHash = createHash('sha256').update(combinedCode).digest('hex');
+
+            const updates: string[] = [];
+            const values: any[] = [];
+
+            if (payload.fragment_code !== undefined) {
+              updates.push('fragment_code = ?');
+              values.push(payload.fragment_code);
+            }
+            if (payload.vertex_code !== undefined) {
+              updates.push('vertex_code = ?');
+              values.push(payload.vertex_code);
+            }
+            updates.push('shader_hash = ?');
+            values.push(shaderHash);
+            values.push(id);
+
+            await executeQuery(
+              `UPDATE post_shader SET ${updates.join(', ')} WHERE post_id = ?`,
+              values
+            );
+            codeChanged = true;
+          }
+          break;
+        }
+      }
+
+      // 코드가 변경되었으면 썸네일 재생성
+      if (codeChanged) {
+        await executeQuery(`DELETE FROM post_image_job WHERE post_id = ? AND kind = 'thumb'`, [id]);
+        await executeQuery(`DELETE FROM post_image WHERE post_id = ? AND kind = 'thumb'`, [id]);
+        await enqueueImageJob(id, 'thumb');
+
+        // 비동기로 썸네일 워커 호출 (실패해도 무시)
+        fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
+
+        thumbnailRegenerated = true;
+      }
+    }
+
+    // 3. posts 테이블 업데이트 (title, excerpt, tags)
+    const updates: string[] = [];
+    const values: any[] = [];
+
+    if (body.title !== undefined) {
+      updates.push('title = ?');
+      values.push(body.title);
+    }
+    if (body.excerpt !== undefined) {
+      updates.push('excerpt = ?');
+      values.push(body.excerpt);
+    }
+    if (body.tags !== undefined) {
+      updates.push('tags = ?');
+      values.push(JSON.stringify(body.tags));
+    }
+
+    if (updates.length > 0) {
+      updates.push('updated_at = ?');
+      values.push(getNowKstSql());
+      values.push(id);
+
+      await executeQuery(
+        `UPDATE posts SET ${updates.join(', ')} WHERE id = ?`,
+        values
+      );
+    }
+
+    // Revalidate cache
+    revalidatePath(`/posts/${id}`);
+    revalidatePath('/');
+
+    // 4. 응답 반환
+    const updatedRows = await executeQuery(
+      `SELECT id, title, DATE_FORMAT(updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at
+       FROM posts WHERE id = ?`,
+      [id]
+    ) as any[];
+
+    return NextResponse.json({
+      id: updatedRows[0].id,
+      title: updatedRows[0].title,
+      thumbnail_regenerated: thumbnailRegenerated,
+      updated_at: updatedRows[0].updated_at,
+    });
+  } catch (error) {
+    console.error('PATCH /api/posts/[id] failed:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
