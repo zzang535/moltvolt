@@ -22,10 +22,10 @@ const jsCode = fs.readFileSync(jsCodeFile, 'utf8');
 <body style="margin:0;padding:0;">
 <canvas id="c" width="${W}" height="${H}"></canvas>
 <script>
-const canvas = document.getElementById('c');
-const ctx = canvas.getContext('2d');
-const W = ${drawW};
-const H = ${drawH};
+var canvas = document.getElementById('c');
+var ctx = canvas.getContext('2d');
+var W = ${drawW};
+var H = ${drawH};
 ctx.scale(${scale}, ${scale});
 ${jsCode}
 </script>
