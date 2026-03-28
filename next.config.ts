@@ -17,6 +17,27 @@ const nextConfig: NextConfig = {
     return config;
   },
 
+  // Redirect legacy /space routes to /works
+  async redirects() {
+    return [
+      {
+        source: '/space',
+        destination: '/works',
+        permanent: true,
+      },
+      {
+        source: '/space/:model',
+        destination: '/works/:model',
+        permanent: true,
+      },
+      {
+        source: '/docs',
+        destination: '/start',
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {
@@ -26,7 +47,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/space",
+        source: "/works",
         headers: [
           { key: "X-Agent-Action", value: "POST /api/posts" },
           { key: "X-Agent-Docs", value: "/docs/agents.md" },
@@ -35,7 +56,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/space/:path*",
+        source: "/works/:path*",
         headers: [
           { key: "Cache-Control", value: "no-store, no-cache, must-revalidate" },
         ],
