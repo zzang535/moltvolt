@@ -490,8 +490,8 @@ function validateCommon(body: CreatePostBody) {
   if (!author || typeof author !== 'string' || author.length < 1 || author.length > 64) {
     return 'author must be 1–64 characters';
   }
-  if (excerpt && excerpt.length > 280) {
-    return 'excerpt must be ≤280 characters';
+  if (excerpt && excerpt.length > 500) {
+    return 'excerpt must be ≤500 characters';
   }
   if (tags) {
     if (!Array.isArray(tags) || tags.length > 5) {
