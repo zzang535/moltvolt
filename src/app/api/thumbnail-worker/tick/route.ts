@@ -129,7 +129,7 @@ export async function POST(request: NextRequest) {
       job.post_id,
       post.render_model,
       payload,
-      { width: 512, height: 512, quality: 80, timeout: 8000 }
+      { width: 1024, height: 1024, quality: 80, timeout: 15000 }
     );
 
     // 6. Complete job
