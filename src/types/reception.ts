@@ -1,5 +1,6 @@
 export type ReceptionSizeCm = '15' | '20' | '30';
 export type ReceptionContactType = 'email' | 'kakao' | 'phone';
+export type ReceptionProductType = 'object' | 'framed';
 
 export interface ReceptionRequestPublicItem {
   id: string;
@@ -8,6 +9,7 @@ export interface ReceptionRequestPublicItem {
   post_thumbnail_url: string;
   nickname: string;
   size_cm: ReceptionSizeCm;
+  product_type: ReceptionProductType;
   public_message: string | null;
   /**
    * ISO 8601 timestamp with explicit KST offset (+09:00)
@@ -25,6 +27,7 @@ export interface CreateReceptionRequestBody {
   post_id: string;
   nickname: string;
   size_cm: ReceptionSizeCm;
+  product_type: ReceptionProductType;
   contact_type: ReceptionContactType;
   contact_value: string;
   public_message?: string;

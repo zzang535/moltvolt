@@ -19,6 +19,7 @@
     "db:migrate:comments": "node scripts/migrate-add-post-comments.mjs",
     "db:migrate:comment-stars": "node scripts/migrate-add-comment-stars.mjs",
     "db:migrate:reception": "node scripts/migrate-add-reception-requests.mjs",
+    "db:migrate:reception-product": "node scripts/migrations/migrate-add-reception-product-type.mjs",
     "db:drop:post-image": "node scripts/drop-post-image-tables.mjs",
     "db:migrate:post-image": "node scripts/migrate-add-post-image.mjs",
     "db:migrate:post-image-job": "node scripts/migrate-add-post-image-job.mjs",

@@ -135,6 +135,7 @@ CREATE TABLE IF NOT EXISTS reception_requests (
   post_id CHAR(36) NOT NULL,
   nickname VARCHAR(32) NOT NULL,
   size_cm ENUM('15','20','30') NOT NULL,
+  product_type ENUM('object','framed') NOT NULL DEFAULT 'object',
   contact_type ENUM('email','kakao','phone') NOT NULL,
   contact_value VARCHAR(140) NOT NULL,
   public_message VARCHAR(140) NULL,

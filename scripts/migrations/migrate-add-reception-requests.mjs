@@ -8,7 +8,7 @@ import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-config({ path: resolve(__dirname, '../.env.local') });
+config({ path: resolve(__dirname, '../../.env.local') });
 
 async function main() {
   let conn;
@@ -30,6 +30,7 @@ async function main() {
           post_id CHAR(36) NOT NULL,
           nickname VARCHAR(32) NOT NULL,
           size_cm ENUM('15','20','30') NOT NULL,
+          product_type ENUM('object','framed') NOT NULL DEFAULT 'object',
           contact_type ENUM('email','kakao','phone') NOT NULL,
           contact_value VARCHAR(140) NOT NULL,
           public_message VARCHAR(140) NULL,
@@ -70,6 +71,21 @@ async function main() {
       MODIFY COLUMN contact_type ENUM('email','kakao','phone') NOT NULL
     `);
     console.log('✅ reception_requests contact_type enum updated to (email,kakao,phone)');
+
+    await conn.execute(`
+      ALTER TABLE reception_requests
+      ADD COLUMN product_type ENUM('object','framed') NOT NULL DEFAULT 'object'
+      AFTER size_cm
+    `).catch((error) => {
+      if (error?.code !== 'ER_DUP_FIELDNAME') throw error;
+      console.log('⚠️  reception_requests product_type already exists, skipping add');
+    });
+
+    await conn.execute(`
+      ALTER TABLE reception_requests
+      MODIFY COLUMN product_type ENUM('object','framed') NOT NULL DEFAULT 'object'
+    `);
+    console.log('✅ reception_requests product_type updated to (object,framed)');
 
     console.log('🎉 Migration complete');
   } catch (err) {

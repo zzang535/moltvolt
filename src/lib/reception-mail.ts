@@ -1,11 +1,14 @@
 import nodemailer from 'nodemailer';
-import type { ReceptionContactType, ReceptionSizeCm } from '@/types/reception';
+import { formatReceptionPrice, getReceptionProductTypeLabel } from '@/lib/reception-product';
+import type { ReceptionContactType, ReceptionProductType, ReceptionSizeCm } from '@/types/reception';
 
 interface SendReceptionRequestMailInput {
   postId: string;
   postTitle: string;
   nickname: string;
   sizeCm: ReceptionSizeCm;
+  productType: ReceptionProductType;
+  priceKrw: number;
   contactType: ReceptionContactType;
   contactValue: string;
   publicMessage: string | null;
@@ -93,7 +96,9 @@ export async function sendReceptionRequestMail(input: SendReceptionRequestMailIn
     `작품명: ${input.postTitle}`,
     `post_id: ${input.postId}`,
     `닉네임: ${input.nickname}`,
+    `구성: ${getReceptionProductTypeLabel(input.productType)}`,
     `사이즈: ${input.sizeCm} x ${input.sizeCm} cm`,
+    `가격: ${formatReceptionPrice(input.priceKrw)}`,
     `연락처: ${input.contactType} / ${input.contactValue}`,
     `공개 메시지: ${input.publicMessage || '(없음)'}`,
     `접수 시각: ${extractKstTimestamp(input.createdAtIso)}`,

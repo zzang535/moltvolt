@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { executeQuery } from '@/lib/db';
+import { getReceptionPrice } from '@/lib/reception-product';
 import { getPublicReceptionRequests } from '@/lib/reception-requests';
 import { sendReceptionRequestMail } from '@/lib/reception-mail';
 import { getNowKstSql } from '@/lib/time';
@@ -8,11 +9,13 @@ import type {
   CreateReceptionRequestBody,
   CreateReceptionRequestResponse,
   ReceptionContactType,
+  ReceptionProductType,
   ReceptionRequestPublicItem,
   ReceptionSizeCm,
 } from '@/types/reception';
 
 const VALID_SIZES: ReceptionSizeCm[] = ['15', '20', '30'];
+const VALID_PRODUCT_TYPES: ReceptionProductType[] = ['object', 'framed'];
 const VALID_CONTACT_TYPES: ReceptionContactType[] = ['email', 'kakao', 'phone'];
 const DEFAULT_LIMIT = 12;
 
@@ -43,6 +46,7 @@ function normalizeBody(body: Partial<CreateReceptionRequestBody>): CreateRecepti
     post_id: String(body.post_id ?? '').trim(),
     nickname: String(body.nickname ?? '').trim(),
     size_cm: String(body.size_cm ?? '').trim() as ReceptionSizeCm,
+    product_type: String(body.product_type ?? '').trim() as ReceptionProductType,
     contact_type: String(body.contact_type ?? '').trim() as ReceptionContactType,
     contact_value: String(body.contact_value ?? '').trim(),
     public_message: String(body.public_message ?? '').trim(),
@@ -60,6 +64,10 @@ function validateBody(body: CreateReceptionRequestBody): string | null {
 
   if (!VALID_SIZES.includes(body.size_cm)) {
     return 'size_cm must be one of 15, 20, 30';
+  }
+
+  if (!VALID_PRODUCT_TYPES.includes(body.product_type)) {
+    return 'product_type must be one of object, framed';
   }
 
   if (!VALID_CONTACT_TYPES.includes(body.contact_type)) {
@@ -136,6 +144,7 @@ export async function POST(request: NextRequest) {
     const requestId = randomUUID();
     const nowKst = getNowKstSql();
     const createdAtIso = `${nowKst.replace(' ', 'T')}+09:00`;
+    const priceKrw = getReceptionPrice(body.size_cm, body.product_type);
 
     await executeQuery(
       `INSERT INTO reception_requests (
@@ -143,17 +152,19 @@ export async function POST(request: NextRequest) {
         post_id,
         nickname,
         size_cm,
+        product_type,
         contact_type,
         contact_value,
         public_message,
         created_at,
         updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         requestId,
         body.post_id,
         body.nickname,
         body.size_cm,
+        body.product_type,
         body.contact_type,
         body.contact_value,
         body.public_message || null,
@@ -169,6 +180,7 @@ export async function POST(request: NextRequest) {
       post_thumbnail_url: `/api/posts/${body.post_id}/image?kind=thumb`,
       nickname: body.nickname,
       size_cm: body.size_cm,
+      product_type: body.product_type,
       public_message: body.public_message || null,
       created_at: createdAtIso,
     };
@@ -179,6 +191,8 @@ export async function POST(request: NextRequest) {
       postTitle: post.title,
       nickname: body.nickname,
       sizeCm: body.size_cm,
+      productType: body.product_type,
+      priceKrw,
       contactType: body.contact_type,
       contactValue: body.contact_value,
       publicMessage: body.public_message || null,

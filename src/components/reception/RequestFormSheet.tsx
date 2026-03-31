@@ -2,10 +2,12 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
+import { formatReceptionPrice, getReceptionPrice } from '@/lib/reception-product';
 import type {
   CreateReceptionRequestResponse,
   ReceptionContactType,
   ReceptionPostOption,
+  ReceptionProductType,
   ReceptionRequestPublicItem,
   ReceptionSizeCm,
 } from '@/types/reception';
@@ -18,6 +20,16 @@ interface RequestFormSheetProps {
 }
 
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
+const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['object', 'framed'];
+const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
+  '15': { width: 21, height: 29.7 },
+  '20': { width: 29.7, height: 42 },
+  '30': { width: 42, height: 59.4 },
+};
+const PREVIEW_PX_PER_CM_MOBILE = 4.2;
+const PREVIEW_PX_PER_CM_DESKTOP = PREVIEW_PX_PER_CM_MOBILE * 2;
+const FRAMED_BORDER_CM = 1.8;
+const PREVIEW_MEASUREMENT_GAP_PX = 3;
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -35,6 +47,10 @@ function isValidPhone(value: string): boolean {
   return digitOnly.length >= 7 && digitOnly.length <= 15;
 }
 
+function formatPreviewCm(value: number): string {
+  return Number.isInteger(value) ? `${value}` : value.toFixed(1);
+}
+
 export default function RequestFormSheet({
   postOptions,
   initialPostId,
@@ -47,6 +63,7 @@ export default function RequestFormSheet({
   const [postId, setPostId] = useState(initialPostId ?? '');
   const [nickname, setNickname] = useState('');
   const [sizeCm, setSizeCm] = useState<ReceptionSizeCm>('20');
+  const [productType, setProductType] = useState<ReceptionProductType>('object');
   const [contactType, setContactType] = useState<ReceptionContactType>('email');
   const [contactValue, setContactValue] = useState('');
   const [publicMessage, setPublicMessage] = useState('');
@@ -55,6 +72,8 @@ export default function RequestFormSheet({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [thumbnailLoadFailed, setThumbnailLoadFailed] = useState(false);
+  const [previewImageLoadFailed, setPreviewImageLoadFailed] = useState(false);
+  const [isWidePreview, setIsWidePreview] = useState(false);
 
   const hasInitialPost = useMemo(
     () => !!initialPostId && postOptions.some((option) => option.id === initialPostId),
@@ -65,12 +84,43 @@ export default function RequestFormSheet({
     [postId, postOptions]
   );
   const selectedPostThumbnailUrl = postId ? `/api/posts/${encodeURIComponent(postId)}/image?kind=thumb` : null;
+  const selectedPrice = getReceptionPrice(sizeCm, productType);
+  const selectedProductLabel = productType === 'object' ? t.reception.productTypeObject : t.reception.productTypeFramed;
+  const previewMeasurementLabel = `${sizeCm} cm`;
+  const framedPaperDimensionsCm = FRAMED_PAPER_DIMENSIONS_CM[sizeCm];
+  const previewPxPerCm = isWidePreview ? PREVIEW_PX_PER_CM_DESKTOP : PREVIEW_PX_PER_CM_MOBILE;
+  const previewPieceSize = Math.round(Number(sizeCm) * previewPxPerCm);
+  const framedPaperWidth = Math.round(framedPaperDimensionsCm.width * previewPxPerCm);
+  const framedPaperHeight = Math.round(framedPaperDimensionsCm.height * previewPxPerCm);
+  const framedOuterBorder = Math.round(FRAMED_BORDER_CM * previewPxPerCm);
+  const framedOuterWidthCm = framedPaperDimensionsCm.width + FRAMED_BORDER_CM * 2;
+  const framedOuterHeightCm = framedPaperDimensionsCm.height + FRAMED_BORDER_CM * 2;
+  const framedPreviewDimensions = {
+    width: framedPaperWidth + framedOuterBorder * 2,
+    height: framedPaperHeight + framedOuterBorder * 2,
+  };
+  const previewShadowWidth = Math.round(previewPieceSize * (productType === 'framed' ? 1.08 : 0.96));
+  const framedArtworkWidth = previewPieceSize;
+  const framedWidthMeasurementLabel = `${formatPreviewCm(framedOuterWidthCm)} cm`;
+  const framedHeightMeasurementLabel = `${formatPreviewCm(framedOuterHeightCm)} cm`;
 
   useEffect(() => {
     if (hasInitialPost && initialPostId) {
       setPostId(initialPostId);
     }
   }, [hasInitialPost, initialPostId]);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 680px)');
+    const syncWidePreview = () => setIsWidePreview(mediaQuery.matches);
+
+    syncWidePreview();
+    mediaQuery.addEventListener('change', syncWidePreview);
+
+    return () => {
+      mediaQuery.removeEventListener('change', syncWidePreview);
+    };
+  }, []);
 
   useEffect(() => {
     if (!openOnMount) return;
@@ -80,6 +130,7 @@ export default function RequestFormSheet({
 
   useEffect(() => {
     setThumbnailLoadFailed(false);
+    setPreviewImageLoadFailed(false);
   }, [postId]);
 
   useEffect(() => {
@@ -118,6 +169,7 @@ export default function RequestFormSheet({
   function resetForm() {
     setNickname('');
     setSizeCm('20');
+    setProductType('object');
     setContactType('email');
     setContactValue('');
     setPublicMessage('');
@@ -144,6 +196,7 @@ export default function RequestFormSheet({
           post_id: postId,
           nickname,
           size_cm: sizeCm,
+          product_type: productType,
           contact_type: contactType,
           contact_value: contactValue,
           public_message: publicMessage.trim(),
@@ -309,11 +362,6 @@ export default function RequestFormSheet({
               <legend className="text-xs font-semibold text-molt-muted">{t.reception.sizeLabel}</legend>
               <div className="space-y-2 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
                 <p className="text-xs text-molt-muted">{t.reception.sizeGuideIntro}</p>
-                <ul className="space-y-0.5 text-xs text-molt-muted">
-                  <li>{t.reception.sizeGuideLine15}</li>
-                  <li>{t.reception.sizeGuideLine20}</li>
-                  <li>{t.reception.sizeGuideLine30}</li>
-                </ul>
                 <p className="text-xs leading-relaxed text-molt-muted">{t.reception.sizeGuideOutro}</p>
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -331,10 +379,212 @@ export default function RequestFormSheet({
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
                       ].join(' ')}
                     >
-                      {size} x {size} cm
+                      <span className="block whitespace-nowrap">{size} × {size} cm</span>
                     </button>
                   );
                 })}
+              </div>
+            </fieldset>
+
+            <fieldset className="space-y-2">
+              <legend className="text-xs font-semibold text-molt-muted">{t.reception.productTypeLabel}</legend>
+              <div className="space-y-1 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
+                <p className="text-xs leading-relaxed text-molt-muted">
+                  {t.reception.productTypeObject} · {t.reception.productTypeObjectDesc}
+                </p>
+                <p className="text-xs leading-relaxed text-molt-muted">
+                  {t.reception.productTypeFramed} · {t.reception.productTypeFramedDesc}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {PRODUCT_TYPE_OPTIONS.map((option) => {
+                  const active = productType === option;
+                  const title = option === 'object' ? t.reception.productTypeObject : t.reception.productTypeFramed;
+
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setProductType(option)}
+                      className={[
+                        'rounded-lg border px-3 py-3 text-left transition-colors',
+                        active
+                          ? 'border-molt-accent bg-molt-accent text-black'
+                          : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
+                      ].join(' ')}
+                    >
+                      <span className="block text-sm font-semibold">{title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="overflow-hidden rounded-xl border border-molt-border/55 bg-molt-bg/35">
+                <div className="border-b border-molt-border/55 px-3 py-2">
+                  <p className="text-xs font-semibold text-molt-muted">{t.reception.previewLabel}</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-molt-muted">{t.reception.previewHint}</p>
+                </div>
+
+                <div className="px-3 pb-3 pt-3">
+                  <div className="relative aspect-square overflow-hidden rounded-lg border border-molt-border/45 bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_68%,#ddd4c3_100%)]">
+                    <div className="absolute inset-x-0 top-0 h-16 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.75),transparent_70%)]" />
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(110,96,75,0.08),rgba(110,96,75,0.2))]" />
+                    <div className="absolute inset-x-0 bottom-16 h-px bg-black/10" />
+
+                    {productType === 'framed' ? (
+                      <>
+                        <div
+                          className="absolute left-1/2 top-1/2 rounded-[0.08rem] bg-[linear-gradient(135deg,#dac9ad_0%,#c6af90_22%,#e8dcc6_52%,#b89c79_100%)] p-[8px] shadow-[0_24px_40px_rgba(36,27,20,0.18)] transition-all duration-300"
+                          style={{
+                            width: `${framedPreviewDimensions.width}px`,
+                            height: `${framedPreviewDimensions.height}px`,
+                            padding: `${framedOuterBorder}px`,
+                            transform: 'translate(-50%, -50%)',
+                          }}
+                        >
+                          <span
+                            className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                            style={{
+                              left: '50%',
+                              bottom: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                              transform: 'translateX(-50%)',
+                            }}
+                          >
+                            {framedWidthMeasurementLabel}
+                          </span>
+                          <span
+                            className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                            style={{
+                              left: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                              top: '50%',
+                              transform: 'translateY(-50%)',
+                              writingMode: 'vertical-rl',
+                              textOrientation: 'mixed',
+                            }}
+                          >
+                            {framedHeightMeasurementLabel}
+                          </span>
+                          <div className="relative h-full w-full rounded-[0.03rem] border border-[#efe6d9] bg-[linear-gradient(180deg,#f6f4ef_0%,#fbfbf9_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                            <div
+                              className="absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2"
+                              style={{
+                                width: `${framedArtworkWidth}px`,
+                              }}
+                            >
+                              <span
+                                className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                                style={{
+                                  left: '50%',
+                                  bottom: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                                  transform: 'translateX(-50%)',
+                                }}
+                              >
+                                {previewMeasurementLabel}
+                              </span>
+                              <span
+                                className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                                style={{
+                                  left: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                                  top: '50%',
+                                  transform: 'translateY(-50%)',
+                                  writingMode: 'vertical-rl',
+                                  textOrientation: 'mixed',
+                                }}
+                              >
+                                {previewMeasurementLabel}
+                              </span>
+                              <div className="h-full w-full overflow-hidden rounded-[0.1rem] bg-[#f5f1e8] shadow-[0_6px_12px_rgba(25,21,16,0.12)]">
+                                {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
+                                  <img
+                                    src={selectedPostThumbnailUrl}
+                                    alt={selectedPost?.title ?? ''}
+                                    className="h-full w-full object-contain bg-[#f5f1e8]"
+                                    loading="lazy"
+                                    onError={() => setPreviewImageLoadFailed(true)}
+                                  />
+                                ) : null}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          className="absolute left-1/2 top-[calc(50%+7.6rem)] -translate-x-1/2 rounded-full bg-black/12 blur-md"
+                          style={{
+                            width: `${Math.round(framedPreviewDimensions.width * 0.9)}px`,
+                            height: '16px',
+                          }}
+                        />
+                      </>
+                    ) : (
+                      <>
+                        <div
+                          className="absolute left-1/2 bottom-[4.35rem] border border-[#ddd3c5] bg-[#eadfca] shadow-[0_16px_28px_rgba(70,54,36,0.16)] transition-all duration-300"
+                          style={{
+                            width: `${previewPieceSize}px`,
+                            height: `${previewPieceSize}px`,
+                            transform: 'translateX(-50%)',
+                          }}
+                        >
+                          <span
+                            className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                            style={{
+                              left: '50%',
+                              bottom: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                              transform: 'translateX(-50%)',
+                            }}
+                          >
+                            {previewMeasurementLabel}
+                          </span>
+                          <span
+                            className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                            style={{
+                              left: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                              top: '50%',
+                              transform: 'translateY(-50%)',
+                              writingMode: 'vertical-rl',
+                              textOrientation: 'mixed',
+                            }}
+                          >
+                            {previewMeasurementLabel}
+                          </span>
+                          <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#fffdf8_0%,#ece3d2_58%,#d8c7ad_100%)]">
+                            {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
+                              <img
+                                src={selectedPostThumbnailUrl}
+                                alt={selectedPost?.title ?? ''}
+                                className="h-full w-full object-cover"
+                                loading="lazy"
+                                onError={() => setPreviewImageLoadFailed(true)}
+                              />
+                            ) : null}
+                          </div>
+                        </div>
+                        <div
+                          className="absolute left-1/2 bottom-9 -translate-x-1/2 rounded-full bg-black/10 blur-md"
+                          style={{
+                            width: `${Math.round(previewShadowWidth * 0.92)}px`,
+                            height: '12px',
+                          }}
+                        />
+                      </>
+                    )}
+
+                  </div>
+
+                  <div className="mt-3 rounded-lg border border-molt-border/45 bg-molt-card/65 px-3 py-2.5">
+                    <p className="text-xs font-medium text-molt-muted">
+                      작품 크기 · {sizeCm} × {sizeCm} cm
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-molt-muted">
+                      구성 · {selectedProductLabel}
+                    </p>
+                    {productType === 'framed' ? (
+                      <p className="mt-1 text-xs font-medium text-molt-muted">
+                        액자 크기 · {formatPreviewCm(framedOuterWidthCm)} × {formatPreviewCm(framedOuterHeightCm)} cm
+                      </p>
+                    ) : null}
+                    <p className="mt-2 text-sm font-semibold text-molt-text">{formatReceptionPrice(selectedPrice)}</p>
+                  </div>
+                </div>
               </div>
             </fieldset>
 

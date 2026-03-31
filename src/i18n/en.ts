@@ -120,6 +120,13 @@ export interface Translations {
     sizeGuideLine20: string;
     sizeGuideLine30: string;
     sizeGuideOutro: string;
+    productTypeLabel: string;
+    productTypeObject: string;
+    productTypeFramed: string;
+    productTypeObjectDesc: string;
+    productTypeFramedDesc: string;
+    previewLabel: string;
+    previewHint: string;
     contactTypeLabel: string;
     contactTypeEmail: string;
     contactTypeKakao: string;
@@ -265,12 +272,19 @@ const en: Translations = {
     nicknameLabel: "Nickname",
     nicknamePlaceholder: "1 to 32 characters",
     nicknameGuide: "Use the name or title you prefer to be addressed by during collection guidance.",
-    sizeLabel: "Size (W x H)",
-    sizeGuideIntro: "All sizes are square prints (W x H), produced on premium fine-art paper.",
-    sizeGuideLine15: "15 cm · Innova Decor Smooth Art 210g",
+    sizeLabel: "Artwork Size",
+    sizeGuideIntro: "The listed sizes refer to the artwork itself, and all works are square.",
+    sizeGuideLine15: "15 cm · Durico White Velvet 270g",
     sizeGuideLine20: "20 cm · Durico White Velvet 270g",
-    sizeGuideLine30: "30 cm · Hahnemuhle Fine Art Baryta 325g",
-    sizeGuideOutro: "Printed with archival quality and shipped with protective packaging.",
+    sizeGuideLine30: "30 cm · Durico White Velvet 270g",
+    sizeGuideOutro: "After premium printing, each work is mounted on plywood and finished for protection.",
+    productTypeLabel: "Format",
+    productTypeObject: "Object",
+    productTypeFramed: "Framed",
+    productTypeObjectDesc: "A complete work presented without a frame.",
+    productTypeFramedDesc: "A display option that places the Object in a natural wood-toned frame.",
+    previewLabel: "Preview",
+    previewHint: "A simple visual mock shows the final format based on your selected size and presentation.",
     contactTypeLabel: "Contact Type",
     contactTypeEmail: "Email",
     contactTypeKakao: "Kakao",

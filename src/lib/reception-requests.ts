@@ -1,5 +1,10 @@
 import { executeQuery } from '@/lib/db';
-import type { ReceptionPostOption, ReceptionRequestListResponse, ReceptionRequestPublicItem } from '@/types/reception';
+import type {
+  ReceptionPostOption,
+  ReceptionProductType,
+  ReceptionRequestListResponse,
+  ReceptionRequestPublicItem,
+} from '@/types/reception';
 
 const DEFAULT_LIMIT = 12;
 const MAX_LIMIT = 30;
@@ -15,6 +20,7 @@ type ReceptionListRow = {
   post_title: string;
   nickname: string;
   size_cm: '15' | '20' | '30';
+  product_type: ReceptionProductType;
   public_message: string | null;
   created_at: string;
   created_at_ts: number;
@@ -48,6 +54,7 @@ function toPublicItem(row: ReceptionListRow): ReceptionRequestPublicItem {
     post_thumbnail_url: `/api/posts/${row.post_id}/image?kind=thumb`,
     nickname: row.nickname,
     size_cm: row.size_cm,
+    product_type: row.product_type,
     public_message: row.public_message,
     created_at: row.created_at,
   };
@@ -66,6 +73,7 @@ export async function getPublicReceptionRequests({
       p.title AS post_title,
       r.nickname,
       r.size_cm,
+      r.product_type,
       r.public_message,
       DATE_FORMAT(r.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
       UNIX_TIMESTAMP(r.created_at) AS created_at_ts
