@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "timezone": "Asia/Seoul",
+  "updated_at": "03-31 20:27",
+  "policy": {
+    "mode": "task_board",
+    "branch_prefix": "wo/",
+    "priority_order": ["p0", "p1", "p2", "p3"],
+    "statuses": ["todo", "in_progress", "in_review", "blocked"],
+    "pr_states": ["draft", "open", "merged", "closed"],
+    "review_states": ["pending", "changes_requested", "approved"],
+    "delivery_types": ["code", "docs", "ops"]
+  },
+  "tasks": [
+    {
+      "id": "0331-2012",
+      "title": "소장 문의 모달 — 판매 정책 반영 (구성/가격/에디션)",
+      "status": "todo",
+      "priority": "p1",
+      "assignee": "woz",
+      "delivery_type": "code",
+      "created_at": "03-31 20:17",
+      "updated_at": "03-31 20:27",
+      "file": "docs/task-board/items/0331-2012-reception-modal-product-policy.md",
+      "note": "Object/Framed 선택, 가격 표시, 에디션 안내, 용지 단일 표기"
+    }
+  ]
+}

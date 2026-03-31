@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "board": "node docs/task-board/scripts/generate-board.js",
+    "task": "node docs/task-board/scripts/task.js",
     "db:init": "node scripts/init-db.mjs",
     "db:migrate": "node scripts/migrate-to-multi-render.mjs",
     "db:migrate:webgl2": "node scripts/migrate-shader-webgl2.mjs",
