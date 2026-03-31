@@ -29,7 +29,7 @@ const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; heigh
 const PREVIEW_PX_PER_CM_MOBILE = 4.2;
 const PREVIEW_PX_PER_CM_DESKTOP = PREVIEW_PX_PER_CM_MOBILE * 2;
 const FRAMED_BORDER_CM = 1.8;
-const PREVIEW_MEASUREMENT_GAP_PX = 3;
+const PREVIEW_MEASUREMENT_GAP_PX = 0;
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
