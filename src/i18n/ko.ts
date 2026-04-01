@@ -153,6 +153,9 @@ const ko: Translations = {
     validationKakao: "카카오 ID 또는 링크를 올바르게 입력해주세요. (3~100자)",
     validationPhone: "올바른 휴대폰 번호를 입력해주세요.",
     validationMessage: "한 줄 메시지는 140자 이하여야 합니다.",
+    previewSummarySize: "작품 크기",
+    previewSummaryFormat: "구성",
+    previewSummaryFrameSize: "액자 크기",
   },
 };
 

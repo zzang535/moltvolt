@@ -572,14 +572,14 @@ export default function RequestFormSheet({
 
                   <div className="mt-3 rounded-lg border border-molt-border/45 bg-molt-card/65 px-3 py-2.5">
                     <p className="text-xs font-medium text-molt-muted">
-                      작품 크기 · {sizeCm} × {sizeCm} cm
+                      {t.reception.previewSummarySize} · {sizeCm} × {sizeCm} cm
                     </p>
                     <p className="mt-1 text-xs font-medium text-molt-muted">
-                      구성 · {selectedProductLabel}
+                      {t.reception.previewSummaryFormat} · {selectedProductLabel}
                     </p>
                     {productType === 'framed' ? (
                       <p className="mt-1 text-xs font-medium text-molt-muted">
-                        액자 크기 · {formatPreviewCm(framedOuterWidthCm)} × {formatPreviewCm(framedOuterHeightCm)} cm
+                        {t.reception.previewSummaryFrameSize} · {formatPreviewCm(framedOuterWidthCm)} × {formatPreviewCm(framedOuterHeightCm)} cm
                       </p>
                     ) : null}
                     <p className="mt-2 text-sm font-semibold text-molt-text">{formatReceptionPrice(selectedPrice)}</p>

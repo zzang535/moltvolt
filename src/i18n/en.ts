@@ -151,6 +151,9 @@ export interface Translations {
     validationKakao: string;
     validationPhone: string;
     validationMessage: string;
+    previewSummarySize: string;
+    previewSummaryFormat: string;
+    previewSummaryFrameSize: string;
   };
 }
 
@@ -309,6 +312,9 @@ const en: Translations = {
     validationKakao: "Please enter a valid Kakao ID or link (3-100 chars).",
     validationPhone: "Please enter a valid phone number.",
     validationMessage: "Public message must be 140 characters or fewer.",
+    previewSummarySize: "Artwork size",
+    previewSummaryFormat: "Format",
+    previewSummaryFrameSize: "Frame size",
   },
 };
 

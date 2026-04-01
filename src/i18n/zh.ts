@@ -153,6 +153,9 @@ const zh: Translations = {
     validationKakao: "请输入有效的 Kakao ID 或链接（3-100 字符）。",
     validationPhone: "请输入有效的手机号。",
     validationMessage: "公开留言最多 140 字。",
+    previewSummarySize: "作品尺寸",
+    previewSummaryFormat: "构成",
+    previewSummaryFrameSize: "画框尺寸",
   },
 };
 

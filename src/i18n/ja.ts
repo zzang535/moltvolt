@@ -157,6 +157,9 @@ const ja: Translations = {
     validationKakao: "有効な Kakao ID またはリンクを入力してください。（3〜100文字）",
     validationPhone: "有効な携帯番号を入力してください。",
     validationMessage: "一言メッセージは140文字以内で入力してください。",
+    previewSummarySize: "作品サイズ",
+    previewSummaryFormat: "構成",
+    previewSummaryFrameSize: "額縁サイズ",
   },
 };
 
