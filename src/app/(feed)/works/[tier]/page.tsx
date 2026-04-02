@@ -7,22 +7,16 @@ import EmptyState from "@/components/EmptyState";
 import StructuredData from "@/components/StructuredData";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
 import { getInternalBaseUrl } from "@/lib/internal-base-url";
-import type { PostListItem, PostListResponse } from "@/types/post";
+import type { PostListItem, PostListResponse, RenderModel } from "@/types/post";
 import type { FeedKey } from "@/store/feedListStore";
 
 export const dynamic = "force-dynamic";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.moltvolt.xyz";
 const VALID_TIERS = ["draft", "open", "entry"] as const;
+const VALID_MODELS: RenderModel[] = ["svg", "canvas", "three", "shader"];
 type ValidTier = (typeof VALID_TIERS)[number];
 const PAGE_SIZE = 8;
-
-// entry tab uses DB value 'collection'
-const TIER_API_MAP: Record<ValidTier, string> = {
-  draft: "draft",
-  open: "open",
-  entry: "entry",
-};
 
 export async function generateMetadata({
   params,
@@ -56,13 +50,17 @@ function resolveOrigin(): string {
 }
 
 async function getInitialPosts(
-  tier: ValidTier
+  tier: ValidTier,
+  space?: RenderModel
 ): Promise<{ items: PostListItem[]; nextCursor: string | null }> {
   noStore();
   try {
     const origin = await resolveOrigin();
-    const apiTier = TIER_API_MAP[tier];
-    const url = `${origin}/api/posts?limit=${PAGE_SIZE}&tier=${apiTier}`;
+    const params = new URLSearchParams();
+    params.set("limit", String(PAGE_SIZE));
+    params.set("tier", tier);
+    if (space) params.set("space", space);
+    const url = `${origin}/api/posts?${params.toString()}`;
 
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) {
@@ -80,18 +78,29 @@ async function getInitialPosts(
 
 export default async function WorksTierPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ tier: string }>;
+  searchParams: Promise<{ space?: string }>;
 }) {
   const { tier } = await params;
+  const { space: spaceParam } = await searchParams;
 
   if (!VALID_TIERS.includes(tier as ValidTier)) {
     redirect("/works");
   }
 
   const validTier = tier as ValidTier;
-  const { items, nextCursor } = await getInitialPosts(validTier);
-  const feedKey = `tier:${validTier}` as FeedKey;
+  const space = VALID_MODELS.includes(spaceParam as RenderModel)
+    ? (spaceParam as RenderModel)
+    : undefined;
+
+  const { items, nextCursor } = await getInitialPosts(validTier, space);
+
+  // FeedKey: tier + optional space
+  const feedKey: FeedKey = space
+    ? (`space:${space}` as FeedKey)
+    : (`tier:${validTier}` as FeedKey);
 
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text">
@@ -99,19 +108,20 @@ export default async function WorksTierPage({
         type="home"
         items={items.map((t) => ({ id: t.id, title: t.title }))}
       />
-      <CategoryTabs />
+      <CategoryTabs activeModel={space ?? null} />
 
       <main className="mx-auto max-w-[1320px] px-4 py-8">
-        <PageHeader />
+        <PageHeader model={space} />
 
         {items.length === 0 ? (
-          <EmptyState />
+          <EmptyState model={space} />
         ) : (
           <InfinitePostGrid
             feedKey={feedKey}
             initialItems={items}
             initialCursor={nextCursor}
-            tier={TIER_API_MAP[validTier]}
+            tier={validTier}
+            space={space}
           />
         )}
       </main>

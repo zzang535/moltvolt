@@ -6,11 +6,13 @@ import EmptyState from "@/components/EmptyState";
 import StructuredData from "@/components/StructuredData";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
 import { getInternalBaseUrl } from "@/lib/internal-base-url";
-import type { PostListItem, PostListResponse } from "@/types/post";
+import type { PostListItem, PostListResponse, RenderModel } from "@/types/post";
+import type { FeedKey } from "@/store/feedListStore";
 
 export const dynamic = "force-dynamic";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.moltvolt.xyz";
+const VALID_MODELS: RenderModel[] = ["svg", "canvas", "three", "shader"];
 const PAGE_SIZE = 8;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,11 +33,17 @@ function resolveOrigin(): string {
   return getInternalBaseUrl();
 }
 
-async function getInitialPosts(): Promise<{ items: PostListItem[]; nextCursor: string | null }> {
+async function getInitialPosts(
+  space?: RenderModel
+): Promise<{ items: PostListItem[]; nextCursor: string | null }> {
   noStore();
   try {
     const origin = await resolveOrigin();
-    const url = `${origin}/api/posts?limit=${PAGE_SIZE}&tier=open`;
+    const params = new URLSearchParams();
+    params.set("limit", String(PAGE_SIZE));
+    params.set("tier", "open");
+    if (space) params.set("space", space);
+    const url = `${origin}/api/posts?${params.toString()}`;
 
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) {
@@ -51,8 +59,21 @@ async function getInitialPosts(): Promise<{ items: PostListItem[]; nextCursor: s
   }
 }
 
-export default async function WorksPage() {
-  const { items, nextCursor } = await getInitialPosts();
+export default async function WorksPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ space?: string }>;
+}) {
+  const { space: spaceParam } = await searchParams;
+  const space = VALID_MODELS.includes(spaceParam as RenderModel)
+    ? (spaceParam as RenderModel)
+    : undefined;
+
+  const { items, nextCursor } = await getInitialPosts(space);
+
+  const feedKey: FeedKey = space
+    ? (`space:${space}` as FeedKey)
+    : "tier:open";
 
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text">
@@ -60,19 +81,20 @@ export default async function WorksPage() {
         type="home"
         items={items.map((t) => ({ id: t.id, title: t.title }))}
       />
-      <CategoryTabs />
+      <CategoryTabs activeModel={space ?? null} />
 
       <main className="mx-auto max-w-[1320px] px-4 py-8">
-        <PageHeader />
+        <PageHeader model={space} />
 
         {items.length === 0 ? (
           <EmptyState />
         ) : (
           <InfinitePostGrid
-            feedKey="tier:open"
+            feedKey={feedKey}
             initialItems={items}
             initialCursor={nextCursor}
             tier="open"
+            space={space}
           />
         )}
       </main>
