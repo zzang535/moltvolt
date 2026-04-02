@@ -106,8 +106,25 @@ export default function InfinitePostGrid({
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const prevFeedKeyRef = useRef<FeedKey>(feedKey);
 
   const threads = useMemo(() => items.map(toThread), [items]);
+
+  // Reset items/cursor when feedKey changes (e.g. query param space changes)
+  useEffect(() => {
+    if (prevFeedKeyRef.current === feedKey) return;
+    prevFeedKeyRef.current = feedKey;
+
+    const stored = store.feeds[feedKey];
+    if (stored && stored.items.length > 0) {
+      setItems(stored.items);
+      setNextCursor(stored.nextCursor ?? null);
+    } else {
+      setItems(initialItems);
+      setNextCursor(initialCursor);
+    }
+    setError(null);
+  }, [feedKey, initialItems, initialCursor, store]);
 
   // Scroll restoration (after mount)
   useEffect(() => {
