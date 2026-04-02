@@ -247,15 +247,15 @@ export default function RequestFormSheet({
 
       {sizeCompareOpen && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-6"
           onClick={() => setSizeCompareOpen(false)}
         >
           <div
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-molt-bg border border-molt-border/50 p-5"
+            className="relative w-full max-w-5xl max-h-[96vh] overflow-y-auto rounded-2xl bg-molt-bg border border-white/20 ring-1 ring-white/10 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_32px_64px_rgba(0,0,0,0.6)] p-8"
             onClick={(e) => e.stopPropagation()}
           >
             {/* 헤더 */}
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center justify-between mb-7">
               <p className="text-sm font-semibold text-molt-text">{t.reception.previewAllSizesLabel}</p>
               <button
                 type="button"
@@ -266,59 +266,134 @@ export default function RequestFormSheet({
               </button>
             </div>
 
-            {/* 3컬럼 비교 */}
-            <div className="grid grid-cols-3 gap-4">
-              {(['15', '20', '30'] as ReceptionSizeCm[]).map((size, i) => {
-                const label = ['S', 'M', 'L'][i];
-                const paperDim = FRAMED_PAPER_DIMENSIONS_CM[size];
-                const pxPerCm = 5.5;
-                const borderPx = Math.round(FRAMED_BORDER_CM * pxPerCm);
-                const artworkPx = Math.round(Number(size) * pxPerCm);
-                const totalW = Math.round(paperDim.width * pxPerCm) + borderPx * 2;
-                const totalH = Math.round(paperDim.height * pxPerCm) + borderPx * 2;
-                const outerW = (paperDim.width + FRAMED_BORDER_CM * 2).toFixed(1);
-                const outerH = (paperDim.height + FRAMED_BORDER_CM * 2).toFixed(1);
+            {(() => {
+              const pxPerCm = 6.5;
+              const sizes = ['15', '20', '30'] as ReceptionSizeCm[];
+              const labels = ['S', 'M', 'L'];
+              const labelStyle = {
+                fontSize: '10px',
+                fontWeight: 500,
+                letterSpacing: '0.08em',
+                color: '#6a5e52',
+                whiteSpace: 'nowrap' as const,
+                position: 'absolute' as const,
+              };
 
-                return (
-                  <div key={size} className="flex flex-col items-center gap-3">
-                    {/* 라벨 */}
-                    <p className="text-xs font-semibold text-molt-muted">{label} · {size} cm</p>
-
-                    {/* 갤러리 배경 영역 */}
-                    <div
-                      className="relative flex items-center justify-center rounded-lg bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_68%,#ddd4c3_100%)]"
-                      style={{ width: '100%', aspectRatio: '1 / 1.4' }}
-                    >
-                      {/* 액자 */}
-                      <div
-                        className="rounded-[0.08rem] bg-[linear-gradient(135deg,#dac9ad_0%,#c6af90_22%,#e8dcc6_52%,#b89c79_100%)] shadow-[0_8px_20px_rgba(36,27,20,0.22)]"
-                        style={{
-                          width: `${totalW}px`,
-                          height: `${totalH}px`,
-                          padding: `${borderPx}px`,
-                        }}
-                      >
-                        {/* 마트보드 */}
-                        <div className="w-full h-full bg-[#f5f0e8] flex items-center justify-center">
-                          {/* artwork 영역 */}
-                          <div
-                            className="bg-[#c8c0b4]"
-                            style={{ width: `${artworkPx}px`, height: `${artworkPx}px` }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* 수치 */}
-                    <div className="w-full text-[10px] text-molt-muted space-y-0.5">
-                      <p>artwork <span className="text-molt-text">{size} × {size} cm</span></p>
-                      <p>외경 <span className="text-molt-text">{outerW} × {outerH} cm</span></p>
-                      <p>paper <span className="text-molt-text">{paperDim.width} × {paperDim.height} cm</span></p>
-                    </div>
+              // 배경/아이템 레이어 분리 — 라벨이 overflow 가능
+              const GallerySpace = ({ children, gap = 'gap-16' }: { children: React.ReactNode; gap?: string }) => (
+                <div className="relative rounded-xl">
+                  <div className="absolute inset-0 overflow-hidden rounded-xl bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_65%,#ddd4c3_100%)] pointer-events-none">
+                    <div className="absolute inset-x-0 top-0 h-12 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.6),transparent_70%)]" />
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-[linear-gradient(180deg,rgba(110,96,75,0.06),rgba(110,96,75,0.18))]" />
+                    <div className="absolute inset-x-0 bottom-14 h-px bg-black/8" />
                   </div>
-                );
-              })}
-            </div>
+                  {/* px-20: 좌우 동일 패딩 (라벨 overflow 공간 포함), pt-8: 위 라벨 공간 */}
+                  <div className={`relative flex items-end justify-center ${gap} px-20 pb-14 pt-8`}>
+                    {children}
+                  </div>
+                </div>
+              );
+
+              return (
+                <div className="space-y-10">
+                  {/* Object */}
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">Object</p>
+                    <GallerySpace>
+                      {sizes.map((size, i) => {
+                        const artworkPx = Math.round(Number(size) * pxPerCm);
+                        return (
+                          <div key={size} className="flex flex-col items-center gap-2">
+                            <div
+                              className="relative border border-[#ddd3c5] shadow-[0_16px_28px_rgba(70,54,36,0.16)]"
+                              style={{ width: `${artworkPx}px`, height: `${artworkPx}px`, marginTop: '18px' }}
+                            >
+                              <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#fffdf8_0%,#ece3d2_58%,#d8c7ad_100%)]">
+                                {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
+                                  <img src={selectedPostThumbnailUrl} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setPreviewImageLoadFailed(true)} />
+                                ) : !selectedPostThumbnailUrl ? (
+                                  <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#a09078] px-2">{t.reception.postPlaceholder}</span>
+                                ) : null}
+                              </div>
+                              <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
+                                {size} cm
+                              </span>
+                              <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+                                {size} cm
+                              </span>
+                            </div>
+                            {/* S/M/L: 박스 너비와 동일하게 → 자연스럽게 중앙 */}
+                            <span style={{ display: 'block', width: `${artworkPx}px`, textAlign: 'center', fontSize: '10px', fontWeight: 600, color: '#8a7a68' }}>
+                              {labels[i]}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </GallerySpace>
+                  </div>
+
+                  {/* Framed */}
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">Framed</p>
+                    <GallerySpace gap="gap-10">
+                      {sizes.map((size, i) => {
+                        const paperDim = FRAMED_PAPER_DIMENSIONS_CM[size];
+                        const borderPx = Math.round(FRAMED_BORDER_CM * pxPerCm);
+                        const artworkPx = Math.round(Number(size) * pxPerCm);
+                        const totalW = Math.round(paperDim.width * pxPerCm) + borderPx * 2;
+                        const totalH = Math.round(paperDim.height * pxPerCm) + borderPx * 2;
+                        const outerW = (paperDim.width + FRAMED_BORDER_CM * 2).toFixed(1);
+                        const outerH = (paperDim.height + FRAMED_BORDER_CM * 2).toFixed(1);
+                        return (
+                          <div key={size} className="flex flex-col items-center gap-2">
+                            {/* 액자 박스가 기준점 */}
+                            <div
+                              className="relative rounded-[0.08rem] bg-[linear-gradient(135deg,#dac9ad_0%,#c6af90_22%,#e8dcc6_52%,#b89c79_100%)] shadow-[0_12px_28px_rgba(36,27,20,0.2)]"
+                              style={{ width: `${totalW}px`, height: `${totalH}px`, padding: `${borderPx}px`, marginTop: '18px' }}
+                            >
+                              {/* 액자 외경 라벨 */}
+                              <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
+                                {outerW} cm
+                              </span>
+                              <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+                                {outerH} cm
+                              </span>
+                              {/* 마트보드 */}
+                              <div className="w-full h-full bg-[#f5f0e8] flex items-center justify-center">
+                                <div
+                                  className="relative bg-[#c8c0b4]"
+                                  style={{ width: `${artworkPx}px`, height: `${artworkPx}px` }}
+                                >
+                                  {/* 이미지/placeholder — overflow-hidden 은 이 안쪽 div에만 */}
+                                  <div className="absolute inset-0 overflow-hidden">
+                                    {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
+                                      <img src={selectedPostThumbnailUrl} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setPreviewImageLoadFailed(true)} />
+                                    ) : !selectedPostThumbnailUrl ? (
+                                      <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#9a8e85] px-1">{t.reception.postPlaceholder}</span>
+                                    ) : null}
+                                  </div>
+                                  {/* 라벨은 overflow-hidden 밖 */}
+                                  <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
+                                    {size} cm
+                                  </span>
+                                  <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
+                                    {size} cm
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                            {/* S/M/L: 액자 너비 기준 중앙 */}
+                            <span style={{ display: 'block', width: `${totalW}px`, textAlign: 'center', fontSize: '10px', fontWeight: 600, color: '#8a7a68' }}>
+                              {labels[i]}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </GallerySpace>
+                  </div>
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
@@ -341,7 +416,7 @@ export default function RequestFormSheet({
           aria-modal="true"
           aria-labelledby="reception-sheet-title"
           className={[
-            'absolute inset-x-0 bottom-0 mx-auto max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-molt-border bg-molt-card p-4 shadow-2xl transition-transform duration-300 sm:p-6',
+            'absolute inset-x-0 bottom-0 mx-auto max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-white/20 ring-1 ring-white/10 bg-molt-card p-4 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_-16px_48px_rgba(0,0,0,0.5)] transition-transform duration-300 sm:p-6',
             isOpen ? 'translate-y-0' : 'translate-y-full',
           ].join(' ')}
         >
@@ -506,7 +581,7 @@ export default function RequestFormSheet({
                   <button
                     type="button"
                     onClick={() => setSizeCompareOpen(true)}
-                    className="shrink-0 mt-0.5 text-[10px] text-molt-muted hover:text-molt-text px-2 py-1 rounded border border-molt-border/40 hover:border-molt-border/70 transition-colors whitespace-nowrap"
+                    className="hidden min-[968px]:block shrink-0 mt-0.5 text-[10px] text-molt-muted hover:text-molt-text px-2 py-1 rounded border border-molt-border/40 hover:border-molt-border/70 transition-colors whitespace-nowrap"
                   >
                     {t.reception.previewAllSizes}
                   </button>
@@ -580,7 +655,7 @@ export default function RequestFormSheet({
                               >
                                 {previewMeasurementLabel}
                               </span>
-                              <div className="h-full w-full overflow-hidden rounded-[0.1rem] bg-[#f5f1e8] shadow-[0_6px_12px_rgba(25,21,16,0.12)]">
+                              <div className="relative h-full w-full overflow-hidden rounded-[0.1rem] bg-[#f5f1e8] shadow-[0_6px_12px_rgba(25,21,16,0.12)]">
                                 {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
                                   <img
                                     src={selectedPostThumbnailUrl}
@@ -589,6 +664,8 @@ export default function RequestFormSheet({
                                     loading="lazy"
                                     onError={() => setPreviewImageLoadFailed(true)}
                                   />
+                                ) : !selectedPostThumbnailUrl ? (
+                                  <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#9a8e85] px-1">{t.reception.postPlaceholder}</span>
                                 ) : null}
                               </div>
                             </div>
@@ -643,6 +720,8 @@ export default function RequestFormSheet({
                                 loading="lazy"
                                 onError={() => setPreviewImageLoadFailed(true)}
                               />
+                            ) : !selectedPostThumbnailUrl ? (
+                              <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#a09078] px-2">{t.reception.postPlaceholder}</span>
                             ) : null}
                           </div>
                         </div>
