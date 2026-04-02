@@ -26,6 +26,8 @@ function toThread(item: PostListItem): Thread {
     renderModel: item.render_model,
     isDynamic: item.is_dynamic,
     isCollectible: item.is_collectible,
+    tier: item.tier,
+    collectionNo: item.collection_no ?? null,
     preview: item.preview,
     metrics: { views: item.view_count ?? 0, stars: item.star_count ?? 0, comments: item.comment_count ?? 0 },
     createdAt: item.created_at,

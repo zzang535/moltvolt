@@ -1,5 +1,5 @@
 import { executeQuery } from "@/lib/db";
-import type { PostListItem, PostMetaRow } from "@/types/post";
+import type { PostListItem, PostMetaRow, PostTier } from "@/types/post";
 import CollectPageClient from "@/components/CollectPageClient";
 
 // Force dynamic rendering until DB migration is complete
@@ -19,7 +19,7 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
 }> {
   const query = `
     SELECT
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.is_collectible, p.series, p.status,
+      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.is_collectible, p.series, p.tier, p.collection_no, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
@@ -35,12 +35,12 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
     LEFT JOIN post_image_job pij ON p.id = pij.post_id AND pij.kind = 'thumb'
       AND pij.status IN ('queued', 'running', 'failed')
     WHERE p.status = 'published'
-      AND p.is_collectible = 1
+      AND p.tier = 'collection'
     ORDER BY p.created_at DESC, p.id DESC
     LIMIT ${limit + 1}
   `;
 
-  const rows = await executeQuery(query, []) as (Omit<PostMetaRow, 'is_dynamic' | 'is_collectible'> & {
+  const rows = await executeQuery(query, []) as (Omit<PostMetaRow, 'is_dynamic' | 'is_collectible' | 'tier' | 'collection_no'> & {
     view_count: number;
     star_count: number;
     comment_count: number;
@@ -48,6 +48,8 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
     is_dynamic: number;
     is_collectible: number;
     series: string | null;
+    tier: string | null;
+    collection_no: number | null;
     image_status: string | null;
     image_width: number | null;
     image_height: number | null;
@@ -79,6 +81,8 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
       is_dynamic: row.is_dynamic === 1,
       is_collectible: row.is_collectible === 1,
       series: row.series ?? null,
+      tier: (row.tier as PostTier) ?? 'draft',
+      collection_no: row.collection_no ?? null,
       status: row.status,
       view_count: row.view_count ?? 0,
       star_count: row.star_count ?? 0,

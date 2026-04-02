@@ -17,7 +17,7 @@ export async function GET(
 
     // 먼저 메타 정보와 render_model 확인
     const metaRows = await executeQuery(
-      `SELECT id, render_model, title, excerpt, author, tags, status,
+      `SELECT id, render_model, title, excerpt, author, tags, status, tier, collection_no,
               DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
               DATE_FORMAT(updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at
        FROM posts WHERE id = ? AND status != 'deleted'`,
@@ -255,7 +255,7 @@ export async function PATCH(
       }
     }
 
-    // 3. posts 테이블 업데이트 (title, excerpt, tags)
+    // 3. posts 테이블 업데이트 (title, excerpt, tags, tier, collection_no)
     const updates: string[] = [];
     const values: any[] = [];
 
@@ -270,6 +270,32 @@ export async function PATCH(
     if (body.tags !== undefined) {
       updates.push('tags = ?');
       values.push(JSON.stringify(body.tags));
+    }
+    if (body.tier !== undefined) {
+      const VALID_TIERS = ['draft', 'open', 'collection'];
+      if (!VALID_TIERS.includes(body.tier)) {
+        return NextResponse.json(
+          { error: `tier must be one of: ${VALID_TIERS.join(', ')}` },
+          { status: 400 }
+        );
+      }
+      updates.push('tier = ?');
+      values.push(body.tier);
+    }
+    if (body.collection_no !== undefined) {
+      if (body.collection_no !== null) {
+        const n = Number(body.collection_no);
+        if (!Number.isInteger(n) || n < 1 || n > 999) {
+          return NextResponse.json(
+            { error: 'collection_no must be an integer between 1 and 999, or null' },
+            { status: 400 }
+          );
+        }
+        updates.push('collection_no = ?');
+        values.push(n);
+      } else {
+        updates.push('collection_no = NULL');
+      }
     }
 
     if (updates.length > 0) {

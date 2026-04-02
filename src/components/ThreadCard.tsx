@@ -54,6 +54,14 @@ function PreviewPane({ thread }: { thread: Thread }) {
           </svg>
         </span>
       )}
+      {thread.tier === 'collection' && thread.collectionNo != null && (
+        <span
+          className="pointer-events-none absolute left-3 top-3 z-20 rounded border border-molt-accent/60 bg-black/80 px-2 py-0.5 text-[10px] font-bold tracking-widest text-molt-accent"
+          aria-label={`Collection No.${thread.collectionNo}`}
+        >
+          No.{thread.collectionNo}
+        </span>
+      )}
     </div>
   );
 }
