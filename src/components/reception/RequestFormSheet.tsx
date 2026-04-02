@@ -20,6 +20,7 @@ interface RequestFormSheetProps {
 }
 
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
+const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '20': 'M', '30': 'L' };
 const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['object', 'framed'];
 const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
   '15': { width: 20.1, height: 28.6 },
@@ -533,7 +534,7 @@ export default function RequestFormSheet({
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
                       ].join(' ')}
                     >
-                      <span className="block whitespace-nowrap">{size} × {size} cm</span>
+                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size} × {size} cm)</span>
                     </button>
                   );
                 })}
