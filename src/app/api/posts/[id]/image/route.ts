@@ -47,7 +47,7 @@ export async function GET(
     // Check conditional request (If-None-Match)
     const clientETag = request.headers.get('if-none-match');
     if (clientETag === serverETag) {
-      return new NextResponse(null, {
+      return new Response(null, {
         status: 304,
         headers: {
           'ETag': serverETag,
@@ -57,14 +57,14 @@ export async function GET(
     }
 
     // Return image with caching headers
-    // Use Uint8Array copy to avoid pooled Buffer issues with truncated responses
+    // Use Uint8Array copy to avoid Node.js shared ArrayBuffer pool issues
     const body = new Uint8Array(image.data);
 
-    return new NextResponse(body, {
+    return new Response(body, {
       status: 200,
       headers: {
         'Content-Type': image.mime,
-        'Content-Length': image.data.length.toString(),
+        'Content-Length': String(body.byteLength),
         'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
         'ETag': serverETag,
       },

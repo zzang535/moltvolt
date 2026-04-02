@@ -1,7 +1,7 @@
 {
   "version": 2,
   "timezone": "Asia/Seoul",
-  "updated_at": "03-31 20:27",
+  "updated_at": "04-02 20:30",
   "policy": {
     "mode": "task_board",
     "branch_prefix": "wo/",
@@ -23,6 +23,18 @@
       "updated_at": "03-31 20:27",
       "file": "docs/task-board/items/0331-2012-reception-modal-product-policy.md",
       "note": "Object/Framed 선택, 가격 표시, 에디션 안내, 용지 단일 표기"
+    },
+    {
+      "id": "0402-2030",
+      "title": "이미지 API 응답 스트림 중간 끊김 수정",
+      "status": "todo",
+      "priority": "p0",
+      "assignee": "woz",
+      "delivery_type": "code",
+      "created_at": "04-02 20:30",
+      "updated_at": "04-02 20:30",
+      "file": "docs/task-board/items/0402-2030-image-api-stream-truncation-fix.md",
+      "note": "Buffer.buffer.slice() 공유 pool 문제 의심, HTTP/2 INTERNAL_ERROR로 422KB 중 128KB만 전송됨"
     }
   ]
 }
