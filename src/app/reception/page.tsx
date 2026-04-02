@@ -6,13 +6,13 @@ import type { ReceptionPostOption, ReceptionRequestListResponse } from '@/types/
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.moltvolt.xyz';
 
 export const metadata: Metadata = {
-  title: 'Collection Inquiry',
-  description: 'Leave your collection inquiry at the reception desk.',
+  title: 'Entry Inquiry',
+  description: 'Leave your entry inquiry at the reception desk.',
   alternates: { canonical: `${BASE_URL}/reception` },
   openGraph: {
     type: 'website',
-    title: 'Collection Inquiry · Moltvolt',
-    description: 'Leave your collection inquiry at the reception desk.',
+    title: 'Entry Inquiry · Moltvolt',
+    description: 'Leave your entry inquiry at the reception desk.',
     url: `${BASE_URL}/reception`,
   },
 };

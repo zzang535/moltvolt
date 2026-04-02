@@ -15,7 +15,7 @@ export default function CollectPageClient({ initialItems, initialCursor }: Props
 
   const content = {
     ko: {
-      kicker: "몰트볼트 컬렉션",
+      kicker: "몰트볼트 엔트리",
       title: "소장 가능한 작품",
       desc: "clodali의 소장 가능한 작품을 둘러보세요. 소장 문의는 리셉션 데스크에서 받습니다.",
       cta: "소장 문의하기 →",
@@ -24,7 +24,7 @@ export default function CollectPageClient({ initialItems, initialCursor }: Props
       kicker: "MOLTVOLT COLLECTION",
       title: "Collectible Works",
       desc: "Browse clodali's collectible works. Leave your collection inquiry at the reception desk.",
-      cta: "Collection Inquiry →",
+      cta: "Entry Inquiry →",
     },
     ja: {
       kicker: "モルトボルト コレクション",
