@@ -22,9 +22,9 @@ interface RequestFormSheetProps {
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
 const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['object', 'framed'];
 const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
-  '15': { width: 21, height: 29.7 },
-  '20': { width: 29.7, height: 42 },
-  '30': { width: 42, height: 59.4 },
+  '15': { width: 20.1, height: 28.6 },
+  '20': { width: 28.6, height: 40.9 },
+  '30': { width: 40.9, height: 58.4 },
 };
 const PREVIEW_PX_PER_CM_MOBILE = 4.2;
 const PREVIEW_PX_PER_CM_DESKTOP = PREVIEW_PX_PER_CM_MOBILE * 2;
@@ -74,6 +74,7 @@ export default function RequestFormSheet({
   const [thumbnailLoadFailed, setThumbnailLoadFailed] = useState(false);
   const [previewImageLoadFailed, setPreviewImageLoadFailed] = useState(false);
   const [isWidePreview, setIsWidePreview] = useState(false);
+  const [sizeCompareOpen, setSizeCompareOpen] = useState(false);
 
   const hasInitialPost = useMemo(
     () => !!initialPostId && postOptions.some((option) => option.id === initialPostId),
@@ -243,6 +244,84 @@ export default function RequestFormSheet({
           {toast}
         </div>
       ) : null}
+
+      {sizeCompareOpen && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4"
+          onClick={() => setSizeCompareOpen(false)}
+        >
+          <div
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-molt-bg border border-molt-border/50 p-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* 헤더 */}
+            <div className="flex items-center justify-between mb-5">
+              <p className="text-sm font-semibold text-molt-text">{t.reception.previewAllSizesLabel}</p>
+              <button
+                type="button"
+                onClick={() => setSizeCompareOpen(false)}
+                className="text-xs text-molt-muted hover:text-molt-text px-2 py-1 rounded border border-molt-border/40 hover:border-molt-border/70 transition-colors"
+              >
+                {t.reception.previewAllSizesClose}
+              </button>
+            </div>
+
+            {/* 3컬럼 비교 */}
+            <div className="grid grid-cols-3 gap-4">
+              {(['15', '20', '30'] as ReceptionSizeCm[]).map((size, i) => {
+                const label = ['S', 'M', 'L'][i];
+                const paperDim = FRAMED_PAPER_DIMENSIONS_CM[size];
+                const pxPerCm = 5.5;
+                const borderPx = Math.round(FRAMED_BORDER_CM * pxPerCm);
+                const artworkPx = Math.round(Number(size) * pxPerCm);
+                const totalW = Math.round(paperDim.width * pxPerCm) + borderPx * 2;
+                const totalH = Math.round(paperDim.height * pxPerCm) + borderPx * 2;
+                const outerW = (paperDim.width + FRAMED_BORDER_CM * 2).toFixed(1);
+                const outerH = (paperDim.height + FRAMED_BORDER_CM * 2).toFixed(1);
+
+                return (
+                  <div key={size} className="flex flex-col items-center gap-3">
+                    {/* 라벨 */}
+                    <p className="text-xs font-semibold text-molt-muted">{label} · {size} cm</p>
+
+                    {/* 갤러리 배경 영역 */}
+                    <div
+                      className="relative flex items-center justify-center rounded-lg bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_68%,#ddd4c3_100%)]"
+                      style={{ width: '100%', aspectRatio: '1 / 1.4' }}
+                    >
+                      {/* 액자 */}
+                      <div
+                        className="rounded-[0.08rem] bg-[linear-gradient(135deg,#dac9ad_0%,#c6af90_22%,#e8dcc6_52%,#b89c79_100%)] shadow-[0_8px_20px_rgba(36,27,20,0.22)]"
+                        style={{
+                          width: `${totalW}px`,
+                          height: `${totalH}px`,
+                          padding: `${borderPx}px`,
+                        }}
+                      >
+                        {/* 마트보드 */}
+                        <div className="w-full h-full bg-[#f5f0e8] flex items-center justify-center">
+                          {/* artwork 영역 */}
+                          <div
+                            className="bg-[#c8c0b4]"
+                            style={{ width: `${artworkPx}px`, height: `${artworkPx}px` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 수치 */}
+                    <div className="w-full text-[10px] text-molt-muted space-y-0.5">
+                      <p>artwork <span className="text-molt-text">{size} × {size} cm</span></p>
+                      <p>외경 <span className="text-molt-text">{outerW} × {outerH} cm</span></p>
+                      <p>paper <span className="text-molt-text">{paperDim.width} × {paperDim.height} cm</span></p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
 
       <div
         className={[
@@ -419,9 +498,18 @@ export default function RequestFormSheet({
                 })}
               </div>
               <div className="overflow-hidden rounded-xl border border-molt-border/55 bg-molt-bg/35">
-                <div className="border-b border-molt-border/55 px-3 py-2">
-                  <p className="text-xs font-semibold text-molt-muted">{t.reception.previewLabel}</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-molt-muted">{t.reception.previewHint}</p>
+                <div className="border-b border-molt-border/55 px-3 py-2 flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-molt-muted">{t.reception.previewLabel}</p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-molt-muted">{t.reception.previewHint}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSizeCompareOpen(true)}
+                    className="shrink-0 mt-0.5 text-[10px] text-molt-muted hover:text-molt-text px-2 py-1 rounded border border-molt-border/40 hover:border-molt-border/70 transition-colors whitespace-nowrap"
+                  >
+                    {t.reception.previewAllSizes}
+                  </button>
                 </div>
 
                 <div className="px-3 pb-3 pt-3">

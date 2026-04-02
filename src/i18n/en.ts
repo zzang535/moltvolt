@@ -127,6 +127,9 @@ export interface Translations {
     productTypeFramedDesc: string;
     previewLabel: string;
     previewHint: string;
+    previewAllSizes: string;
+    previewAllSizesLabel: string;
+    previewAllSizesClose: string;
     contactTypeLabel: string;
     contactTypeEmail: string;
     contactTypeKakao: string;
@@ -288,6 +291,9 @@ const en: Translations = {
     productTypeFramedDesc: "A display option that places the Object in a natural wood-toned frame.",
     previewLabel: "Preview",
     previewHint: "A simple visual mock shows the final format based on your selected size and presentation.",
+    previewAllSizes: "Compare all sizes",
+    previewAllSizesLabel: "Size Comparison",
+    previewAllSizesClose: "Close",
     contactTypeLabel: "Contact Type",
     contactTypeEmail: "Email",
     contactTypeKakao: "Kakao",
