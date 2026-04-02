@@ -163,7 +163,7 @@ export async function captureBrowser(
     // Delay to ensure final frame is rendered
     // Canvas needs adequate time for complex compositing (many strokes/paths)
     // WebGL models need time for GPU initialization + render
-    const renderDelay = input.renderModel === 'three' || input.renderModel === 'shader' ? 500 : 300;
+    const renderDelay = input.renderModel === 'three' || input.renderModel === 'shader' ? 800 : 600;
     await page.waitForTimeout(renderDelay);
 
     const canvasDataUrl = await page.evaluate(() => {
