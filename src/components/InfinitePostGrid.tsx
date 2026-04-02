@@ -25,7 +25,6 @@ function toThread(item: PostListItem): Thread {
     tags: Array.isArray(item.tags) ? item.tags : [],
     renderModel: item.render_model,
     isDynamic: item.is_dynamic,
-    isCollectible: item.is_collectible,
     tier: item.tier,
     collectionNo: item.collection_no ?? null,
     preview: item.preview,

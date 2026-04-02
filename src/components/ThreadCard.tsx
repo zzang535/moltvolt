@@ -91,12 +91,12 @@ function MetaRow({
   author,
   renderModel,
   collectibleLabel,
-  isCollectible,
+  isCollection,
 }: {
   author: Thread["author"];
   renderModel: string;
   collectibleLabel: string;
-  isCollectible: boolean;
+  isCollection: boolean;
 }) {
   return (
     <div className="flex items-center gap-2">
@@ -111,7 +111,7 @@ function MetaRow({
         <span
           className={[
             "rounded-full border px-2 py-0.5 text-[10px] font-semibold tracking-wide",
-            isCollectible
+            isCollection
               ? "border-molt-border bg-molt-bg/60 text-molt-muted"
               : "border-red-500/40 bg-red-950/20 text-red-300",
           ].join(" ")}
@@ -167,8 +167,8 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
   const { t } = useLanguage();
   const storeMetrics = usePostMetrics(thread.id);
   const visibleTags = thread.tags.slice(0, 3);
-  const isCollectible = thread.isCollectible ?? false;
-  const collectibleLabel = isCollectible
+  const isCollection = thread.tier === 'collection';
+  const collectibleLabel = isCollection
     ? t.reception.collectibleAvailableBadge
     : t.reception.collectibleUnavailableBadge;
 
@@ -198,7 +198,7 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
             author={thread.author}
             renderModel={thread.renderModel}
             collectibleLabel={collectibleLabel}
-            isCollectible={isCollectible}
+            isCollection={isCollection}
           />
 
           <h2 className="text-sm font-semibold leading-snug text-molt-text group-hover:text-molt-accent-bright transition-colors line-clamp-2">

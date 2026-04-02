@@ -8,7 +8,6 @@ export type Thread = {
   tags: string[];
   renderModel: PostListItem["render_model"];
   isDynamic?: boolean;
-  isCollectible?: boolean;
   tier?: PostListItem["tier"];
   collectionNo?: number | null;
   preview: PostListItem["preview"];

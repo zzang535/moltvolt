@@ -119,7 +119,7 @@ export async function getReceptionPostOptions(limit: number = 200): Promise<Rece
   const rows = await executeQuery(
     `SELECT id, title
      FROM posts
-     WHERE status = 'published' AND is_collectible = 1
+     WHERE status = 'published' AND tier = 'collection'
      ORDER BY created_at DESC, id DESC
      LIMIT ${safeLimit}`
   ) as ReceptionPostOption[];
@@ -131,7 +131,7 @@ export async function getReceptionPostOptionById(postId: string): Promise<Recept
   const rows = await executeQuery(
     `SELECT id, title
      FROM posts
-     WHERE id = ? AND status = 'published' AND is_collectible = 1
+     WHERE id = ? AND status = 'published' AND tier = 'collection'
      LIMIT 1`,
     [postId]
   ) as ReceptionPostOption[];

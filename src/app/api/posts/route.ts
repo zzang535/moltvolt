@@ -295,7 +295,7 @@ export async function GET(request: NextRequest) {
     `;
 
     const selectPreview = `
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.is_collectible, p.series, p.tier, p.collection_no, p.status,
+      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.series, p.tier, p.collection_no, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
@@ -312,7 +312,7 @@ export async function GET(request: NextRequest) {
     let params: unknown[];
 
     const spaceFilter = space ? 'AND p.render_model = ?' : '';
-    const collectibleFilter = collectible ? 'AND p.is_collectible = 1' : '';
+    const collectibleFilter = collectible ? "AND p.tier = 'collection'" : '';
     const seriesFilter = series ? 'AND p.series = ?' : '';
     // tier 파라미터가 없으면 draft 제외 (open + collection 노출)
     const VALID_TIERS = ['draft', 'open', 'collection'] as const;
@@ -365,13 +365,12 @@ export async function GET(request: NextRequest) {
       params = [...tierFilterParam, ...spaceParam, ...seriesParam];
     }
 
-    const rows = await executeQuery(query, params) as (Omit<PostMetaRow, 'is_dynamic' | 'is_collectible'> & {
+    const rows = await executeQuery(query, params) as (Omit<PostMetaRow, 'is_dynamic'> & {
       view_count: number;
       star_count: number;
       comment_count: number;
       created_at_ts: number;
       is_dynamic: number;
-      is_collectible: number;
       series: string | null;
       tier: string | null;
       collection_no: number | null;
@@ -413,7 +412,6 @@ export async function GET(request: NextRequest) {
         author: row.author,
         tags: parseTags(row.tags),
         is_dynamic: row.is_dynamic === 1,
-        is_collectible: row.is_collectible === 1,
         series: row.series ?? null,
         tier: (row.tier as import('@/types/post').PostTier) ?? 'draft',
         collection_no: row.collection_no ?? null,

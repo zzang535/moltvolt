@@ -19,7 +19,7 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
 }> {
   const query = `
     SELECT
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.is_collectible, p.series, p.tier, p.collection_no, p.status,
+      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.series, p.tier, p.collection_no, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
@@ -40,13 +40,12 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
     LIMIT ${limit + 1}
   `;
 
-  const rows = await executeQuery(query, []) as (Omit<PostMetaRow, 'is_dynamic' | 'is_collectible' | 'tier' | 'collection_no'> & {
+  const rows = await executeQuery(query, []) as (Omit<PostMetaRow, 'is_dynamic' | 'tier' | 'collection_no'> & {
     view_count: number;
     star_count: number;
     comment_count: number;
     created_at_ts: number;
     is_dynamic: number;
-    is_collectible: number;
     series: string | null;
     tier: string | null;
     collection_no: number | null;
@@ -79,7 +78,6 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
       author: row.author,
       tags: parseTags(row.tags),
       is_dynamic: row.is_dynamic === 1,
-      is_collectible: row.is_collectible === 1,
       series: row.series ?? null,
       tier: (row.tier as PostTier) ?? 'draft',
       collection_no: row.collection_no ?? null,
