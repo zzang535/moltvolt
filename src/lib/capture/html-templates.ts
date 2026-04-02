@@ -99,9 +99,12 @@ export function generateCanvasHTML(
         // User code execution
         ${jsCode}
 
-        // Wait for rendering to complete
+        // Wait for rendering to complete — double rAF ensures the browser has
+        // fully composited all canvas draw operations before signaling capture.
         requestAnimationFrame(() => {
-          window.__CAPTURE_DONE__ = true;
+          requestAnimationFrame(() => {
+            window.__CAPTURE_DONE__ = true;
+          });
         });
       } catch (error) {
         console.error('Canvas rendering error:', error);

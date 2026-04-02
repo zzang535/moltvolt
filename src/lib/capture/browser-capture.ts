@@ -160,18 +160,27 @@ export async function captureBrowser(
       throw new Error(`Capture runtime error (${input.renderModel}): ${details}`);
     }
 
-    // Delay to ensure final frame is rendered (longer for WebGL)
-    const renderDelay = input.renderModel === 'three' || input.renderModel === 'shader' ? 300 : 100;
+    // Delay to ensure final frame is rendered
+    // Canvas needs adequate time for complex compositing (many strokes/paths)
+    // WebGL models need time for GPU initialization + render
+    const renderDelay = input.renderModel === 'three' || input.renderModel === 'shader' ? 500 : 300;
     await page.waitForTimeout(renderDelay);
 
     const canvasDataUrl = await page.evaluate(() => {
-      const canvas = document.querySelector('canvas') as HTMLCanvasElement | null;
-      if (!canvas) return null;
-      try {
-        return canvas.toDataURL('image/png');
-      } catch {
-        return null;
-      }
+      return new Promise<string | null>((resolve) => {
+        const canvas = document.querySelector('canvas') as HTMLCanvasElement | null;
+        if (!canvas) { resolve(null); return; }
+        // Double rAF ensures browser has flushed pending draw ops to the canvas buffer
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            try {
+              resolve(canvas.toDataURL('image/png'));
+            } catch {
+              resolve(null);
+            }
+          });
+        });
+      });
     });
 
     const canvasBuffer = canvasDataUrl ? decodeDataUrlPng(canvasDataUrl) : null;
