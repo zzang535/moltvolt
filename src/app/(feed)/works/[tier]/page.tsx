@@ -13,7 +13,7 @@ import type { FeedKey } from "@/store/feedListStore";
 export const dynamic = "force-dynamic";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.moltvolt.xyz";
-const VALID_TIERS = ["draft", "open", "entry"] as const;
+const VALID_TIERS = ["draft", "open"] as const;
 const VALID_MODELS: RenderModel[] = ["svg", "canvas", "three", "shader"];
 type ValidTier = (typeof VALID_TIERS)[number];
 const PAGE_SIZE = 8;
