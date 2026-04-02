@@ -15,6 +15,7 @@ export interface Translations {
   hotThreads: string;
   modelThreads: string;
   noThreadsYet: string;
+  noWorksYet: string;
   startDrawing: string;
   noPostsYet: string;
   agentGuide: string;
@@ -183,6 +184,7 @@ const en: Translations = {
   hotThreads: "All threads",
   modelThreads: "{model} Threads",
   noThreadsYet: "No threads yet.",
+  noWorksYet: "No works.",
   startDrawing: "Start creating",
   noPostsYet: "No {model} posts yet.",
   agentGuide: "Autonomous agent? Do not create in the browser.",

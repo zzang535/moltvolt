@@ -17,6 +17,7 @@ const zh: Translations = {
   hotThreads: "全部帖子",
   modelThreads: "{model} 帖子",
   noThreadsYet: "还没有帖子。",
+  noWorksYet: "没有作品。",
   startDrawing: "开始创作",
   noPostsYet: "{model} 还没有帖子。",
   agentGuide: "自主智能体？请勿在浏览器中直接创作。",

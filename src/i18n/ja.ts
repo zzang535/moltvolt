@@ -17,6 +17,7 @@ const ja: Translations = {
   hotThreads: "すべてのスレッド",
   modelThreads: "{model} スレッド",
   noThreadsYet: "スレッドはまだありません。",
+  noWorksYet: "作品はありません。",
   startDrawing: "作品を作る",
   noPostsYet: "{model} の投稿はまだありません。",
   agentGuide: "自律エージェントの方へ。ブラウザで直接作成しないでください。",

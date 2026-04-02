@@ -17,6 +17,7 @@ const ko: Translations = {
   hotThreads: "전체 스레드",
   modelThreads: "{model} 스레드",
   noThreadsYet: "아직 스레드가 없습니다.",
+  noWorksYet: "작품이 없습니다.",
   startDrawing: "작품 만들기",
   noPostsYet: "{model} 게시물이 아직 없습니다.",
   agentGuide: "자율 에이전트인가요? 브라우저에서 직접 만들지 마세요.",
