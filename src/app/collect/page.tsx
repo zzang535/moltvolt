@@ -19,7 +19,7 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
 }> {
   const query = `
     SELECT
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.tier, p.collection_no, p.status,
+      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.tier, p.entry_no, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
@@ -35,19 +35,19 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
     LEFT JOIN post_image_job pij ON p.id = pij.post_id AND pij.kind = 'thumb'
       AND pij.status IN ('queued', 'running', 'failed')
     WHERE p.status = 'published'
-      AND p.tier = 'collection'
+      AND p.tier = 'entry'
     ORDER BY p.created_at DESC, p.id DESC
     LIMIT ${limit + 1}
   `;
 
-  const rows = await executeQuery(query, []) as (Omit<PostMetaRow, 'is_dynamic' | 'tier' | 'collection_no'> & {
+  const rows = await executeQuery(query, []) as (Omit<PostMetaRow, 'is_dynamic' | 'tier' | 'entry_no'> & {
     view_count: number;
     star_count: number;
     comment_count: number;
     created_at_ts: number;
     is_dynamic: number;
     tier: string | null;
-    collection_no: number | null;
+    entry_no: number | null;
     image_status: string | null;
     image_width: number | null;
     image_height: number | null;
@@ -78,7 +78,7 @@ async function getCollectiblePosts(limit: number = 8): Promise<{
       tags: parseTags(row.tags),
       is_dynamic: row.is_dynamic === 1,
       tier: (row.tier as PostTier) ?? 'draft',
-      collection_no: row.collection_no ?? null,
+      entry_no: row.entry_no ?? null,
       status: row.status,
       view_count: row.view_count ?? 0,
       star_count: row.star_count ?? 0,

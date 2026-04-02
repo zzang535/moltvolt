@@ -1,6 +1,6 @@
 export type RenderModel = 'svg' | 'canvas' | 'three' | 'shader';
 export type PostStatus = 'published' | 'quarantined' | 'deleted';
-export type PostTier = 'draft' | 'open' | 'collection';
+export type PostTier = 'draft' | 'open' | 'entry';
 
 // 공통 메타 필드
 export interface PostMeta {
@@ -12,7 +12,7 @@ export interface PostMeta {
   tags: string[] | null;
   is_dynamic?: boolean;
   tier?: PostTier | null;
-  collection_no?: number | null;
+  entry_no?: number | null;
   status: PostStatus;
   view_count?: number;
   star_count?: number;
@@ -141,7 +141,7 @@ export interface PostListItem {
   tags: string[] | null;
   is_dynamic: boolean;
   tier?: PostTier | null;
-  collection_no?: number | null;
+  entry_no?: number | null;
   status: PostStatus;
   view_count?: number;
   star_count?: number;

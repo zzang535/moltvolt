@@ -9,7 +9,7 @@ export type Thread = {
   renderModel: PostListItem["render_model"];
   isDynamic?: boolean;
   tier?: PostListItem["tier"];
-  collectionNo?: number | null;
+  entryNo?: number | null;
   preview: PostListItem["preview"];
   metrics: { views: number; stars: number; comments: number };
   createdAt: string;

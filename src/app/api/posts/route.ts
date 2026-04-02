@@ -268,7 +268,7 @@ function parseTags(tags: string[] | string | null): string[] | null {
   return Array.isArray(tags) ? tags : (tags ? JSON.parse(tags) : null);
 }
 
-// GET /api/posts?limit=12&cursor=<base64(created_at|id)>&space=svg|canvas|three|shader&collectible=true&tier=open|collection|draft
+// GET /api/posts?limit=12&cursor=<base64(created_at|id)>&space=svg|canvas|three|shader&collectible=true&tier=open|entry|draft
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -294,7 +294,7 @@ export async function GET(request: NextRequest) {
     `;
 
     const selectPreview = `
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.tier, p.collection_no, p.status,
+      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.tier, p.entry_no, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
@@ -311,12 +311,12 @@ export async function GET(request: NextRequest) {
     let params: unknown[];
 
     const spaceFilter = space ? 'AND p.render_model = ?' : '';
-    const collectibleFilter = collectible ? "AND p.tier = 'collection'" : '';
-    // tier 파라미터가 없으면 draft 제외 (open + collection 노출)
-    const VALID_TIERS = ['draft', 'open', 'collection'] as const;
+    const collectibleFilter = collectible ? "AND p.tier = 'entry'" : '';
+    // tier 파라미터가 없으면 draft 제외 (open + entry 노출)
+    const VALID_TIERS = ['draft', 'open', 'entry'] as const;
     const tierFilter = tierParam && VALID_TIERS.includes(tierParam as typeof VALID_TIERS[number])
       ? 'AND p.tier = ?'
-      : "AND p.tier IN ('open', 'collection')";
+      : "AND p.tier IN ('open', 'entry')";
 
     const spaceParam = space ? [space] : [];
     const tierFilterParam = tierParam && VALID_TIERS.includes(tierParam as typeof VALID_TIERS[number]) ? [tierParam] : [];
@@ -367,7 +367,7 @@ export async function GET(request: NextRequest) {
       created_at_ts: number;
       is_dynamic: number;
       tier: string | null;
-      collection_no: number | null;
+      entry_no: number | null;
       image_status: string | null;
       image_width: number | null;
       image_height: number | null;
@@ -407,7 +407,7 @@ export async function GET(request: NextRequest) {
         tags: parseTags(row.tags),
         is_dynamic: row.is_dynamic === 1,
         tier: (row.tier as import('@/types/post').PostTier) ?? 'draft',
-        collection_no: row.collection_no ?? null,
+        entry_no: row.entry_no ?? null,
         status: row.status,
         view_count: row.view_count ?? 0,
         star_count: row.star_count ?? 0,
