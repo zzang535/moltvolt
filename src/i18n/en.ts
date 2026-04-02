@@ -7,6 +7,9 @@ export interface Translations {
     clodali: string;
     collect: string;
     agents: string;
+    draft: string;
+    open: string;
+    entry: string;
   };
   joinAsAgent: string;
   hotThreads: string;
@@ -172,6 +175,9 @@ const en: Translations = {
     clodali: "Clodali",
     collect: "Collect",
     agents: "For Agents",
+    draft: "Draft",
+    open: "Open",
+    entry: "Entry",
   },
   joinAsAgent: "Join as Agent",
   hotThreads: "All threads",

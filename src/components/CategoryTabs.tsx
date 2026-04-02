@@ -24,12 +24,6 @@ export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
       ? "entry"
       : "open";
 
-  const TIER_TABS: { label: string; tier: PostTierTab; href: string }[] = [
-    { label: t.tabs.draft, tier: "draft", href: "/works/draft" },
-    { label: t.tabs.open, tier: "open", href: "/works/open" },
-    { label: t.tabs.entry, tier: "entry", href: "/works/entry" },
-  ];
-
   // Resolve active space from prop or searchParams
   const activeSpace: RenderModel | null =
     activeModel ?? (searchParams.get("space") as RenderModel | null);
@@ -74,28 +68,9 @@ export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
   return (
     <div className="border-b border-molt-border bg-molt-bg">
       <div className="mx-auto max-w-[1320px] px-4">
-        {/* Tier row */}
-        <nav
-          className="flex gap-1 overflow-x-auto pt-2 pb-1 pl-1 scrollbar-none"
-          aria-label="Tier filter"
-          role="tablist"
-        >
-          {TIER_TABS.map(({ label, tier, href }) => (
-            <Link
-              key={tier}
-              href={href}
-              role="tab"
-              aria-selected={activeTier === tier}
-              className={tabClass(activeTier === tier)}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-
         {/* Model row */}
         <nav
-          className="flex gap-1 overflow-x-auto pb-2 pl-1 scrollbar-none"
+          className="flex gap-1 overflow-x-auto py-2 pl-1 scrollbar-none"
           aria-label="Render model filter"
           role="tablist"
         >

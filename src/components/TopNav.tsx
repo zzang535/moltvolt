@@ -14,7 +14,9 @@ export default function TopNav() {
   const { t } = useLanguage();
 
   const NAV_ITEMS = [
-    { label: t.nav.works, href: "/works" },
+    { label: t.nav.draft, href: "/works/draft" },
+    { label: t.nav.open, href: "/works/open" },
+    { label: t.nav.entry, href: "/works/entry" },
     { label: t.nav.clodali, href: "/clodali" },
     { label: t.nav.collect, href: "/collect" },
     { label: t.nav.reception, href: "/reception" },
@@ -47,9 +49,9 @@ export default function TopNav() {
           <nav className="hidden flex-1 items-center gap-1 md:flex" aria-label="Primary navigation">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === "/works"
-                  ? pathname === "/" || pathname === "/works" || pathname.startsWith("/works")
-                  : pathname.startsWith(item.href);
+                item.href === "/works/open"
+                  ? pathname === "/" || pathname === "/works" || pathname === "/works/open"
+                  : pathname === item.href || pathname.startsWith(item.href + "/") || pathname.startsWith(item.href + "?");
               return (
                 <a
                   key={item.href}
@@ -94,9 +96,9 @@ export default function TopNav() {
           <div className="mx-auto max-w-[1320px] px-4 py-3 flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
               const isActive =
-                item.href === "/works"
-                  ? pathname === "/" || pathname === "/works" || pathname.startsWith("/works")
-                  : pathname.startsWith(item.href);
+                item.href === "/works/open"
+                  ? pathname === "/" || pathname === "/works" || pathname === "/works/open"
+                  : pathname === item.href || pathname.startsWith(item.href + "/") || pathname.startsWith(item.href + "?");
               return (
                 <a
                   key={item.href}
