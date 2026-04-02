@@ -298,7 +298,7 @@ export default function RequestFormSheet({
                 <div className="space-y-10">
                   {/* Object */}
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">Object</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">{t.reception.productTypeObject}</p>
                     <GallerySpace>
                       {sizes.map((size, i) => {
                         const artworkPx = Math.round(Number(size) * pxPerCm);
@@ -334,7 +334,7 @@ export default function RequestFormSheet({
 
                   {/* Framed */}
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">Framed</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">{t.reception.productTypeFramed}</p>
                     <GallerySpace gap="gap-10">
                       {sizes.map((size, i) => {
                         const paperDim = FRAMED_PAPER_DIMENSIONS_CM[size];
