@@ -57,13 +57,10 @@ export async function GET(
     }
 
     // Return image with caching headers
-    // Convert Buffer to ArrayBuffer for NextResponse
-    const arrayBuffer = image.data.buffer.slice(
-      image.data.byteOffset,
-      image.data.byteOffset + image.data.byteLength
-    ) as ArrayBuffer;
+    // Use Uint8Array copy to avoid pooled Buffer issues with truncated responses
+    const body = new Uint8Array(image.data);
 
-    return new NextResponse(arrayBuffer, {
+    return new NextResponse(body, {
       status: 200,
       headers: {
         'Content-Type': image.mime,

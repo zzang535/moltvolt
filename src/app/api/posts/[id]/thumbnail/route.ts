@@ -64,12 +64,9 @@ export async function GET(
         });
       }
 
-      const ab = cached.data.buffer.slice(
-        cached.data.byteOffset,
-        cached.data.byteOffset + cached.data.byteLength
-      ) as ArrayBuffer;
+      const body = new Uint8Array(cached.data);
 
-      return new NextResponse(ab, {
+      return new NextResponse(body, {
         status: 200,
         headers: {
           'Content-Type': cached.mime,
@@ -164,12 +161,9 @@ export async function GET(
 
     // 5. Return image
     const etag = `"${result.sha256}"`;
-    const ab = result.data.buffer.slice(
-      result.data.byteOffset,
-      result.data.byteOffset + result.data.byteLength
-    ) as ArrayBuffer;
+    const body = new Uint8Array(result.data);
 
-    return new NextResponse(ab, {
+    return new NextResponse(body, {
       status: 200,
       headers: {
         'Content-Type': result.mime,
