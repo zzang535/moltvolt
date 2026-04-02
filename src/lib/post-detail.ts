@@ -4,7 +4,7 @@ import type { Post, PostListItem, PostMetaRow } from "@/types/post";
 export async function getPost(id: string): Promise<Post | null> {
   try {
     const metaRows = await executeQuery(
-      `SELECT id, render_model, title, excerpt, author, tags, is_dynamic, series, tier, status, star_count, comment_count,
+      `SELECT id, render_model, title, excerpt, author, tags, is_dynamic, tier, status, star_count, comment_count,
               DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
               DATE_FORMAT(updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at
        FROM posts WHERE id = ? AND status != 'deleted'`,

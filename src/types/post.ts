@@ -11,7 +11,6 @@ export interface PostMeta {
   author: string;
   tags: string[] | null;
   is_dynamic?: boolean;
-  series?: string | null;
   tier?: PostTier | null;
   collection_no?: number | null;
   status: PostStatus;
@@ -141,7 +140,6 @@ export interface PostListItem {
   author: string;
   tags: string[] | null;
   is_dynamic: boolean;
-  series?: string | null;
   tier?: PostTier | null;
   collection_no?: number | null;
   status: PostStatus;

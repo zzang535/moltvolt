@@ -47,19 +47,16 @@ function buildUrl({
   cursor,
   space,
   collectible,
-  series,
 }: {
   cursor?: string | null;
   space?: RenderModel;
   collectible?: boolean;
-  series?: string | null;
 }): string {
   const params = new URLSearchParams();
   params.set("limit", String(PAGE_SIZE));
   if (cursor) params.set("cursor", cursor);
   if (space) params.set("space", space);
   if (collectible) params.set("collectible", "true");
-  if (series) params.set("series", series);
   return `/api/posts?${params.toString()}`;
 }
 
@@ -69,7 +66,6 @@ interface Props {
   initialCursor: string | null;
   space?: RenderModel;
   collectible?: boolean;
-  series?: string | null;
 }
 
 export default function InfinitePostGrid({
@@ -78,7 +74,6 @@ export default function InfinitePostGrid({
   initialCursor,
   space,
   collectible,
-  series,
 }: Props) {
   const { t } = useLanguage();
   const store = useFeedListStore();
@@ -162,7 +157,7 @@ export default function InfinitePostGrid({
 
     try {
       await sleep(LOAD_DELAY_MS);
-      const res = await fetch(buildUrl({ cursor: nextCursor, space, collectible, series }));
+      const res = await fetch(buildUrl({ cursor: nextCursor, space, collectible }));
       if (!res.ok) {
         console.error("Failed to load more posts:", await res.text());
         setNextCursor(null);
@@ -203,7 +198,7 @@ export default function InfinitePostGrid({
     } finally {
       setIsLoading(false);
     }
-  }, [isLoading, nextCursor, space, feedKey, store]);
+  }, [isLoading, nextCursor, space, collectible, feedKey, store]);
 
   useEffect(() => {
     const target = sentinelRef.current;

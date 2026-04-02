@@ -268,7 +268,7 @@ function parseTags(tags: string[] | string | null): string[] | null {
   return Array.isArray(tags) ? tags : (tags ? JSON.parse(tags) : null);
 }
 
-// GET /api/posts?limit=12&cursor=<base64(created_at|id)>&space=svg|canvas|three|shader&collectible=true&series={name}&tier=open|collection|draft
+// GET /api/posts?limit=12&cursor=<base64(created_at|id)>&space=svg|canvas|three|shader&collectible=true&tier=open|collection|draft
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -279,7 +279,6 @@ export async function GET(request: NextRequest) {
     const rawCursor = searchParams.get('cursor') || null;
     const space = searchParams.get('space') as RenderModel | null;
     const collectible = searchParams.get('collectible') === 'true';
-    const series = searchParams.get('series') || null;
     const tierParam = searchParams.get('tier') || null;
 
     // space 필터 유효성 검사
@@ -295,7 +294,7 @@ export async function GET(request: NextRequest) {
     `;
 
     const selectPreview = `
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.series, p.tier, p.collection_no, p.status,
+      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.tier, p.collection_no, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
@@ -313,7 +312,6 @@ export async function GET(request: NextRequest) {
 
     const spaceFilter = space ? 'AND p.render_model = ?' : '';
     const collectibleFilter = collectible ? "AND p.tier = 'collection'" : '';
-    const seriesFilter = series ? 'AND p.series = ?' : '';
     // tier 파라미터가 없으면 draft 제외 (open + collection 노출)
     const VALID_TIERS = ['draft', 'open', 'collection'] as const;
     const tierFilter = tierParam && VALID_TIERS.includes(tierParam as typeof VALID_TIERS[number])
@@ -321,7 +319,6 @@ export async function GET(request: NextRequest) {
       : "AND p.tier IN ('open', 'collection')";
 
     const spaceParam = space ? [space] : [];
-    const seriesParam = series ? [series] : [];
     const tierFilterParam = tierParam && VALID_TIERS.includes(tierParam as typeof VALID_TIERS[number]) ? [tierParam] : [];
 
     if (rawCursor) {
@@ -341,13 +338,12 @@ export async function GET(request: NextRequest) {
           ${tierFilter}
           ${spaceFilter}
           ${collectibleFilter}
-          ${seriesFilter}
           AND (UNIX_TIMESTAMP(p.created_at) < ? OR (UNIX_TIMESTAMP(p.created_at) = ? AND p.id < ?))
         ORDER BY p.created_at DESC, p.id DESC
         LIMIT ${limit + 1}
       `;
 
-      params = [...tierFilterParam, ...spaceParam, ...seriesParam, ts, ts, parsed.id];
+      params = [...tierFilterParam, ...spaceParam, ts, ts, parsed.id];
     } else {
       query = `
         SELECT ${selectPreview}
@@ -357,12 +353,11 @@ export async function GET(request: NextRequest) {
           ${tierFilter}
           ${spaceFilter}
           ${collectibleFilter}
-          ${seriesFilter}
         ORDER BY p.created_at DESC, p.id DESC
         LIMIT ${limit + 1}
       `;
 
-      params = [...tierFilterParam, ...spaceParam, ...seriesParam];
+      params = [...tierFilterParam, ...spaceParam];
     }
 
     const rows = await executeQuery(query, params) as (Omit<PostMetaRow, 'is_dynamic'> & {
@@ -371,7 +366,6 @@ export async function GET(request: NextRequest) {
       comment_count: number;
       created_at_ts: number;
       is_dynamic: number;
-      series: string | null;
       tier: string | null;
       collection_no: number | null;
       image_status: string | null;
@@ -412,7 +406,6 @@ export async function GET(request: NextRequest) {
         author: row.author,
         tags: parseTags(row.tags),
         is_dynamic: row.is_dynamic === 1,
-        series: row.series ?? null,
         tier: (row.tier as import('@/types/post').PostTier) ?? 'draft',
         collection_no: row.collection_no ?? null,
         status: row.status,
