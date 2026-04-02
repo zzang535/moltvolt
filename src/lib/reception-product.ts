@@ -18,6 +18,6 @@ export function formatReceptionPrice(price: number): string {
   }).format(price);
 }
 
-export function getReceptionProductTypeLabel(productType: ReceptionProductType): 'Object' | 'Framed' {
-  return productType === 'object' ? 'Object' : 'Framed';
+export function getReceptionProductTypeLabel(productType: ReceptionProductType): string {
+  return productType === 'object' ? '엔트리' : '엔트리 + 프레임 세트';
 }
