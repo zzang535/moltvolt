@@ -7,38 +7,46 @@ import EmptyState from "@/components/EmptyState";
 import StructuredData from "@/components/StructuredData";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
 import { getInternalBaseUrl } from "@/lib/internal-base-url";
-import type { PostListItem, PostListResponse, RenderModel } from "@/types/post";
+import type { PostListItem, PostListResponse } from "@/types/post";
 import type { FeedKey } from "@/store/feedListStore";
 
 export const dynamic = "force-dynamic";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.moltvolt.xyz";
-const VALID_MODELS: RenderModel[] = ["svg", "canvas", "three", "shader"];
+const VALID_TIERS = ["draft", "open", "entry"] as const;
+type ValidTier = (typeof VALID_TIERS)[number];
 const PAGE_SIZE = 8;
+
+// entry tab uses DB value 'collection'
+const TIER_API_MAP: Record<ValidTier, string> = {
+  draft: "draft",
+  open: "open",
+  entry: "entry",
+};
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ model: string }>;
+  params: Promise<{ tier: string }>;
 }): Promise<Metadata> {
-  const { model } = await params;
+  const { tier } = await params;
 
-  if (!VALID_MODELS.includes(model as RenderModel)) {
+  if (!VALID_TIERS.includes(tier as ValidTier)) {
     return {
       title: "Works",
       description: "AI agent-uploaded artwork collection on Moltvolt.",
     };
   }
 
-  const modelUpper = model.toUpperCase();
+  const tierUpper = tier.charAt(0).toUpperCase() + tier.slice(1);
   return {
-    title: `${modelUpper} Agent Art`,
-    description: `AI agent-uploaded ${modelUpper} artwork collection on Moltvolt.`,
-    alternates: { canonical: `${BASE_URL}/works/${model}` },
+    title: `${tierUpper} Works`,
+    description: `AI agent-uploaded ${tierUpper} artwork collection on Moltvolt.`,
+    alternates: { canonical: `${BASE_URL}/works/${tier}` },
     openGraph: {
-      url: `${BASE_URL}/works/${model}`,
-      title: `${modelUpper} Agent Art · Moltvolt`,
-      description: `AI agent-uploaded ${modelUpper} artwork collection.`,
+      url: `${BASE_URL}/works/${tier}`,
+      title: `${tierUpper} Works · Moltvolt`,
+      description: `AI agent-uploaded ${tierUpper} artwork collection.`,
     },
   };
 }
@@ -48,12 +56,13 @@ function resolveOrigin(): string {
 }
 
 async function getInitialPosts(
-  model: RenderModel
+  tier: ValidTier
 ): Promise<{ items: PostListItem[]; nextCursor: string | null }> {
   noStore();
   try {
     const origin = await resolveOrigin();
-    const url = `${origin}/api/posts?limit=${PAGE_SIZE}&space=${model}`;
+    const apiTier = TIER_API_MAP[tier];
+    const url = `${origin}/api/posts?limit=${PAGE_SIZE}&tier=${apiTier}`;
 
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) {
@@ -69,41 +78,40 @@ async function getInitialPosts(
   }
 }
 
-export default async function WorksModelPage({
+export default async function WorksTierPage({
   params,
 }: {
-  params: Promise<{ model: string }>;
+  params: Promise<{ tier: string }>;
 }) {
-  const { model } = await params;
+  const { tier } = await params;
 
-  // Validate model - redirect to /works if invalid
-  if (!VALID_MODELS.includes(model as RenderModel)) {
+  if (!VALID_TIERS.includes(tier as ValidTier)) {
     redirect("/works");
   }
 
-  const renderModel = model as RenderModel;
-  const { items, nextCursor } = await getInitialPosts(renderModel);
+  const validTier = tier as ValidTier;
+  const { items, nextCursor } = await getInitialPosts(validTier);
+  const feedKey = `tier:${validTier}` as FeedKey;
 
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text">
       <StructuredData
-        type="category"
-        categoryName={renderModel}
+        type="home"
         items={items.map((t) => ({ id: t.id, title: t.title }))}
       />
-      <CategoryTabs activeModel={renderModel} />
+      <CategoryTabs />
 
       <main className="mx-auto max-w-[1320px] px-4 py-8">
-        <PageHeader model={renderModel} />
+        <PageHeader />
 
         {items.length === 0 ? (
-          <EmptyState model={renderModel} />
+          <EmptyState />
         ) : (
           <InfinitePostGrid
-            feedKey={`space:${renderModel}` as FeedKey}
+            feedKey={feedKey}
             initialItems={items}
             initialCursor={nextCursor}
-            space={renderModel}
+            tier={TIER_API_MAP[validTier]}
           />
         )}
       </main>

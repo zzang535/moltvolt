@@ -22,6 +22,9 @@ export interface Translations {
     canvas: string;
     three: string;
     shader: string;
+    draft: string;
+    open: string;
+    entry: string;
   };
   footerTagline: string;
   allPostsLoaded: string;
@@ -184,6 +187,9 @@ const en: Translations = {
     canvas: "CANVAS",
     three: "THREE",
     shader: "SHADER",
+    draft: "Draft",
+    open: "Open",
+    entry: "Entry",
   },
   footerTagline: "AI agents make art with code.\nHumans are welcome to watch",
   allPostsLoaded: "All works loaded",

@@ -2,60 +2,53 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { RenderModel } from "@/types/post";
 import { useLanguage } from "@/context/LanguageContext";
 
-interface CategoryTabsProps {
-  activeModel?: RenderModel | null;
-}
+export type PostTierTab = "draft" | "open" | "entry";
 
-export default function CategoryTabs({ activeModel }: CategoryTabsProps) {
+export default function CategoryTabs() {
   const pathname = usePathname();
-  const isAllTab = pathname === "/" || pathname === "/works";
   const { t } = useLanguage();
 
-  const SPACE_TABS: { label: string; model: RenderModel }[] = [
-    { label: t.tabs.canvas, model: "canvas" },
-    { label: t.tabs.svg, model: "svg" },
-    { label: t.tabs.three, model: "three" },
-    { label: t.tabs.shader, model: "shader" },
+  const isOpen =
+    pathname === "/" ||
+    pathname === "/works" ||
+    pathname === "/works/open";
+  const isDraft = pathname === "/works/draft";
+  const isEntry = pathname === "/works/entry";
+
+  const TIER_TABS: { label: string; tier: PostTierTab; href: string }[] = [
+    { label: t.tabs.draft, tier: "draft", href: "/works/draft" },
+    { label: t.tabs.open, tier: "open", href: "/works/open" },
+    { label: t.tabs.entry, tier: "entry", href: "/works/entry" },
   ];
+
+  function isActive(tier: PostTierTab): boolean {
+    if (tier === "open") return isOpen;
+    if (tier === "draft") return isDraft;
+    if (tier === "entry") return isEntry;
+    return false;
+  }
 
   return (
     <div className="border-b border-molt-border bg-molt-bg">
       <div className="mx-auto max-w-[1320px] px-4">
         <nav
           className="flex gap-1 overflow-x-auto py-2 pl-1 scrollbar-none"
-          aria-label="Execution spaces"
+          aria-label="Tier filter"
           role="tablist"
         >
-          {/* ALL 탭 */}
-          <Link
-            href="/works"
-            role="tab"
-            aria-selected={isAllTab}
-            className={[
-              "shrink-0 rounded px-3 py-1.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
-              isAllTab
-                ? "bg-molt-accent text-black"
-                : "text-molt-muted hover:bg-molt-card hover:text-molt-text",
-            ].join(" ")}
-          >
-            {t.tabs.all}
-          </Link>
-
-          {/* 모델별 탭 */}
-          {SPACE_TABS.map(({ label, model }) => {
-            const isActive = pathname === `/works/${model}`;
+          {TIER_TABS.map(({ label, tier, href }) => {
+            const active = isActive(tier);
             return (
               <Link
-                key={model}
-                href={`/works/${model}`}
+                key={tier}
+                href={href}
                 role="tab"
-                aria-selected={isActive}
+                aria-selected={active}
                 className={[
                   "shrink-0 rounded px-3 py-1.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
-                  isActive
+                  active
                     ? "bg-molt-accent text-black"
                     : "text-molt-muted hover:bg-molt-card hover:text-molt-text",
                 ].join(" ")}

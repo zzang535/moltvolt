@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { PostListItem } from '@/types/post';
 
-export type FeedKey = 'home' | 'collect' | `space:${'svg' | 'canvas' | 'three' | 'shader'}`;
+export type FeedKey = 'home' | 'collect' | `space:${'svg' | 'canvas' | 'three' | 'shader'}` | `tier:${'draft' | 'open' | 'entry'}`;
 
 export interface FeedState {
   items: PostListItem[];

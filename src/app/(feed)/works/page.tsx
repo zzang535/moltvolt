@@ -35,7 +35,7 @@ async function getInitialPosts(): Promise<{ items: PostListItem[]; nextCursor: s
   noStore();
   try {
     const origin = await resolveOrigin();
-    const url = `${origin}/api/posts?limit=${PAGE_SIZE}`;
+    const url = `${origin}/api/posts?limit=${PAGE_SIZE}&tier=open`;
 
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) {
@@ -69,9 +69,10 @@ export default async function WorksPage() {
           <EmptyState />
         ) : (
           <InfinitePostGrid
-            feedKey="home"
+            feedKey="tier:open"
             initialItems={items}
             initialCursor={nextCursor}
+            tier="open"
           />
         )}
       </main>
