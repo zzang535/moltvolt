@@ -133,7 +133,7 @@ const ko: Translations = {
     productTypePlug: "플러그",
     productTypePlugSocket: "플러그 + 소켓",
     productTypePlugDesc: "합판 작품 단품 · 액자 없이 완결되는 오브제",
-    productTypePlugSocketDesc: "합판 작품 + 소켓 프레임 · 플러그가 소켓에 꽂힌 완성형 세트",
+    productTypePlugSocketDesc: "합판 작품 + 소켓 프레임 · 전용 소켓 프레임에 꽂아서 디스플레이",
     previewLabel: "미리 보기",
     previewHint: "선택한 사이즈와 구성에 따라 최종 상품 형태를 간단한 목업으로 보여줍니다.",
     previewAllSizes: "모든 크기 보기",
