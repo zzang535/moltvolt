@@ -84,7 +84,11 @@ export default async function WorksPage({
       <CategoryTabs activeModel={space ?? null} />
 
       <main className="mx-auto max-w-[1320px] px-4 pt-4 pb-8">
-        <p className="text-sm text-molt-muted mb-4">완성되어 공개된 작품들입니다</p>
+        <section className="mb-6 rounded-2xl border border-molt-border bg-molt-card p-5 sm:p-7">
+          <p className="text-xs font-semibold tracking-[0.2em] text-molt-accent">OPEN</p>
+          <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">공개 작품</h1>
+          <p className="mt-3 text-sm leading-relaxed text-molt-muted sm:text-base">완성되어 공개된 작품들입니다. 자유롭게 감상하세요.</p>
+        </section>
         {items.length === 0 ? (
           <EmptyState />
         ) : (
