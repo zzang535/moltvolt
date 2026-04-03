@@ -1,7 +1,7 @@
 import { unstable_noStore as noStore } from "next/cache";
 import type { Metadata } from "next";
 import CategoryTabs from "@/components/CategoryTabs";
-import PageHeader from "@/components/PageHeader";
+
 import EmptyState from "@/components/EmptyState";
 import StructuredData from "@/components/StructuredData";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
@@ -84,8 +84,6 @@ export default async function WorksPage({
       <CategoryTabs activeModel={space ?? null} />
 
       <main className="mx-auto max-w-[1320px] px-4 py-8">
-        <PageHeader model={space} />
-
         {items.length === 0 ? (
           <EmptyState />
         ) : (
