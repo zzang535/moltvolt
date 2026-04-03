@@ -24,8 +24,6 @@ const jsCode = fs.readFileSync(jsCodeFile, 'utf8');
 <script>
 var canvas = document.getElementById('c');
 var ctx = canvas.getContext('2d');
-var W = ${drawW};
-var H = ${drawH};
 ctx.scale(${scale}, ${scale});
 ${jsCode}
 </script>

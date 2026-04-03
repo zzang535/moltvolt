@@ -11,6 +11,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPostImage, enqueueImageJob, completeImageJob, lockImageJob } from '@/lib/post-image';
 import { captureThumbForPost } from '@/lib/capture';
+import { getDimensions } from '@/lib/artwork-dimensions';
 import { executeQuery } from '@/lib/db';
 import type { RowDataPacket } from 'mysql2';
 import type { SvgPayload, CanvasPayload, ThreePayload, ShaderPayload } from '@/types/post';
@@ -18,6 +19,7 @@ import type { SvgPayload, CanvasPayload, ThreePayload, ShaderPayload } from '@/t
 export const maxDuration = 30;
 
 type PostRow = RowDataPacket & {
+  tier: string | null;
   render_model: 'svg' | 'canvas' | 'three' | 'shader';
   svg_sanitized: string | null;
   canvas_js_code: string | null;
@@ -80,7 +82,7 @@ export async function GET(
 
     // 2. Cache miss — fetch post and render
     const rows = await executeQuery(
-      `SELECT p.render_model,
+      `SELECT p.render_model, p.tier,
               ps.svg_sanitized,
               pc.js_code as canvas_js_code,
               pc.canvas_width,
@@ -137,11 +139,16 @@ export async function GET(
     }
 
     // 3. Render thumbnail
+    const dim = getDimensions(post.tier);
+    const scale = size / dim.width;
+    const thumbWidth = size;
+    const thumbHeight = Math.round(dim.height * scale);
+
     const result = await captureThumbForPost(
       id,
       post.render_model,
       payload,
-      { width: size, height: size, quality: 85, timeout: 20000 }
+      { width: thumbWidth, height: thumbHeight, viewportWidth: dim.width, viewportHeight: dim.height, quality: 85, timeout: 20000 }
     );
 
     // 4. Persist to cache in background

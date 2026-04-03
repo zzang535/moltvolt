@@ -10,6 +10,8 @@ export interface BrowserCaptureInput {
 export interface CaptureOptions {
   width?: number;
   height?: number;
+  viewportWidth?: number;
+  viewportHeight?: number;
   quality?: number;
   timeout?: number;
 }
@@ -91,7 +93,7 @@ export async function captureBrowser(
 
   const browser = await getBrowser();
   const context: BrowserContext = await browser.newContext({
-    viewport: { width: 1024, height: 1024 },
+    viewport: { width: options.viewportWidth ?? 1024, height: options.viewportHeight ?? 1024 },
     deviceScaleFactor: 1,
   });
 

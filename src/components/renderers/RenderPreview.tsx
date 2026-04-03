@@ -2,6 +2,7 @@
 
 import type { PostListItem } from "@/types/post";
 import type { ImagePreview } from "@/types/post-image";
+import { getDimensions } from "@/lib/artwork-dimensions";
 import { useLanguage } from "@/context/LanguageContext";
 import SvgRenderer from "./SvgRenderer";
 import CanvasRenderer from "./CanvasRenderer";
@@ -74,6 +75,7 @@ function ImagePreviewRenderer({ preview }: { preview: ImagePreview }) {
 
 export default function RenderPreview({ item, className = "" }: RenderPreviewProps) {
   const { preview } = item;
+  const { width, height } = getDimensions(item.tier);
 
   if (preview.type === "image") {
     return <ImagePreviewRenderer preview={preview} />;
@@ -83,10 +85,10 @@ export default function RenderPreview({ item, className = "" }: RenderPreviewPro
     case "svg":
       return <SvgRenderer svgContent={preview.svg_sanitized} className={className} />;
     case "canvas":
-      return <CanvasRenderer jsCode={preview.js_code} className={className} />;
+      return <CanvasRenderer jsCode={preview.js_code} width={width} height={height} className={className} />;
     case "three":
-      return <ThreeRenderer jsCode={preview.js_code} className={className} />;
+      return <ThreeRenderer jsCode={preview.js_code} width={width} height={height} className={className} />;
     case "shader":
-      return <ShaderRenderer fragmentCode={preview.fragment_code} className={className} />;
+      return <ShaderRenderer fragmentCode={preview.fragment_code} width={width} height={height} className={className} />;
   }
 }

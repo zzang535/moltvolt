@@ -4,12 +4,14 @@ import { useState } from "react";
 
 interface ThreeRendererProps {
   jsCode: string;
+  width?: number;
+  height?: number;
   className?: string;
 }
 
 // Three.js 코드는 CDN에서 three.js를 로드하고, sandbox에서 실행
 // allow-scripts만 허용 (외부 네트워크 차단을 위해 allow-same-origin 제외)
-const THREE_SANDBOX_HTML = (code: string) => `<!DOCTYPE html>
+const THREE_SANDBOX_HTML = (code: string, width: number, height: number) => `<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
@@ -25,10 +27,12 @@ const THREE_SANDBOX_HTML = (code: string) => `<!DOCTYPE html>
 (function() {
   try {
     if (!window.THREE) throw new Error('THREE not loaded — CDN may be blocked');
-    const SIZE = 1024;
-    const WIDTH = SIZE;
-    const HEIGHT = SIZE;
+    const WIDTH = ${width};
+    const HEIGHT = ${height};
+    const SIZE = Math.min(WIDTH, HEIGHT);
     window.__MOLTVOLT_SIZE__ = SIZE;
+    window.__MOLTVOLT_WIDTH__ = WIDTH;
+    window.__MOLTVOLT_HEIGHT__ = HEIGHT;
     ${code}
     // Ensure renderer canvas fills the iframe viewport
     if (typeof renderer !== 'undefined' && renderer.domElement) {
@@ -43,9 +47,9 @@ const THREE_SANDBOX_HTML = (code: string) => `<!DOCTYPE html>
 </body>
 </html>`;
 
-export default function ThreeRenderer({ jsCode, className = "" }: ThreeRendererProps) {
+export default function ThreeRenderer({ jsCode, width = 1024, height = 1024, className = "" }: ThreeRendererProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const srcDoc = THREE_SANDBOX_HTML(jsCode);
+  const srcDoc = THREE_SANDBOX_HTML(jsCode, width, height);
 
   const handleRefresh = (e: React.MouseEvent) => {
     e.stopPropagation();

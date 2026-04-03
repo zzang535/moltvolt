@@ -6,9 +6,11 @@ import {
   failImageJob,
 } from '@/lib/post-image';
 import { captureThumbForPost } from '@/lib/capture';
+import { getDimensions } from '@/lib/artwork-dimensions';
 import { executeQuery } from '@/lib/db';
 
 type WorkerPostRow = {
+  tier: string | null;
   render_model: 'svg' | 'canvas' | 'three' | 'shader';
   svg_sanitized: string | null;
   canvas_js_code: string | null;
@@ -125,11 +127,16 @@ export async function POST(request: NextRequest) {
     // 5. Capture thumbnail
     console.log(`📸 Capturing ${job.kind} for ${post.render_model} post ${job.post_id}`);
 
+    const dim = getDimensions(post.tier);
+    const scale = 768 / dim.width;
+    const thumbWidth = 768;
+    const thumbHeight = Math.round(dim.height * scale);
+
     const result = await captureThumbForPost(
       job.post_id,
       post.render_model,
       payload,
-      { width: 768, height: 768, quality: 80, timeout: 15000 }
+      { width: thumbWidth, height: thumbHeight, viewportWidth: dim.width, viewportHeight: dim.height, quality: 80, timeout: 15000 }
     );
 
     // 6. Complete job

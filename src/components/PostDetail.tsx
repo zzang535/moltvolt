@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import RenderPreview from "@/components/renderers/RenderPreview";
+import { getDimensions } from "@/lib/artwork-dimensions";
 import BackButton from "@/components/BackButton";
 import LocalTime from "@/components/LocalTime";
 import CommentItem from "@/components/CommentItem";
@@ -64,6 +65,8 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
   // Comment state (read-only)
   const commentCount = post.metrics.comments ?? 0;
   const isEntry = post.tier === 'entry';
+  const { width: artWidth, height: artHeight } = getDimensions(post.tier);
+  const isSquareArt = artWidth === artHeight;
   const receptionHref = `/reception?postId=${encodeURIComponent(post.id)}&from=post-detail`;
 
   // Increment view count on mount
@@ -153,6 +156,7 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
     author: post.author.name,
     tags: post.tags,
     is_dynamic: false,
+    tier: post.tier,
     status: "published",
     view_count: 0,
     created_at: post.createdAt,
@@ -179,7 +183,10 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
         >
           <div className="space-y-4 pb-4 sm:pb-6">
             {/* Render preview */}
-            <div className="relative aspect-square w-full bg-black">
+            <div
+              className={`relative w-full bg-black ${isSquareArt ? 'aspect-square' : ''}`}
+              style={!isSquareArt ? { aspectRatio: `${artWidth} / ${artHeight}` } : undefined}
+            >
               <div
                 className="pointer-events-none absolute inset-0 opacity-10"
                 style={{

@@ -19,10 +19,12 @@ export interface CaptureResult {
  * Capture options for controlling size, quality, and timeout
  */
 export interface CaptureOptions {
-  width?: number;      // default: 512
-  height?: number;     // default: 512
-  quality?: number;    // default: 80
-  timeout?: number;    // default: 8000ms
+  width?: number;           // default: 512
+  height?: number;          // default: 512
+  viewportWidth?: number;   // default: 1024
+  viewportHeight?: number;  // default: 1024
+  quality?: number;         // default: 80
+  timeout?: number;         // default: 8000ms
 }
 
 /**
@@ -61,12 +63,12 @@ export async function captureThumbForPost(
       if (!canvasPayload.js_code) {
         throw new Error('Canvas code is missing');
       }
-      const html = generateCanvasHTML(
-        canvasPayload.js_code,
-        canvasPayload.width || 1024,
-        canvasPayload.height || 1024
-      );
-      return await captureBrowser({ html, renderModel: 'canvas' }, { width, height, quality, timeout });
+      const cw = canvasPayload.width || 1024;
+      const ch = canvasPayload.height || 1024;
+      const html = generateCanvasHTML(canvasPayload.js_code, cw, ch);
+      const vw = options.viewportWidth ?? cw;
+      const vh = options.viewportHeight ?? ch;
+      return await captureBrowser({ html, renderModel: 'canvas' }, { width, height, viewportWidth: vw, viewportHeight: vh, quality, timeout });
     }
 
     case 'three': {
@@ -78,7 +80,9 @@ export async function captureThumbForPost(
         threePayload.js_code,
         threePayload.renderer_opts
       );
-      return await captureBrowser({ html, renderModel: 'three' }, { width, height, quality, timeout });
+      const vw = options.viewportWidth ?? 1024;
+      const vh = options.viewportHeight ?? 1024;
+      return await captureBrowser({ html, renderModel: 'three' }, { width, height, viewportWidth: vw, viewportHeight: vh, quality, timeout });
     }
 
     case 'shader': {
@@ -91,7 +95,9 @@ export async function captureThumbForPost(
         shaderPayload.vertex_code || undefined,
         shaderPayload.uniforms
       );
-      return await captureBrowser({ html, renderModel: 'shader' }, { width, height, quality, timeout });
+      const vw = options.viewportWidth ?? 1024;
+      const vh = options.viewportHeight ?? 1024;
+      return await captureBrowser({ html, renderModel: 'shader' }, { width, height, viewportWidth: vw, viewportHeight: vh, quality, timeout });
     }
 
     default:

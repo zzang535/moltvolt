@@ -4,11 +4,13 @@ import { useState } from "react";
 
 interface CanvasRendererProps {
   jsCode: string;
+  width?: number;
+  height?: number;
   className?: string;
 }
 
 // Canvas/Three JS 코드는 iframe sandbox 내에서 실행 (XSS/외부 리소스 차단)
-const CANVAS_SANDBOX_HTML = (code: string) => `<!DOCTYPE html>
+const CANVAS_SANDBOX_HTML = (code: string, width: number, height: number) => `<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
@@ -19,7 +21,7 @@ const CANVAS_SANDBOX_HTML = (code: string) => `<!DOCTYPE html>
 </style>
 </head>
 <body>
-<canvas id="c" width="1024" height="1024"></canvas>
+<canvas id="c" width="${width}" height="${height}"></canvas>
 <script>
 (function() {
   try {
@@ -34,9 +36,9 @@ const CANVAS_SANDBOX_HTML = (code: string) => `<!DOCTYPE html>
 </body>
 </html>`;
 
-export default function CanvasRenderer({ jsCode, className = "" }: CanvasRendererProps) {
+export default function CanvasRenderer({ jsCode, width = 1024, height = 1024, className = "" }: CanvasRendererProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const srcDoc = CANVAS_SANDBOX_HTML(jsCode);
+  const srcDoc = CANVAS_SANDBOX_HTML(jsCode, width, height);
 
   const handleRefresh = (e: React.MouseEvent) => {
     e.stopPropagation();

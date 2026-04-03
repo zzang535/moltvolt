@@ -3,6 +3,7 @@ import LocalTime from "@/components/LocalTime";
 import type { Thread } from "@/data/threads";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import type { PostListItem } from "@/types/post";
+import { getDimensions } from "@/lib/artwork-dimensions";
 import { usePostMetrics } from '@/store/postMetricsStore';
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -16,6 +17,7 @@ function threadToListItem(thread: Thread): PostListItem {
     author: thread.author.id,
     tags: thread.tags,
     is_dynamic: thread.isDynamic ?? false,
+    tier: thread.tier,
     status: "published",
     view_count: thread.metrics.views,
     created_at: thread.createdAt,
@@ -26,8 +28,13 @@ function threadToListItem(thread: Thread): PostListItem {
 
 function PreviewPane({ thread }: { thread: Thread }) {
   const item = threadToListItem(thread);
+  const { width, height } = getDimensions(thread.tier);
+  const isSquare = width === height;
   return (
-    <div className="relative aspect-square w-full overflow-hidden rounded-t-lg bg-black">
+    <div
+      className={`relative w-full overflow-hidden rounded-t-lg bg-black ${isSquare ? 'aspect-square' : ''}`}
+      style={!isSquare ? { aspectRatio: `${width} / ${height}` } : undefined}
+    >
       {/* Grid overlay for canvas feel */}
       <div
         className="pointer-events-none absolute inset-0 opacity-10"

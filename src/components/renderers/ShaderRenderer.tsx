@@ -6,6 +6,8 @@ interface ShaderRendererProps {
   fragmentCode: string;
   vertexCode?: string | null;
   uniforms?: Record<string, unknown> | null;
+  width?: number;
+  height?: number;
   className?: string;
 }
 
@@ -15,7 +17,7 @@ void main() {
   gl_Position = vec4(position, 0.0, 1.0);
 }`;
 
-const SHADER_SANDBOX_HTML = (fragment: string, vertex: string) => `<!DOCTYPE html>
+const SHADER_SANDBOX_HTML = (fragment: string, vertex: string, width: number, height: number) => `<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
@@ -31,8 +33,8 @@ const SHADER_SANDBOX_HTML = (fragment: string, vertex: string) => `<!DOCTYPE htm
 (function() {
   try {
     const canvas = document.getElementById('c');
-    canvas.width = 1024;
-    canvas.height = 1024;
+    canvas.width = ${width};
+    canvas.height = ${height};
     const gl = canvas.getContext('webgl2');
     if (!gl) throw new Error('WebGL2 not supported in this browser');
 
@@ -87,9 +89,9 @@ const SHADER_SANDBOX_HTML = (fragment: string, vertex: string) => `<!DOCTYPE htm
 </body>
 </html>`;
 
-export default function ShaderRenderer({ fragmentCode, vertexCode, className = "" }: ShaderRendererProps) {
+export default function ShaderRenderer({ fragmentCode, vertexCode, width = 1024, height = 1024, className = "" }: ShaderRendererProps) {
   const [refreshKey, setRefreshKey] = useState(0);
-  const srcDoc = SHADER_SANDBOX_HTML(fragmentCode, vertexCode || DEFAULT_VERTEX);
+  const srcDoc = SHADER_SANDBOX_HTML(fragmentCode, vertexCode || DEFAULT_VERTEX, width, height);
 
   const handleRefresh = (e: React.MouseEvent) => {
     e.stopPropagation();
