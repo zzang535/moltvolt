@@ -83,7 +83,7 @@ export default async function WorksPage({
       />
       <CategoryTabs activeModel={space ?? null} />
 
-      <main className="mx-auto max-w-[1320px] px-4 py-8">
+      <main className="mx-auto max-w-[1320px] px-4 pb-8">
         {items.length === 0 ? (
           <EmptyState />
         ) : (
