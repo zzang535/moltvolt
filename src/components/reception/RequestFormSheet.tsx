@@ -21,7 +21,7 @@ interface RequestFormSheetProps {
 
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
 const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '20': 'M', '30': 'L' };
-const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['plug', 'socket'];
+const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['plug', 'plug_socket'];
 const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
   '15': { width: 20.1, height: 28.6 },
   '20': { width: 28.6, height: 40.9 },
@@ -87,7 +87,7 @@ export default function RequestFormSheet({
   );
   const selectedPostThumbnailUrl = postId ? `/api/posts/${encodeURIComponent(postId)}/image?kind=thumb` : null;
   const selectedPrice = getReceptionPrice(sizeCm, productType);
-  const selectedProductLabel = productType === 'plug' ? t.reception.productTypePlug : t.reception.productTypeSocket;
+  const selectedProductLabel = productType === 'plug' ? t.reception.productTypePlug : t.reception.productTypePlugSocket;
   const previewMeasurementLabel = `${sizeCm} cm`;
   const framedPaperDimensionsCm = FRAMED_PAPER_DIMENSIONS_CM[sizeCm];
   const previewPxPerCm = isWidePreview ? PREVIEW_PX_PER_CM_DESKTOP : PREVIEW_PX_PER_CM_MOBILE;
@@ -101,7 +101,7 @@ export default function RequestFormSheet({
     width: framedPaperWidth + framedOuterBorder * 2,
     height: framedPaperHeight + framedOuterBorder * 2,
   };
-  const previewShadowWidth = Math.round(previewPieceSize * (productType === 'socket' ? 1.08 : 0.96));
+  const previewShadowWidth = Math.round(previewPieceSize * (productType === 'plug_socket' ? 1.08 : 0.96));
   const framedArtworkWidth = previewPieceSize;
   const framedWidthMeasurementLabel = `${formatPreviewCm(framedOuterWidthCm)} cm`;
   const framedHeightMeasurementLabel = `${formatPreviewCm(framedOuterHeightCm)} cm`;
@@ -335,7 +335,7 @@ export default function RequestFormSheet({
 
                   {/* Framed */}
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">{t.reception.productTypeSocket}</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">{t.reception.productTypePlugSocket}</p>
                     <GallerySpace gap="gap-10">
                       {sizes.map((size, i) => {
                         const paperDim = FRAMED_PAPER_DIMENSIONS_CM[size];
@@ -548,13 +548,13 @@ export default function RequestFormSheet({
                   {t.reception.productTypePlug} · {t.reception.productTypePlugDesc}
                 </p>
                 <p className="text-xs leading-relaxed text-molt-muted">
-                  {t.reception.productTypeSocket} · {t.reception.productTypeSocketDesc}
+                  {t.reception.productTypePlugSocket} · {t.reception.productTypePlugSocketDesc}
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {PRODUCT_TYPE_OPTIONS.map((option) => {
                   const active = productType === option;
-                  const title = option === 'plug' ? t.reception.productTypePlug : t.reception.productTypeSocket;
+                  const title = option === 'plug' ? t.reception.productTypePlug : t.reception.productTypePlugSocket;
 
                   return (
                     <button
@@ -594,7 +594,7 @@ export default function RequestFormSheet({
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(110,96,75,0.08),rgba(110,96,75,0.2))]" />
                     <div className="absolute inset-x-0 bottom-16 h-px bg-black/10" />
 
-                    {productType === 'socket' ? (
+                    {productType === 'plug_socket' ? (
                       <>
                         <div
                           className="absolute left-1/2 top-1/2 rounded-[0.08rem] bg-[linear-gradient(135deg,#dac9ad_0%,#c6af90_22%,#e8dcc6_52%,#b89c79_100%)] p-[8px] shadow-[0_24px_40px_rgba(36,27,20,0.18)] transition-all duration-300"
@@ -745,7 +745,7 @@ export default function RequestFormSheet({
                     <p className="mt-1 text-xs font-medium text-molt-muted">
                       {t.reception.previewSummaryFormat} · {selectedProductLabel}
                     </p>
-                    {productType === 'socket' ? (
+                    {productType === 'plug_socket' ? (
                       <p className="mt-1 text-xs font-medium text-molt-muted">
                         {t.reception.previewSummaryFrameSize} · {formatPreviewCm(framedOuterWidthCm)} × {formatPreviewCm(framedOuterHeightCm)} cm
                       </p>

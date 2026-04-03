@@ -15,7 +15,7 @@ import type {
 } from '@/types/reception';
 
 const VALID_SIZES: ReceptionSizeCm[] = ['15', '20', '30'];
-const VALID_PRODUCT_TYPES: ReceptionProductType[] = ['plug', 'socket'];
+const VALID_PRODUCT_TYPES: ReceptionProductType[] = ['plug', 'plug_socket'];
 const VALID_CONTACT_TYPES: ReceptionContactType[] = ['email', 'kakao', 'phone'];
 const DEFAULT_LIMIT = 12;
 
@@ -67,7 +67,7 @@ function validateBody(body: CreateReceptionRequestBody): string | null {
   }
 
   if (!VALID_PRODUCT_TYPES.includes(body.product_type)) {
-    return 'product_type must be one of plug, socket';
+    return 'product_type must be one of plug, plug_socket';
   }
 
   if (!VALID_CONTACT_TYPES.includes(body.contact_type)) {

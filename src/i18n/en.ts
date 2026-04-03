@@ -129,9 +129,9 @@ export interface Translations {
     sizeGuideOutro: string;
     productTypeLabel: string;
     productTypePlug: string;
-    productTypeSocket: string;
+    productTypePlugSocket: string;
     productTypePlugDesc: string;
-    productTypeSocketDesc: string;
+    productTypePlugSocketDesc: string;
     previewLabel: string;
     previewHint: string;
     previewAllSizes: string;
@@ -300,9 +300,9 @@ const en: Translations = {
     sizeGuideOutro: "After premium printing, each work is mounted on plywood and finished for protection.",
     productTypeLabel: "Format",
     productTypePlug: "Plug",
-    productTypeSocket: "Plug + Socket",
+    productTypePlugSocket: "Plug + Socket",
     productTypePlugDesc: "Standalone plywood artwork · A complete objet without a frame",
-    productTypeSocketDesc: "Plywood artwork + Socket frame · Complete display set",
+    productTypePlugSocketDesc: "Plywood artwork + Socket frame · Complete display set",
     previewLabel: "Preview",
     previewHint: "A simple visual mock shows the final format based on your selected size and presentation.",
     previewAllSizes: "Compare all sizes",

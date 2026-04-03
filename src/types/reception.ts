@@ -1,6 +1,6 @@
 export type ReceptionSizeCm = '15' | '20' | '30';
 export type ReceptionContactType = 'email' | 'kakao' | 'phone';
-export type ReceptionProductType = 'plug' | 'socket';
+export type ReceptionProductType = 'plug' | 'plug_socket';
 
 export interface ReceptionRequestPublicItem {
   id: string;
