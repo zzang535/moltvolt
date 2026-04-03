@@ -124,7 +124,7 @@ const ko: Translations = {
     nicknamePlaceholder: "1~32자",
     nicknameGuide: "소장 안내 시 불리길 원하는 성함/호칭을 입력해 주세요. (예: 김OO, Director Kim)",
     sizeLabel: "카드 사이즈",
-    sizeGuideIntro: "작품 본체의 크기를 선택하세요. 모든 작품은 정방형입니다.",
+    sizeGuideIntro: "작품 본체의 크기를 선택하세요.",
     sizeGuideLine15: "15 cm · 두리코 White Velvet 270g",
     sizeGuideLine20: "20 cm · 두리코 White Velvet 270g",
     sizeGuideLine30: "30 cm · 두리코 White Velvet 270g",

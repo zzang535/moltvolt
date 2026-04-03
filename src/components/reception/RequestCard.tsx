@@ -30,7 +30,7 @@ export default function RequestCard({ item }: RequestCardProps) {
           <img
             src={item.post_thumbnail_url}
             alt={item.post_title}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
             loading="lazy"
           />
         </a>

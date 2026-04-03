@@ -21,6 +21,8 @@ interface RequestFormSheetProps {
 
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
 const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '20': 'M', '30': 'L' };
+const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '16.5', '20': '22', '30': '33' };
+const CARD_ASPECT_RATIO = 1126 / 1024;
 const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['card', 'card_frame'];
 const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
   '15': { width: 20.1, height: 28.6 },
@@ -89,6 +91,7 @@ export default function RequestFormSheet({
   const selectedPrice = getReceptionPrice(sizeCm, productType);
   const selectedProductLabel = productType === 'card' ? t.reception.productTypeCard : t.reception.productTypeCardFrame;
   const previewMeasurementLabel = `${sizeCm} cm`;
+  const previewHeightLabel = `${SIZE_HEIGHT_CM[sizeCm]} cm`;
   const framedPaperDimensionsCm = FRAMED_PAPER_DIMENSIONS_CM[sizeCm];
   const previewPxPerCm = isWidePreview ? PREVIEW_PX_PER_CM_DESKTOP : PREVIEW_PX_PER_CM_MOBILE;
   const previewPieceSize = Math.round(Number(sizeCm) * previewPxPerCm);
@@ -307,11 +310,11 @@ export default function RequestFormSheet({
                           <div key={size} className="flex flex-col items-center gap-2">
                             <div
                               className="relative border border-[#ddd3c5] shadow-[0_16px_28px_rgba(70,54,36,0.16)]"
-                              style={{ width: `${artworkPx}px`, height: `${artworkPx}px`, marginTop: '18px' }}
+                              style={{ width: `${artworkPx}px`, height: `${Math.round(artworkPx * CARD_ASPECT_RATIO)}px`, marginTop: '18px' }}
                             >
                               <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#fffdf8_0%,#ece3d2_58%,#d8c7ad_100%)]">
                                 {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
-                                  <img src={selectedPostThumbnailUrl} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setPreviewImageLoadFailed(true)} />
+                                  <img src={selectedPostThumbnailUrl} alt="" className="h-full w-full object-contain" loading="lazy" onError={() => setPreviewImageLoadFailed(true)} />
                                 ) : !selectedPostThumbnailUrl ? (
                                   <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#a09078] px-2">{t.reception.postPlaceholder}</span>
                                 ) : null}
@@ -320,7 +323,7 @@ export default function RequestFormSheet({
                                 {size} cm
                               </span>
                               <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                {size} cm
+                                {SIZE_HEIGHT_CM[size as ReceptionSizeCm]} cm
                               </span>
                             </div>
                             {/* S/M/L: 박스 너비와 동일하게 → 자연스럽게 중앙 */}
@@ -363,12 +366,12 @@ export default function RequestFormSheet({
                               <div className="w-full h-full bg-[#f5f0e8] flex items-center justify-center">
                                 <div
                                   className="relative bg-[#c8c0b4]"
-                                  style={{ width: `${artworkPx}px`, height: `${artworkPx}px` }}
+                                  style={{ width: `${artworkPx}px`, height: `${Math.round(artworkPx * CARD_ASPECT_RATIO)}px` }}
                                 >
                                   {/* 이미지/placeholder — overflow-hidden 은 이 안쪽 div에만 */}
                                   <div className="absolute inset-0 overflow-hidden">
                                     {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
-                                      <img src={selectedPostThumbnailUrl} alt="" className="h-full w-full object-cover" loading="lazy" onError={() => setPreviewImageLoadFailed(true)} />
+                                      <img src={selectedPostThumbnailUrl} alt="" className="h-full w-full object-contain" loading="lazy" onError={() => setPreviewImageLoadFailed(true)} />
                                     ) : !selectedPostThumbnailUrl ? (
                                       <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#9a8e85] px-1">{t.reception.postPlaceholder}</span>
                                     ) : null}
@@ -378,7 +381,7 @@ export default function RequestFormSheet({
                                     {size} cm
                                   </span>
                                   <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                    {size} cm
+                                    {SIZE_HEIGHT_CM[size as ReceptionSizeCm]} cm
                                   </span>
                                 </div>
                               </div>
@@ -494,7 +497,7 @@ export default function RequestFormSheet({
                     <img
                       src={selectedPostThumbnailUrl}
                       alt={selectedPost.title}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                       loading="lazy"
                       onError={() => setThumbnailLoadFailed(true)}
                     />
@@ -534,7 +537,7 @@ export default function RequestFormSheet({
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
                       ].join(' ')}
                     >
-                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size}×{size})</span>
+                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size}×{SIZE_HEIGHT_CM[size]})</span>
                     </button>
                   );
                 })}
@@ -589,7 +592,7 @@ export default function RequestFormSheet({
                 </div>
 
                 <div className="px-3 pb-3 pt-3">
-                  <div className="relative aspect-square overflow-hidden rounded-lg border border-molt-border/45 bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_68%,#ddd4c3_100%)]">
+                  <div className="relative overflow-hidden rounded-lg border border-molt-border/45 bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_68%,#ddd4c3_100%)]" style={{ aspectRatio: '1024 / 1126' }}>
                     <div className="absolute inset-x-0 top-0 h-16 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.75),transparent_70%)]" />
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(110,96,75,0.08),rgba(110,96,75,0.2))]" />
                     <div className="absolute inset-x-0 bottom-16 h-px bg-black/10" />
@@ -629,9 +632,10 @@ export default function RequestFormSheet({
                           </span>
                           <div className="relative h-full w-full rounded-[0.03rem] border border-[#efe6d9] bg-[linear-gradient(180deg,#f6f4ef_0%,#fbfbf9_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
                             <div
-                              className="absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2"
+                              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
                               style={{
                                 width: `${framedArtworkWidth}px`,
+                                height: `${Math.round(framedArtworkWidth * CARD_ASPECT_RATIO)}px`,
                               }}
                             >
                               <span
@@ -654,7 +658,7 @@ export default function RequestFormSheet({
                                   textOrientation: 'mixed',
                                 }}
                               >
-                                {previewMeasurementLabel}
+                                {previewHeightLabel}
                               </span>
                               <div className="relative h-full w-full overflow-hidden rounded-[0.1rem] bg-[#f5f1e8] shadow-[0_6px_12px_rgba(25,21,16,0.12)]">
                                 {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
@@ -686,7 +690,7 @@ export default function RequestFormSheet({
                           className="absolute left-1/2 bottom-[4.35rem] border border-[#ddd3c5] bg-[#eadfca] shadow-[0_16px_28px_rgba(70,54,36,0.16)] transition-all duration-300"
                           style={{
                             width: `${previewPieceSize}px`,
-                            height: `${previewPieceSize}px`,
+                            height: `${Math.round(previewPieceSize * CARD_ASPECT_RATIO)}px`,
                             transform: 'translateX(-50%)',
                           }}
                         >
@@ -710,14 +714,14 @@ export default function RequestFormSheet({
                               textOrientation: 'mixed',
                             }}
                           >
-                            {previewMeasurementLabel}
+                            {previewHeightLabel}
                           </span>
                           <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#fffdf8_0%,#ece3d2_58%,#d8c7ad_100%)]">
                             {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
                               <img
                                 src={selectedPostThumbnailUrl}
                                 alt={selectedPost?.title ?? ''}
-                                className="h-full w-full object-cover"
+                                className="h-full w-full object-contain"
                                 loading="lazy"
                                 onError={() => setPreviewImageLoadFailed(true)}
                               />

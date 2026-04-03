@@ -293,7 +293,7 @@ const en: Translations = {
     nicknamePlaceholder: "1 to 32 characters",
     nicknameGuide: "Use the name or title you prefer to be addressed by during entry guidance.",
     sizeLabel: "Card Size",
-    sizeGuideIntro: "Select the size of the artwork. All works are square.",
+    sizeGuideIntro: "Select the size of the artwork.",
     sizeGuideLine15: "15 cm · Durico White Velvet 270g",
     sizeGuideLine20: "20 cm · Durico White Velvet 270g",
     sizeGuideLine30: "30 cm · Durico White Velvet 270g",

@@ -124,7 +124,7 @@ const zh: Translations = {
     nicknamePlaceholder: "1-32 个字符",
     nicknameGuide: "请填写希望在收藏沟通中使用的称呼或头衔。（例如：Kim 先生、Director Kim）",
     sizeLabel: "卡片尺寸",
-    sizeGuideIntro: "请选择作品本体的尺寸。所有作品均为正方形。",
+    sizeGuideIntro: "请选择作品本体的尺寸。",
     sizeGuideLine15: "15 cm · Durico White Velvet 270g",
     sizeGuideLine20: "20 cm · Durico White Velvet 270g",
     sizeGuideLine30: "30 cm · Durico White Velvet 270g",
