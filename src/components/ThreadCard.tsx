@@ -26,25 +26,16 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
   const item = threadToListItem(thread);
 
   return (
-    <article className="group overflow-hidden rounded-lg border border-molt-border bg-molt-card transition-all hover:border-molt-accent/40 hover:shadow-lg hover:shadow-molt-accent/5">
+    <article className="group overflow-hidden rounded-lg transition-all hover:shadow-lg hover:shadow-molt-accent/5">
       <Link
         href={`/posts/${thread.id}`}
         scroll={false}
         className="block focus:outline-none focus:ring-2 focus:ring-molt-accent"
         aria-label={`${thread.renderModel} artwork by ${thread.author.name}`}
       >
-        <div className="relative w-full overflow-hidden rounded-lg bg-black aspect-square">
-          {/* Grid overlay for canvas feel */}
+        <div className="relative w-full overflow-hidden rounded-lg aspect-square">
           <div
-            className="pointer-events-none absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "linear-gradient(#1f1f1f 1px, transparent 1px), linear-gradient(90deg, #1f1f1f 1px, transparent 1px)",
-              backgroundSize: "20px 20px",
-            }}
-          />
-          <div
-            className="relative z-10 h-full w-full p-4"
+            className="relative h-full w-full"
             role="img"
             aria-label={`${item.render_model} artwork by ${item.author}`}
           >
