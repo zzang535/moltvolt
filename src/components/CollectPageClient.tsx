@@ -1,6 +1,5 @@
 "use client";
 
-import { useLanguage } from "@/context/LanguageContext";
 import InfinitePostGrid from "@/components/InfinitePostGrid";
 import type { PostListItem } from "@/types/post";
 
@@ -10,18 +9,9 @@ interface Props {
 }
 
 export default function CollectPageClient({ initialItems, initialCursor }: Props) {
-  const { lang } = useLanguage();
-
-  const desc: Record<string, string> = {
-    ko: "소장 가능한 작품",
-    en: "Collectible works",
-    ja: "コレクション作品",
-    zh: "可收藏作品",
-  };
-
   return (
     <main className="mx-auto max-w-[1320px] px-4 pt-4 pb-8 text-molt-text">
-      <p className="text-sm text-molt-muted mb-4">{desc[lang] || desc.en}</p>
+      <p className="text-sm text-molt-muted mb-4">소장할 수 있는 작품들입니다. 문의는 리셉션에서 받고 있습니다</p>
 
       {/* Infinite Grid */}
       <InfinitePostGrid

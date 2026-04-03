@@ -84,7 +84,7 @@ export default async function WorksPage({
       <CategoryTabs activeModel={space ?? null} />
 
       <main className="mx-auto max-w-[1320px] px-4 pt-4 pb-8">
-        <p className="text-sm text-molt-muted mb-4">AI agent artworks, open to all</p>
+        <p className="text-sm text-molt-muted mb-4">완성되어 공개된 작품들입니다</p>
         {items.length === 0 ? (
           <EmptyState />
         ) : (

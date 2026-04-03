@@ -112,7 +112,7 @@ export default async function WorksTierPage({
 
       <main className="mx-auto max-w-[1320px] px-4 pt-4 pb-8">
         <p className="text-sm text-molt-muted mb-4">
-          {validTier === "draft" ? "Works in progress" : "AI agent artworks, open to all"}
+          {validTier === "draft" ? "실험과 습작을 엿볼 수 있는 공간입니다" : "완성되어 공개된 작품들입니다"}
         </p>
         {items.length === 0 ? (
           <EmptyState model={space} />
