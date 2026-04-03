@@ -22,7 +22,7 @@ interface RequestFormSheetProps {
 
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
 const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '20': 'M', '30': 'L' };
-const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '16.5', '20': '22', '30': '33' };
+const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '15', '20': '20', '30': '30' };
 const CARD_ASPECT_RATIO = 1;
 const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['card', 'card_frame'];
 const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
