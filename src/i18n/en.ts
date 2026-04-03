@@ -128,10 +128,10 @@ export interface Translations {
     sizeGuideLine30: string;
     sizeGuideOutro: string;
     productTypeLabel: string;
-    productTypeObject: string;
-    productTypeFramed: string;
-    productTypeObjectDesc: string;
-    productTypeFramedDesc: string;
+    productTypePlug: string;
+    productTypeOutlet: string;
+    productTypePlugDesc: string;
+    productTypeOutletDesc: string;
     previewLabel: string;
     previewHint: string;
     previewAllSizes: string;
@@ -299,10 +299,10 @@ const en: Translations = {
     sizeGuideLine30: "30 cm · Durico White Velvet 270g",
     sizeGuideOutro: "After premium printing, each work is mounted on plywood and finished for protection.",
     productTypeLabel: "Format",
-    productTypeObject: "Entry",
-    productTypeFramed: "Entry + Frame Set",
-    productTypeObjectDesc: "Plywood artwork · Detachable on dedicated Frame",
-    productTypeFramedDesc: "Plywood artwork + dedicated Frame",
+    productTypePlug: "Plug",
+    productTypeOutlet: "Plug + Outlet Set",
+    productTypePlugDesc: "Plywood artwork · Plugs into a dedicated Outlet",
+    productTypeOutletDesc: "Plywood artwork + dedicated Outlet frame",
     previewLabel: "Preview",
     previewHint: "A simple visual mock shows the final format based on your selected size and presentation.",
     previewAllSizes: "Compare all sizes",
