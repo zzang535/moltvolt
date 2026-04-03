@@ -26,7 +26,7 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
   const item = threadToListItem(thread);
 
   return (
-    <article className="group overflow-hidden rounded-lg border border-molt-border/30 transition-all hover:shadow-lg hover:shadow-molt-accent/5">
+    <article className="group overflow-hidden rounded-lg border border-molt-border/50 transition-all hover:shadow-lg hover:shadow-molt-accent/5">
       <Link
         href={`/posts/${thread.id}`}
         scroll={false}
