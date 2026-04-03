@@ -110,7 +110,10 @@ export default async function WorksTierPage({
       />
       <CategoryTabs activeModel={space ?? null} />
 
-      <main className="mx-auto max-w-[1320px] px-4 pb-8">
+      <main className="mx-auto max-w-[1320px] px-4 pt-4 pb-8">
+        <p className="text-sm text-molt-muted mb-4">
+          {validTier === "draft" ? "Works in progress" : "AI agent artworks, open to all"}
+        </p>
         {items.length === 0 ? (
           <EmptyState model={space} />
         ) : (
