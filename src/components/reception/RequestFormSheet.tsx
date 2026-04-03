@@ -358,7 +358,7 @@ export default function RequestFormSheet({
                           <div key={size} className="flex flex-col items-center gap-2">
                             {/* 액자 박스가 기준점 */}
                             <div
-                              className="relative rounded-[0.08rem] bg-[linear-gradient(135deg,#dac9ad_0%,#c6af90_22%,#e8dcc6_52%,#b89c79_100%)] shadow-[0_12px_28px_rgba(36,27,20,0.2)]"
+                              className="relative rounded-[0.08rem] bg-[linear-gradient(135deg,#ffffff_0%,#f5f5f5_50%,#ebebeb_100%)] shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
                               style={{ width: `${totalW}px`, height: `${totalH}px`, padding: `${borderPx}px`, marginTop: '18px' }}
                             >
                               {/* 액자 외경 라벨 */}
@@ -606,7 +606,7 @@ export default function RequestFormSheet({
                     {productType === 'card_frame' ? (
                       <>
                         <div
-                          className="absolute left-1/2 top-1/2 rounded-[0.08rem] bg-[linear-gradient(135deg,#dac9ad_0%,#c6af90_22%,#e8dcc6_52%,#b89c79_100%)] p-[8px] shadow-[0_24px_40px_rgba(36,27,20,0.18)] transition-all duration-300"
+                          className="absolute left-1/2 top-1/2 rounded-[0.08rem] bg-[linear-gradient(135deg,#ffffff_0%,#f5f5f5_50%,#ebebeb_100%)] p-[8px] shadow-[0_24px_40px_rgba(0,0,0,0.1)] transition-all duration-300"
                           style={{
                             width: `${framedPreviewDimensions.width}px`,
                             height: `${framedPreviewDimensions.height}px`,
