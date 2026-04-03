@@ -20,7 +20,7 @@ export default function CollectPageClient({ initialItems, initialCursor }: Props
   };
 
   return (
-    <main className="mx-auto max-w-[1320px] px-4 pb-8 text-molt-text">
+    <main className="mx-auto max-w-[1320px] px-4 pt-4 pb-8 text-molt-text">
       <p className="text-sm text-molt-muted mb-6">{desc[lang] || desc.en}</p>
 
       {/* Infinite Grid */}
