@@ -17,6 +17,7 @@ interface RequestFormSheetProps {
   initialPostId?: string | null;
   openOnMount?: boolean;
   onCreated: (item: ReceptionRequestPublicItem) => void;
+  onRegisterOpen?: (openFn: () => void) => void;
 }
 
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
@@ -59,10 +60,15 @@ export default function RequestFormSheet({
   initialPostId,
   openOnMount = false,
   onCreated,
+  onRegisterOpen,
 }: RequestFormSheetProps) {
   const { t } = useLanguage();
 
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    onRegisterOpen?.(() => setIsOpen(true));
+  }, [onRegisterOpen]);
   const [postId, setPostId] = useState(initialPostId ?? '');
   const [nickname, setNickname] = useState('');
   const [sizeCm, setSizeCm] = useState<ReceptionSizeCm>('20');
@@ -238,7 +244,7 @@ export default function RequestFormSheet({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-4 left-4 right-4 z-40 rounded-full border border-molt-accent bg-molt-accent px-5 py-3 text-sm font-bold text-black shadow-lg transition-transform hover:scale-[1.01] md:left-auto md:right-8 md:bottom-8 md:w-auto"
+        className="fixed bottom-4 left-4 right-4 z-40 rounded-full border border-molt-accent bg-molt-accent px-5 py-3 text-sm font-bold text-black shadow-lg transition-transform hover:scale-[1.01] md:hidden"
       >
         {t.reception.requestButton}
       </button>

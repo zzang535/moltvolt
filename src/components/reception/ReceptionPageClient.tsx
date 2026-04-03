@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import RequestTimeline from '@/components/reception/RequestTimeline';
 import RequestFormSheet from '@/components/reception/RequestFormSheet';
@@ -23,6 +23,8 @@ export default function ReceptionPageClient({
 }: ReceptionPageClientProps) {
   const { t } = useLanguage();
   const [latestCreatedItem, setLatestCreatedItem] = useState<ReceptionRequestPublicItem | null>(null);
+  const openSheetRef = useRef<(() => void) | null>(null);
+  const handleRegisterOpen = useCallback((fn: () => void) => { openSheetRef.current = fn; }, []);
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-[1320px] px-4 py-8 pb-24 text-molt-text md:py-12 md:pb-28">
@@ -32,6 +34,13 @@ export default function ReceptionPageClient({
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-molt-muted sm:text-base">
           {t.reception.intro}
         </p>
+        <button
+          type="button"
+          onClick={() => openSheetRef.current?.()}
+          className="mt-5 hidden rounded-full border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black transition-transform hover:scale-[1.02] md:inline-flex"
+        >
+          {t.reception.requestButton}
+        </button>
       </section>
 
       <RequestTimeline
@@ -45,6 +54,7 @@ export default function ReceptionPageClient({
         initialPostId={initialPostId}
         openOnMount={openSheetOnLoad}
         onCreated={setLatestCreatedItem}
+        onRegisterOpen={handleRegisterOpen}
       />
     </main>
   );
