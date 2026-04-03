@@ -136,7 +136,7 @@ const ja: Translations = {
     productTypeLabel: "構成",
     productTypeCard: "カード",
     productTypeCardFrame: "カード + フレーム",
-    productTypeCardDesc: "合板作品単品 · 専用フレームに差し込んでディスプレイ",
+    productTypeCardDesc: "合板作品単品。専用フレームに差し込んでディスプレイ",
     productTypeCardFrameDesc: "合板作品 + フレームセット",
     previewLabel: "プレビュー",
     previewHint: "選択したサイズと構成に応じた最終商品の雰囲気を簡易モックで表示します。",

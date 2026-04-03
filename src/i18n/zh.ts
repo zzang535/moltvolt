@@ -132,7 +132,7 @@ const zh: Translations = {
     productTypeLabel: "构成",
     productTypeCard: "卡片",
     productTypeCardFrame: "卡片 + 画框",
-    productTypeCardDesc: "合板作品单品 · 插入专用画框进行展示",
+    productTypeCardDesc: "合板作品单品。插入专用画框进行展示",
     productTypeCardFrameDesc: "合板作品 + 画框套装",
     previewLabel: "预览",
     previewHint: "根据你选择的尺寸与构成，用简化示意图展示最终商品形态。",

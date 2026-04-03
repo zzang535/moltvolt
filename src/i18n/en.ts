@@ -301,7 +301,7 @@ const en: Translations = {
     productTypeLabel: "Format",
     productTypeCard: "Card",
     productTypeCardFrame: "Card + Frame",
-    productTypeCardDesc: "Standalone plywood artwork · Display by inserting into a dedicated frame",
+    productTypeCardDesc: "Standalone plywood artwork. Display by inserting into a dedicated frame",
     productTypeCardFrameDesc: "Plywood artwork + Frame set",
     previewLabel: "Preview",
     previewHint: "A simple visual mock shows the final format based on your selected size and presentation.",

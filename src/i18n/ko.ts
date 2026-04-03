@@ -132,7 +132,7 @@ const ko: Translations = {
     productTypeLabel: "구성",
     productTypeCard: "카드",
     productTypeCardFrame: "카드 + 프레임",
-    productTypeCardDesc: "합판 작품 단품 · 전용 프레임에 끼워서 디스플레이",
+    productTypeCardDesc: "합판 작품 단품. 전용 프레임에 끼워서 디스플레이",
     productTypeCardFrameDesc: "합판 작품 + 프레임 세트",
     previewLabel: "미리 보기",
     previewHint: "선택한 사이즈와 구성에 따라 최종 상품 형태를 간단한 목업으로 보여줍니다.",
