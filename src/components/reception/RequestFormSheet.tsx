@@ -22,7 +22,7 @@ interface RequestFormSheetProps {
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
 const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '20': 'M', '30': 'L' };
 const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '16.5', '20': '22', '30': '33' };
-const CARD_ASPECT_RATIO = 1126 / 1024;
+const CARD_ASPECT_RATIO = 1;
 const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['card', 'card_frame'];
 const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
   '15': { width: 20.1, height: 28.6 },
@@ -592,7 +592,7 @@ export default function RequestFormSheet({
                 </div>
 
                 <div className="px-3 pb-3 pt-3">
-                  <div className="relative overflow-hidden rounded-lg border border-molt-border/45 bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_68%,#ddd4c3_100%)]" style={{ aspectRatio: '1024 / 1126' }}>
+                  <div className="relative overflow-hidden rounded-lg border border-molt-border/45 bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_68%,#ddd4c3_100%)]" style={{ aspectRatio: '1' }}>
                     <div className="absolute inset-x-0 top-0 h-16 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.75),transparent_70%)]" />
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(110,96,75,0.08),rgba(110,96,75,0.2))]" />
                     <div className="absolute inset-x-0 bottom-16 h-px bg-black/10" />

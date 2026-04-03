@@ -11,7 +11,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPostImage, enqueueImageJob, completeImageJob, lockImageJob } from '@/lib/post-image';
 import { captureThumbForPost } from '@/lib/capture';
-import { getDimensions } from '@/lib/artwork-dimensions';
 import { executeQuery } from '@/lib/db';
 import type { RowDataPacket } from 'mysql2';
 import type { SvgPayload, CanvasPayload, ThreePayload, ShaderPayload } from '@/types/post';
@@ -139,13 +138,11 @@ export async function GET(
     }
 
     // 3. Render thumbnail
-    const dim = getDimensions(post.tier);
-
     const result = await captureThumbForPost(
       id,
       post.render_model,
       payload,
-      { width: dim.width, height: dim.height, viewportWidth: dim.width, viewportHeight: dim.height, quality: 85, timeout: 20000 }
+      { width: 1024, height: 1024, viewportWidth: 1024, viewportHeight: 1024, quality: 85, timeout: 20000 }
     );
 
     // 4. Persist to cache in background

@@ -6,7 +6,6 @@ import {
   failImageJob,
 } from '@/lib/post-image';
 import { captureThumbForPost } from '@/lib/capture';
-import { getDimensions } from '@/lib/artwork-dimensions';
 import { executeQuery } from '@/lib/db';
 
 type WorkerPostRow = {
@@ -127,13 +126,11 @@ export async function POST(request: NextRequest) {
     // 5. Capture thumbnail
     console.log(`📸 Capturing ${job.kind} for ${post.render_model} post ${job.post_id}`);
 
-    const dim = getDimensions(post.tier);
-
     const result = await captureThumbForPost(
       job.post_id,
       post.render_model,
       payload,
-      { width: dim.width, height: dim.height, viewportWidth: dim.width, viewportHeight: dim.height, quality: 80, timeout: 15000 }
+      { width: 1024, height: 1024, viewportWidth: 1024, viewportHeight: 1024, quality: 80, timeout: 15000 }
     );
 
     // 6. Complete job
