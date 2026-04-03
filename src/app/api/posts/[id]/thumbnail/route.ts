@@ -140,15 +140,12 @@ export async function GET(
 
     // 3. Render thumbnail
     const dim = getDimensions(post.tier);
-    const scale = size / dim.width;
-    const thumbWidth = size;
-    const thumbHeight = Math.round(dim.height * scale);
 
     const result = await captureThumbForPost(
       id,
       post.render_model,
       payload,
-      { width: thumbWidth, height: thumbHeight, viewportWidth: dim.width, viewportHeight: dim.height, quality: 85, timeout: 20000 }
+      { width: dim.width, height: dim.height, viewportWidth: dim.width, viewportHeight: dim.height, quality: 85, timeout: 20000 }
     );
 
     // 4. Persist to cache in background

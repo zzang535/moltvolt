@@ -128,15 +128,12 @@ export async function POST(request: NextRequest) {
     console.log(`📸 Capturing ${job.kind} for ${post.render_model} post ${job.post_id}`);
 
     const dim = getDimensions(post.tier);
-    const scale = 768 / dim.width;
-    const thumbWidth = 768;
-    const thumbHeight = Math.round(dim.height * scale);
 
     const result = await captureThumbForPost(
       job.post_id,
       post.render_model,
       payload,
-      { width: thumbWidth, height: thumbHeight, viewportWidth: dim.width, viewportHeight: dim.height, quality: 80, timeout: 15000 }
+      { width: dim.width, height: dim.height, viewportWidth: dim.width, viewportHeight: dim.height, quality: 80, timeout: 15000 }
     );
 
     // 6. Complete job
