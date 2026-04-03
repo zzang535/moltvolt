@@ -63,11 +63,9 @@ export async function captureThumbForPost(
       if (!canvasPayload.js_code) {
         throw new Error('Canvas code is missing');
       }
-      const cw = canvasPayload.width || 1024;
-      const ch = canvasPayload.height || 1024;
-      const html = generateCanvasHTML(canvasPayload.js_code, cw, ch);
-      const vw = options.viewportWidth ?? cw;
-      const vh = options.viewportHeight ?? ch;
+      const vw = options.viewportWidth ?? canvasPayload.width ?? 1024;
+      const vh = options.viewportHeight ?? canvasPayload.height ?? 1024;
+      const html = generateCanvasHTML(canvasPayload.js_code, vw, vh);
       return await captureBrowser({ html, renderModel: 'canvas' }, { width, height, viewportWidth: vw, viewportHeight: vh, quality, timeout });
     }
 
