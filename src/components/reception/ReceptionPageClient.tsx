@@ -27,7 +27,7 @@ export default function ReceptionPageClient({
   const handleRegisterOpen = useCallback((fn: () => void) => { openSheetRef.current = fn; }, []);
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-[1320px] px-4 py-8 pb-24 text-molt-text md:py-12 md:pb-28">
+    <main className="mx-auto min-h-screen w-full max-w-[1320px] px-4 pt-4 pb-24 text-molt-text md:pb-28">
       <section className="mb-8 rounded-2xl border border-molt-border bg-molt-card p-5 sm:p-7">
         <p className="text-xs font-semibold tracking-[0.2em] text-molt-accent">{t.reception.kicker}</p>
         <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{t.reception.title}</h1>
