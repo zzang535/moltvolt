@@ -128,10 +128,10 @@ export interface Translations {
     sizeGuideLine30: string;
     sizeGuideOutro: string;
     productTypeLabel: string;
-    productTypePlug: string;
-    productTypePlugSocket: string;
-    productTypePlugDesc: string;
-    productTypePlugSocketDesc: string;
+    productTypeCard: string;
+    productTypeCardFrame: string;
+    productTypeCardDesc: string;
+    productTypeCardFrameDesc: string;
     previewLabel: string;
     previewHint: string;
     previewAllSizes: string;
@@ -292,17 +292,17 @@ const en: Translations = {
     nicknameLabel: "Nickname",
     nicknamePlaceholder: "1 to 32 characters",
     nicknameGuide: "Use the name or title you prefer to be addressed by during entry guidance.",
-    sizeLabel: "Plug Size",
+    sizeLabel: "Card Size",
     sizeGuideIntro: "Select the size of the artwork. All works are square.",
     sizeGuideLine15: "15 cm · Durico White Velvet 270g",
     sizeGuideLine20: "20 cm · Durico White Velvet 270g",
     sizeGuideLine30: "30 cm · Durico White Velvet 270g",
     sizeGuideOutro: "After premium printing, each work is mounted on plywood and finished for protection.",
     productTypeLabel: "Format",
-    productTypePlug: "Plug",
-    productTypePlugSocket: "Plug + Socket",
-    productTypePlugDesc: "Standalone plywood artwork · A complete objet without a frame",
-    productTypePlugSocketDesc: "Plywood artwork + Socket frame · Complete display set",
+    productTypeCard: "Card",
+    productTypeCardFrame: "Card + Frame",
+    productTypeCardDesc: "Standalone plywood artwork · Display by inserting into a dedicated frame",
+    productTypeCardFrameDesc: "Plywood artwork + Frame set",
     previewLabel: "Preview",
     previewHint: "A simple visual mock shows the final format based on your selected size and presentation.",
     previewAllSizes: "Compare all sizes",

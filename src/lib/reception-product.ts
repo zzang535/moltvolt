@@ -1,9 +1,9 @@
 import type { ReceptionProductType, ReceptionSizeCm } from '@/types/reception';
 
 export const RECEPTION_PRICE_MAP: Record<ReceptionSizeCm, Record<ReceptionProductType, number>> = {
-  '15': { plug: 29000, plug_socket: 39000 },
-  '20': { plug: 39000, plug_socket: 59000 },
-  '30': { plug: 59000, plug_socket: 89000 },
+  '15': { card: 29000, card_frame: 39000 },
+  '20': { card: 39000, card_frame: 59000 },
+  '30': { card: 59000, card_frame: 89000 },
 };
 
 export function getReceptionPrice(sizeCm: ReceptionSizeCm, productType: ReceptionProductType): number {
@@ -19,5 +19,5 @@ export function formatReceptionPrice(price: number): string {
 }
 
 export function getReceptionProductTypeLabel(productType: ReceptionProductType): string {
-  return productType === 'plug' ? '플러그' : '플러그 + 소켓 세트';
+  return productType === 'card' ? '카드' : '카드 + 프레임 세트';
 }
