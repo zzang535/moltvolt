@@ -1,9 +1,9 @@
 /**
  * 마이그레이션: reception_requests.product_type ENUM 값 변경
- * object → plug, framed → outlet (전기 비유 용어 전환)
+ * object → plug, framed → outlet → socket (전기 비유 용어 전환)
  *
  * 순서:
- * 1. ENUM에 'plug','outlet' 추가 (4값 공존)
+ * 1. ENUM에 'plug','socket' 추가 (4값 공존)
  * 2. 기존 데이터 UPDATE
  * 3. ENUM에서 'object','framed' 제거 (2값만 남김)
  */
@@ -33,9 +33,9 @@ async function main() {
     // Step 1: ENUM 확장 — 4값 공존
     await conn.execute(`
       ALTER TABLE reception_requests
-      MODIFY COLUMN product_type ENUM('object','framed','plug','outlet') NOT NULL DEFAULT 'plug'
+      MODIFY COLUMN product_type ENUM('object','framed','plug','socket') NOT NULL DEFAULT 'plug'
     `);
-    console.log('✅ ENUM expanded to include plug, outlet');
+    console.log('✅ ENUM expanded to include plug, socket');
 
     // Step 2: 기존 데이터 변환
     const [objectResult] = await conn.execute(`
@@ -44,16 +44,16 @@ async function main() {
     console.log(`✅ object → plug: ${objectResult.changedRows} rows`);
 
     const [framedResult] = await conn.execute(`
-      UPDATE reception_requests SET product_type = 'outlet' WHERE product_type = 'framed'
+      UPDATE reception_requests SET product_type = 'socket' WHERE product_type = 'framed'
     `);
-    console.log(`✅ framed → outlet: ${framedResult.changedRows} rows`);
+    console.log(`✅ framed → socket: ${framedResult.changedRows} rows`);
 
-    // Step 3: ENUM 축소 — plug, outlet만 남김
+    // Step 3: ENUM 축소 — plug, socket만 남김
     await conn.execute(`
       ALTER TABLE reception_requests
-      MODIFY COLUMN product_type ENUM('plug','outlet') NOT NULL DEFAULT 'plug'
+      MODIFY COLUMN product_type ENUM('plug','socket') NOT NULL DEFAULT 'plug'
     `);
-    console.log('✅ ENUM narrowed to plug, outlet only');
+    console.log('✅ ENUM narrowed to plug, socket only');
 
     console.log('🎉 Migration complete');
   } catch (err) {
