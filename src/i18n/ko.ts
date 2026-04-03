@@ -115,7 +115,7 @@ const ko: Translations = {
     loading: "불러오는 중...",
     allLoaded: "지금 공개된 소장 신청을 모두 확인했습니다.",
     loadMoreFailed: "요청 목록을 더 불러오지 못했습니다.",
-    requestButton: "요청 남기기",
+    requestButton: "소장 신청하기",
     sheetTitle: "소장 신청",
     closeButton: "닫기",
     postLabel: "작품 선택",
