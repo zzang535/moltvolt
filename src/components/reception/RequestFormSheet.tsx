@@ -20,15 +20,22 @@ interface RequestFormSheetProps {
   onRegisterOpen?: (openFn: () => void) => void;
 }
 
-const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '20', '30'];
-const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '20': 'M', '30': 'L' };
-const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '15', '20': '20', '30': '30' };
+const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '21.5', '30'];
+const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '21.5': 'M', '30': 'L' };
+const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '15', '21.5': '21.5', '30': '30' };
 const CARD_ASPECT_RATIO = 1;
 const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['card', 'card_frame'];
 const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
   '15': { width: 20.1, height: 28.6 },
-  '20': { width: 28.6, height: 40.9 },
+  '21.5': { width: 28.6, height: 40.9 },
   '30': { width: 40.9, height: 58.4 },
+};
+// 프레임 뷰에서 좌우 여백을 ~25/30/35mm로 맞추기 위한 임시 카드 크기 오버라이드
+// 실제 카드 사이즈(SIZE_OPTIONS 등)는 변경하지 않음
+const FRAMED_CARD_SIZE_CM: Record<ReceptionSizeCm, number> = {
+  '15': 15, // 용지 대비 39.1%
+  '21.5': 21.5, // 용지 대비 39.5%
+  '30': 30, // 용지 대비 38.9%
 };
 const PREVIEW_PX_PER_CM_MOBILE = 4.2;
 const PREVIEW_PX_PER_CM_DESKTOP = PREVIEW_PX_PER_CM_MOBILE * 2;
@@ -71,7 +78,7 @@ export default function RequestFormSheet({
   }, [onRegisterOpen]);
   const [postId, setPostId] = useState(initialPostId ?? '');
   const [nickname, setNickname] = useState('');
-  const [sizeCm, setSizeCm] = useState<ReceptionSizeCm>('20');
+  const [sizeCm, setSizeCm] = useState<ReceptionSizeCm>('21.5');
   const [productType, setProductType] = useState<ReceptionProductType>('card');
   const [contactType, setContactType] = useState<ReceptionContactType>('email');
   const [contactValue, setContactValue] = useState('');
@@ -101,6 +108,7 @@ export default function RequestFormSheet({
   const framedPaperDimensionsCm = FRAMED_PAPER_DIMENSIONS_CM[sizeCm];
   const previewPxPerCm = isWidePreview ? PREVIEW_PX_PER_CM_DESKTOP : PREVIEW_PX_PER_CM_MOBILE;
   const previewPieceSize = Math.round(Number(sizeCm) * previewPxPerCm);
+  const framedPreviewPieceSize = Math.round(FRAMED_CARD_SIZE_CM[sizeCm] * previewPxPerCm);
   const framedPaperWidth = Math.round(framedPaperDimensionsCm.width * previewPxPerCm);
   const framedPaperHeight = Math.round(framedPaperDimensionsCm.height * previewPxPerCm);
   const framedOuterBorder = Math.round(FRAMED_BORDER_CM * previewPxPerCm);
@@ -111,7 +119,7 @@ export default function RequestFormSheet({
     height: framedPaperHeight + framedOuterBorder * 2,
   };
   const previewShadowWidth = Math.round(previewPieceSize * (productType === 'card_frame' ? 1.08 : 0.96));
-  const framedArtworkWidth = previewPieceSize;
+  const framedArtworkWidth = framedPreviewPieceSize;
   const framedWidthMeasurementLabel = `${formatPreviewCm(framedOuterWidthCm)} cm`;
   const framedHeightMeasurementLabel = `${formatPreviewCm(framedOuterHeightCm)} cm`;
 
@@ -179,7 +187,7 @@ export default function RequestFormSheet({
 
   function resetForm() {
     setNickname('');
-    setSizeCm('20');
+    setSizeCm('21.5');
     setProductType('card');
     setContactType('email');
     setContactValue('');
@@ -278,7 +286,7 @@ export default function RequestFormSheet({
 
             {(() => {
               const pxPerCm = 6.5;
-              const sizes = ['15', '20', '30'] as ReceptionSizeCm[];
+              const sizes = ['15', '21.5', '30'] as ReceptionSizeCm[];
               const labels = ['S', 'M', 'L'];
               const labelStyle = {
                 fontSize: '10px',
@@ -349,7 +357,7 @@ export default function RequestFormSheet({
                       {sizes.map((size, i) => {
                         const paperDim = FRAMED_PAPER_DIMENSIONS_CM[size];
                         const borderPx = Math.round(FRAMED_BORDER_CM * pxPerCm);
-                        const artworkPx = Math.round(Number(size) * pxPerCm);
+                        const artworkPx = Math.round(FRAMED_CARD_SIZE_CM[size] * pxPerCm);
                         const totalW = Math.round(paperDim.width * pxPerCm) + borderPx * 2;
                         const totalH = Math.round(paperDim.height * pxPerCm) + borderPx * 2;
                         const outerW = (paperDim.width + FRAMED_BORDER_CM * 2).toFixed(1);
@@ -384,10 +392,10 @@ export default function RequestFormSheet({
                                   </div>
                                   {/* 라벨은 overflow-hidden 밖 */}
                                   <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
-                                    {size} cm
+                                    {FRAMED_CARD_SIZE_CM[size as ReceptionSizeCm]} cm
                                   </span>
                                   <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                    {SIZE_HEIGHT_CM[size as ReceptionSizeCm]} cm
+                                    {FRAMED_CARD_SIZE_CM[size as ReceptionSizeCm]} cm
                                   </span>
                                 </div>
                               </div>

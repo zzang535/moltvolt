@@ -14,7 +14,7 @@ import type {
   ReceptionSizeCm,
 } from '@/types/reception';
 
-const VALID_SIZES: ReceptionSizeCm[] = ['15', '20', '30'];
+const VALID_SIZES: ReceptionSizeCm[] = ['15', '21.5', '30'];
 const VALID_PRODUCT_TYPES: ReceptionProductType[] = ['card', 'card_frame'];
 const VALID_CONTACT_TYPES: ReceptionContactType[] = ['email', 'kakao', 'phone'];
 const DEFAULT_LIMIT = 12;
@@ -63,7 +63,7 @@ function validateBody(body: CreateReceptionRequestBody): string | null {
   }
 
   if (!VALID_SIZES.includes(body.size_cm)) {
-    return 'size_cm must be one of 15, 20, 30';
+    return 'size_cm must be one of 15, 21.5, 30';
   }
 
   if (!VALID_PRODUCT_TYPES.includes(body.product_type)) {

@@ -2,7 +2,7 @@ import type { ReceptionProductType, ReceptionSizeCm } from '@/types/reception';
 
 export const RECEPTION_PRICE_MAP: Record<ReceptionSizeCm, Record<ReceptionProductType, number>> = {
   '15': { card: 29000, card_frame: 39000 },
-  '20': { card: 39000, card_frame: 59000 },
+  '21.5': { card: 39000, card_frame: 59000 },
   '30': { card: 59000, card_frame: 89000 },
 };
 

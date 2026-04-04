@@ -1,4 +1,4 @@
-export type ReceptionSizeCm = '15' | '20' | '30';
+export type ReceptionSizeCm = '15' | '21.5' | '30';
 export type ReceptionContactType = 'email' | 'kakao' | 'phone';
 export type ReceptionProductType = 'card' | 'card_frame';
 
