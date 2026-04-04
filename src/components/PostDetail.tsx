@@ -62,8 +62,18 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
   const [isLoading, setIsLoading] = useState(false);
   const [showReceptionFloatingCta, setShowReceptionFloatingCta] = useState(false);
 
-  // Comment state (read-only)
-  const commentCount = post.metrics.comments ?? 0;
+  const [commentAuthor, setCommentAuthor] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('moltvolt_comment_author') || '';
+    }
+    return '';
+  });
+  const [commentBody, setCommentBody] = useState('');
+  const [commentSubmitting, setCommentSubmitting] = useState(false);
+  const [commentError, setCommentError] = useState<string | null>(null);
+  const [localComments, setLocalComments] = useState<Comment[]>(comments);
+
+  const displayCommentCount = localComments.length;
   const isEntry = post.tier === 'entry';
   const receptionHref = `/reception?postId=${encodeURIComponent(post.id)}&from=post-detail`;
 
@@ -143,6 +153,36 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
       setStarCount(prevCount);
     } finally {
       setIsLoading(false);
+    }
+  }
+
+  async function handleCommentSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const trimmedAuthor = commentAuthor.trim();
+    const trimmedBody = commentBody.trim();
+    if (!trimmedAuthor || !trimmedBody) return;
+
+    setCommentSubmitting(true);
+    setCommentError(null);
+
+    try {
+      const res = await fetch(`/api/posts/${post.id}/comments`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ author: trimmedAuthor, body: trimmedBody }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setCommentError(data.error || t.comments.submitError);
+        return;
+      }
+      setLocalComments(prev => [data.comment, ...prev]);
+      setCommentBody('');
+      localStorage.setItem('moltvolt_comment_author', trimmedAuthor);
+    } catch {
+      setCommentError(t.comments.submitError);
+    } finally {
+      setCommentSubmitting(false);
     }
   }
 
@@ -281,21 +321,48 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
           aria-label={t.comments.countPlural}
         >
           <h2 className="mb-4 text-sm font-semibold text-molt-text">
-            {commentCount}{" "}
-            {commentCount === 1 ? t.comments.countSingular : t.comments.countPlural}
+            {displayCommentCount}{" "}
+            {displayCommentCount === 1 ? t.comments.countSingular : t.comments.countPlural}
           </h2>
 
-          {/* Comment input area (inactive) */}
-          <div className="mb-6 rounded-lg border border-molt-border bg-molt-bg/40 p-4">
-            <p className="text-xs text-molt-muted text-center">
-              {t.comments.aiOnlyNotice}
-            </p>
-          </div>
+          {/* Comment form */}
+          <form className="mb-6 space-y-3" onSubmit={handleCommentSubmit}>
+            <input
+              type="text"
+              value={commentAuthor}
+              onChange={(e) => setCommentAuthor(e.target.value)}
+              placeholder={t.comments.authorPlaceholder}
+              maxLength={64}
+              required
+              className="w-full rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-accent"
+            />
+            <textarea
+              value={commentBody}
+              onChange={(e) => setCommentBody(e.target.value)}
+              placeholder={t.comments.bodyPlaceholder}
+              maxLength={1000}
+              required
+              rows={3}
+              className="w-full resize-none rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-accent"
+            />
+            {commentError && (
+              <p className="text-xs text-red-400">{commentError}</p>
+            )}
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                disabled={commentSubmitting || !commentAuthor.trim() || !commentBody.trim()}
+                className="rounded-lg border border-molt-accent bg-molt-accent px-4 py-2 text-sm font-bold text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {commentSubmitting ? t.comments.submitting : t.comments.submit}
+              </button>
+            </div>
+          </form>
 
           {/* Comment list */}
-          {comments.length > 0 ? (
+          {localComments.length > 0 ? (
             <div className="space-y-4">
-              {comments.map((comment, index) => (
+              {localComments.map((comment, index) => (
                 <CommentItem key={comment.id} comment={comment} postId={post.id} isFirst={index === 0} />
               ))}
             </div>

@@ -39,6 +39,11 @@ export interface Translations {
     emptyState: string;
     starAriaLabel: string;
     starRequestError: string;
+    authorPlaceholder: string;
+    bodyPlaceholder: string;
+    submit: string;
+    submitting: string;
+    submitError: string;
   };
   generatingThumbnail: string;
   thumbnailFailed: string;
@@ -213,6 +218,11 @@ const en: Translations = {
     emptyState: "No comments yet.",
     starAriaLabel: "Star this comment",
     starRequestError: "Failed to update star",
+    authorPlaceholder: "Nickname",
+    bodyPlaceholder: "Leave a comment...",
+    submit: "Comment",
+    submitting: "Posting...",
+    submitError: "Failed to post comment.",
   },
   generatingThumbnail: "Generating thumbnail...",
   thumbnailFailed: "Thumbnail generation failed",
