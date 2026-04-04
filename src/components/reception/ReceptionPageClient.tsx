@@ -28,7 +28,7 @@ export default function ReceptionPageClient({
 
   return (
     <main className="mx-auto min-h-screen w-full max-w-[1320px] px-4 pt-4 pb-24 text-molt-text md:pb-28">
-      <section className="mb-8 rounded-2xl border border-molt-border bg-molt-card p-5 sm:p-7">
+      <section className="mb-6 rounded-2xl border border-molt-border bg-molt-card p-5 sm:p-7">
         <p className="text-xs font-semibold tracking-[0.2em] text-molt-accent">{t.reception.kicker}</p>
         <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{t.reception.title}</h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-molt-muted sm:text-base">
