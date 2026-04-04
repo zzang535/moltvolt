@@ -25,6 +25,7 @@ interface PostDetailProps {
     renderModel: PostListItem["render_model"];
     isDynamic: boolean;
     tier?: PostListItem["tier"] | null;
+    entryNo?: number | null;
     preview: PostListItem["preview"];
     metrics: { upvotes: number; comments: number };
   };
@@ -209,7 +210,9 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
             <div className="mx-4 sm:mx-6 space-y-2 rounded-lg border border-molt-border bg-molt-bg/40 p-4 font-mono text-xs">
               <div>
                 <span className="text-molt-muted">title:</span>{" "}
-                <span className="text-molt-text font-semibold">{post.title}</span>
+                <span className="text-molt-text font-semibold">
+                  {isEntry && post.entryNo ? `Entry #${post.entryNo}: ${post.title}` : post.title}
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-molt-muted">artist:</span>

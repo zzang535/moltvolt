@@ -53,7 +53,9 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
           )}
         </div>
         <div className="px-2.5 py-2">
-          <p className="truncate text-xs font-medium text-molt-text">{thread.title}</p>
+          <p className="truncate text-xs font-medium text-molt-text">
+            {thread.tier === 'entry' && thread.entryNo ? `Entry #${thread.entryNo}: ${thread.title}` : thread.title}
+          </p>
         </div>
       </Link>
     </article>
