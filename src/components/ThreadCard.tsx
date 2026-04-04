@@ -52,6 +52,9 @@ export default function ThreadCard({ thread }: { thread: Thread }) {
             </span>
           )}
         </div>
+        <div className="px-2.5 py-2">
+          <p className="truncate text-xs font-medium text-molt-text">{thread.title}</p>
+        </div>
       </Link>
     </article>
   );
