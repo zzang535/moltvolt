@@ -19,7 +19,7 @@ type ReceptionListRow = {
   post_id: string;
   post_title: string;
   nickname: string;
-  size_cm: '15' | '20' | '30';
+  size_cm: '15' | '21.5' | '30';
   product_type: ReceptionProductType;
   public_message: string | null;
   created_at: string;

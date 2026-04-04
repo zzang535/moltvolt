@@ -6,6 +6,7 @@ import { formatReceptionPrice, getReceptionPrice } from '@/lib/reception-product
 import type {
   CreateReceptionRequestResponse,
   ReceptionContactType,
+  ReceptionFrameColor,
   ReceptionPostOption,
   ReceptionProductType,
   ReceptionRequestPublicItem,
@@ -21,6 +22,7 @@ interface RequestFormSheetProps {
 }
 
 const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '21.5', '30'];
+const FRAME_COLOR_OPTIONS: ReceptionFrameColor[] = ['white', 'natural_wood'];
 const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '21.5': 'M', '30': 'L' };
 const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '15', '21.5': '21.5', '30': '30' };
 const CARD_ASPECT_RATIO = 1;
@@ -80,6 +82,7 @@ export default function RequestFormSheet({
   const [nickname, setNickname] = useState('');
   const [sizeCm, setSizeCm] = useState<ReceptionSizeCm>('21.5');
   const [productType, setProductType] = useState<ReceptionProductType>('card');
+  const [frameColor, setFrameColor] = useState<ReceptionFrameColor>('white');
   const [contactType, setContactType] = useState<ReceptionContactType>('email');
   const [contactValue, setContactValue] = useState('');
   const [publicMessage, setPublicMessage] = useState('');
@@ -119,6 +122,15 @@ export default function RequestFormSheet({
     height: framedPaperHeight + framedOuterBorder * 2,
   };
   const previewShadowWidth = Math.round(previewPieceSize * (productType === 'card_frame' ? 1.08 : 0.96));
+  const frameGradient = frameColor === 'natural_wood'
+    ? 'linear-gradient(135deg,#f0e2d0 0%,#e8d8c2 50%,#e0ceb8 100%)'
+    : 'linear-gradient(135deg,#ffffff 0%,#f5f5f5 50%,#ebebeb 100%)';
+  const woodGrainOverlay = 'repeating-linear-gradient(92deg,transparent 0px,transparent 2px,rgba(195,168,130,0.22) 2px,rgba(195,168,130,0.22) 4px,transparent 4px,transparent 5px,rgba(190,162,125,0.12) 5px,rgba(190,162,125,0.12) 6px),repeating-linear-gradient(92deg,transparent 0px,transparent 8px,rgba(200,172,135,0.16) 8px,rgba(200,172,135,0.16) 11px,transparent 11px,transparent 14px)';
+  const matBoardColor = frameColor === 'natural_wood' ? '#f5f0e4' : '#f5f0e8';
+  const matBoardGradient = frameColor === 'natural_wood'
+    ? 'linear-gradient(180deg,#f3efe2 0%,#f8f5ed 100%)'
+    : 'linear-gradient(180deg,#f6f4ef 0%,#fbfbf9 100%)';
+  const matBoardBorder = frameColor === 'natural_wood' ? '#e8dece' : '#efe6d9';
   const framedArtworkWidth = framedPreviewPieceSize;
   const framedWidthMeasurementLabel = `${formatPreviewCm(framedOuterWidthCm)} cm`;
   const framedHeightMeasurementLabel = `${formatPreviewCm(framedOuterHeightCm)} cm`;
@@ -189,6 +201,7 @@ export default function RequestFormSheet({
     setNickname('');
     setSizeCm('21.5');
     setProductType('card');
+    setFrameColor('white');
     setContactType('email');
     setContactValue('');
     setPublicMessage('');
@@ -216,6 +229,7 @@ export default function RequestFormSheet({
           nickname,
           size_cm: sizeCm,
           product_type: productType,
+          ...(productType === 'card_frame' ? { frame_color: frameColor } : {}),
           contact_type: contactType,
           contact_value: contactValue,
           public_message: publicMessage.trim(),
@@ -366,9 +380,12 @@ export default function RequestFormSheet({
                           <div key={size} className="flex flex-col items-center gap-2">
                             {/* 액자 박스가 기준점 */}
                             <div
-                              className="relative rounded-[0.08rem] bg-[linear-gradient(135deg,#ffffff_0%,#f5f5f5_50%,#ebebeb_100%)] shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
-                              style={{ width: `${totalW}px`, height: `${totalH}px`, padding: `${borderPx}px`, marginTop: '18px' }}
+                              className="relative rounded-[0.08rem] shadow-[0_12px_28px_rgba(0,0,0,0.12)]"
+                              style={{ width: `${totalW}px`, height: `${totalH}px`, padding: `${borderPx}px`, marginTop: '18px', background: frameGradient }}
                             >
+                              {frameColor === 'natural_wood' && (
+                                <div className="pointer-events-none absolute inset-0 rounded-[0.08rem]" style={{ backgroundImage: woodGrainOverlay }} />
+                              )}
                               {/* 액자 외경 라벨 */}
                               <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
                                 {outerW} cm
@@ -377,7 +394,7 @@ export default function RequestFormSheet({
                                 {outerH} cm
                               </span>
                               {/* 마트보드 */}
-                              <div className="w-full h-full bg-[#f5f0e8] flex items-center justify-center">
+                              <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: matBoardColor }}>
                                 <div
                                   className="relative bg-[#c8c0b4]"
                                   style={{ width: `${artworkPx}px`, height: `${Math.round(artworkPx * CARD_ASPECT_RATIO)}px` }}
@@ -579,7 +596,7 @@ export default function RequestFormSheet({
                       type="button"
                       onClick={() => setProductType(option)}
                       className={[
-                        'rounded-lg border px-3 py-3 text-left transition-colors',
+                        'rounded-lg border px-3 py-2 text-left transition-colors',
                         active
                           ? 'border-molt-accent bg-molt-accent text-black'
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
@@ -590,6 +607,44 @@ export default function RequestFormSheet({
                   );
                 })}
               </div>
+            </fieldset>
+
+            {productType === 'card_frame' && (
+              <fieldset className="space-y-2">
+                <legend className="text-xs font-semibold text-molt-muted">{t.reception.frameColorLabel}</legend>
+                <div className="space-y-1 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
+                  <p className="text-xs leading-relaxed text-molt-muted">
+                    {t.reception.frameColorWhite} · {t.reception.frameColorWhiteDesc}
+                  </p>
+                  <p className="text-xs leading-relaxed text-molt-muted">
+                    {t.reception.frameColorNaturalWood} · {t.reception.frameColorNaturalWoodDesc}
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {FRAME_COLOR_OPTIONS.map((color) => {
+                    const active = frameColor === color;
+                    const label = color === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood;
+                    return (
+                      <button
+                        key={color}
+                        type="button"
+                        onClick={() => setFrameColor(color)}
+                        className={[
+                          'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
+                          active
+                            ? 'border-molt-accent bg-molt-accent text-black'
+                            : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
+                        ].join(' ')}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            )}
+
+            <fieldset className="space-y-2">
               <div className="overflow-hidden rounded-xl border border-molt-border/55 bg-molt-bg/35">
                 <div className="border-b border-molt-border/55 px-3 py-2 flex items-start justify-between gap-2">
                   <div>
@@ -614,14 +669,18 @@ export default function RequestFormSheet({
                     {productType === 'card_frame' ? (
                       <>
                         <div
-                          className="absolute left-1/2 top-1/2 rounded-[0.08rem] bg-[linear-gradient(135deg,#ffffff_0%,#f5f5f5_50%,#ebebeb_100%)] p-[8px] shadow-[0_24px_40px_rgba(0,0,0,0.1)] transition-all duration-300"
+                          className="absolute left-1/2 top-1/2 rounded-[0.08rem] p-[8px] shadow-[0_24px_40px_rgba(0,0,0,0.1)] transition-all duration-300"
                           style={{
                             width: `${framedPreviewDimensions.width}px`,
                             height: `${framedPreviewDimensions.height}px`,
                             padding: `${framedOuterBorder}px`,
                             transform: 'translate(-50%, -50%)',
+                            background: frameGradient,
                           }}
                         >
+                          {frameColor === 'natural_wood' && (
+                            <div className="pointer-events-none absolute inset-0 rounded-[0.08rem]" style={{ backgroundImage: woodGrainOverlay }} />
+                          )}
                           <span
                             className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
                             style={{
@@ -644,7 +703,7 @@ export default function RequestFormSheet({
                           >
                             {framedHeightMeasurementLabel}
                           </span>
-                          <div className="relative h-full w-full rounded-[0.03rem] border border-[#efe6d9] bg-[linear-gradient(180deg,#f6f4ef_0%,#fbfbf9_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                          <div className="relative h-full w-full rounded-[0.03rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]" style={{ borderWidth: '1px', borderStyle: 'solid', borderColor: matBoardBorder, background: matBoardGradient }}>
                             <div
                               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
                               style={{
@@ -759,6 +818,9 @@ export default function RequestFormSheet({
                   <div className="mt-3 rounded-lg border border-molt-border/45 bg-molt-card/65 px-3 py-2.5">
                     <p className="text-xs font-medium text-molt-muted">
                       {t.reception.previewSummaryFormat} · {selectedProductLabel}
+                      {productType === 'card_frame' && (
+                        <> · {frameColor === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood}</>
+                      )}
                     </p>
                     <p className="mt-2 text-sm font-semibold text-molt-text">{formatReceptionPrice(selectedPrice)}</p>
                   </div>

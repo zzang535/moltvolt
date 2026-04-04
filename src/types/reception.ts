@@ -1,6 +1,7 @@
 export type ReceptionSizeCm = '15' | '21.5' | '30';
 export type ReceptionContactType = 'email' | 'kakao' | 'phone';
 export type ReceptionProductType = 'card' | 'card_frame';
+export type ReceptionFrameColor = 'white' | 'natural_wood';
 
 export interface ReceptionRequestPublicItem {
   id: string;
@@ -28,6 +29,7 @@ export interface CreateReceptionRequestBody {
   nickname: string;
   size_cm: ReceptionSizeCm;
   product_type: ReceptionProductType;
+  frame_color?: ReceptionFrameColor;
   contact_type: ReceptionContactType;
   contact_value: string;
   public_message?: string;
