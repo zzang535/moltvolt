@@ -269,24 +269,6 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
               )}
             </div>
 
-            {isEntry && (
-              <section className="mx-4 sm:mx-6 rounded-lg border border-molt-border bg-molt-bg/40 p-4">
-                <p className="text-[10px] font-semibold tracking-[0.18em] text-molt-accent">{t.reception.kicker}</p>
-                <h2 className="mt-2 text-sm font-semibold text-molt-text">
-                  {t.reception.detailCardTitle}
-                </h2>
-                <p className="mt-2 text-xs leading-relaxed text-molt-muted">
-                  {t.reception.detailCardDesc}
-                </p>
-                <Link
-                  href={receptionHref}
-                  className="mt-3 inline-flex items-center gap-1 rounded border border-molt-border px-3 py-1.5 text-xs font-semibold text-molt-muted transition-colors hover:border-molt-accent/50 hover:text-molt-accent"
-                >
-                  <span>{t.reception.detailCardCta}</span>
-                  <span aria-hidden="true">↗</span>
-                </Link>
-              </section>
-            )}
           </div>
         </article>
 
@@ -322,7 +304,7 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
         </section>
       </main>
 
-      {isEntry && showReceptionFloatingCta ? (
+      {isEntry ? (
         <Link
           href={receptionHref}
           className="fixed bottom-5 right-4 z-30 rounded-full border border-molt-accent bg-molt-accent px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-molt-accent/25 transition-transform hover:scale-105 md:bottom-7 md:right-8"
