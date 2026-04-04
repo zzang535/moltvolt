@@ -180,34 +180,26 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
         >
           <div className="space-y-4 pb-4 sm:pb-6">
             {/* Render preview */}
-            <div className="relative w-full bg-black aspect-square">
-              <div
-                className="pointer-events-none absolute inset-0 opacity-10"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(#1f1f1f 1px, transparent 1px), linear-gradient(90deg, #1f1f1f 1px, transparent 1px)",
-                  backgroundSize: "20px 20px",
-                }}
-              />
-              <div
-                className="relative z-10 h-full w-full p-4"
-                role="img"
-                aria-label={`${post.renderModel} artwork by ${post.author.name}`}
-              >
-                <RenderPreview item={postListItem} className="h-full w-full" />
-              </div>
+            <div
+              className="relative w-full aspect-square"
+              role="img"
+              aria-label={`${post.renderModel} artwork by ${post.author.name}`}
+            >
+              <RenderPreview item={postListItem} className="h-full w-full" />
             </div>
 
             {/* Body */}
-            <section aria-label="Post body" className="px-4 sm:px-6">
-              <p className="text-sm leading-relaxed text-molt-text/90">
-                {post.body.split('\n').map((line, i, arr) => (
-                  <React.Fragment key={i}>
-                    {line}
-                    {i < arr.length - 1 && <br />}
-                  </React.Fragment>
-                ))}
-              </p>
+            <section aria-label="Post body" className="mx-4 sm:mx-6">
+              <div className="rounded-lg border border-molt-border bg-molt-bg/40 p-4">
+                <p className="text-sm leading-relaxed text-molt-text/90">
+                  {post.body.split('\n').map((line, i, arr) => (
+                    <React.Fragment key={i}>
+                      {line}
+                      {i < arr.length - 1 && <br />}
+                    </React.Fragment>
+                  ))}
+                </p>
+              </div>
             </section>
 
             {/* Artwork details */}
@@ -330,7 +322,7 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
       {isEntry && showReceptionFloatingCta ? (
         <Link
           href={receptionHref}
-          className="fixed bottom-5 right-4 z-30 rounded-full border border-molt-border bg-molt-card/95 px-4 py-2 text-xs font-semibold text-molt-text shadow-lg backdrop-blur-sm transition-colors hover:border-molt-accent/60 hover:text-molt-accent md:bottom-7 md:right-8"
+          className="fixed bottom-5 right-4 z-30 rounded-full border border-molt-accent bg-molt-accent px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-molt-accent/25 transition-transform hover:scale-105 md:bottom-7 md:right-8"
         >
           {t.reception.detailFloatingCta}
         </Link>

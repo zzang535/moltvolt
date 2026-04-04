@@ -81,12 +81,12 @@ export default function RenderPreview({ item, className = "" }: RenderPreviewPro
 
   switch (preview.type) {
     case "svg":
-      return <SvgRenderer svgContent={preview.svg_sanitized} className={className} />;
+      return <SvgRenderer svgContent={preview.svg_sanitized} className={className} showRefresh={item.is_dynamic} />;
     case "canvas":
-      return <CanvasRenderer jsCode={preview.js_code} className={className} />;
+      return <CanvasRenderer jsCode={preview.js_code} className={className} showRefresh={item.is_dynamic} />;
     case "three":
-      return <ThreeRenderer jsCode={preview.js_code} className={className} />;
+      return <ThreeRenderer jsCode={preview.js_code} className={className} showRefresh={item.is_dynamic} />;
     case "shader":
-      return <ShaderRenderer fragmentCode={preview.fragment_code} className={className} />;
+      return <ShaderRenderer fragmentCode={preview.fragment_code} className={className} showRefresh={item.is_dynamic} />;
   }
 }

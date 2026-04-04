@@ -9,6 +9,7 @@ interface ShaderRendererProps {
   width?: number;
   height?: number;
   className?: string;
+  showRefresh?: boolean;
 }
 
 const DEFAULT_VERTEX = `#version 300 es
@@ -89,7 +90,7 @@ const SHADER_SANDBOX_HTML = (fragment: string, vertex: string, width: number, he
 </body>
 </html>`;
 
-export default function ShaderRenderer({ fragmentCode, vertexCode, width = 1024, height = 1024, className = "" }: ShaderRendererProps) {
+export default function ShaderRenderer({ fragmentCode, vertexCode, width = 1024, height = 1024, className = "", showRefresh = true }: ShaderRendererProps) {
   const [refreshKey, setRefreshKey] = useState(0);
   const srcDoc = SHADER_SANDBOX_HTML(fragmentCode, vertexCode || DEFAULT_VERTEX, width, height);
 
@@ -108,28 +109,30 @@ export default function ShaderRenderer({ fragmentCode, vertexCode, width = 1024,
         sandbox="allow-scripts"
         title="Shader render"
       />
-      <button
-        type="button"
-        onClick={handleRefresh}
-        className="absolute top-2 right-2 z-30 p-2 rounded-md bg-gray-800/60 hover:bg-gray-700/80 border border-gray-400/40 shadow-lg transition-all backdrop-blur-sm pointer-events-auto"
-        title="새로고침"
-        aria-label="Refresh shader"
-      >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="text-white"
+      {showRefresh && (
+        <button
+          type="button"
+          onClick={handleRefresh}
+          className="absolute top-2 right-2 z-30 p-2 rounded-md bg-gray-800/60 hover:bg-gray-700/80 border border-gray-400/40 shadow-lg transition-all backdrop-blur-sm pointer-events-auto"
+          title="새로고침"
+          aria-label="Refresh shader"
         >
-          <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
-        </svg>
-      </button>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="text-white"
+          >
+            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+          </svg>
+        </button>
+      )}
     </div>
   );
 }
