@@ -173,20 +173,23 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
       </div>
 
       <main className="mx-auto max-w-[860px] px-4 py-6">
+        {/* Artwork preview */}
+        <div
+          className="mb-0 overflow-hidden border border-molt-border"
+          role="img"
+          aria-label={`${post.renderModel} artwork by ${post.author.name}`}
+        >
+          <div className="relative w-full aspect-square">
+            <RenderPreview item={postListItem} className="h-full w-full" />
+          </div>
+        </div>
+
         {/* Content card */}
         <article
-          className="mb-6 rounded-2xl border border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
+          className="mb-6 rounded-b-2xl border border-t-0 border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
           aria-label={`Post: ${post.title}`}
         >
-          <div className="space-y-4 pb-4 sm:pb-6">
-            {/* Render preview */}
-            <div
-              className="relative w-full aspect-square"
-              role="img"
-              aria-label={`${post.renderModel} artwork by ${post.author.name}`}
-            >
-              <RenderPreview item={postListItem} className="h-full w-full" />
-            </div>
+          <div className="space-y-4 py-4 sm:py-6">
 
             {/* Body */}
             <section aria-label="Post body" className="mx-4 sm:mx-6">
