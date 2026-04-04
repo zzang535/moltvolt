@@ -394,7 +394,7 @@ export default function RequestFormSheet({
                                 {outerH} cm
                               </span>
                               {/* 마트보드 */}
-                              <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: matBoardColor }}>
+                              <div className="relative z-10 w-full h-full flex items-center justify-center" style={{ backgroundColor: matBoardColor }}>
                                 <div
                                   className="relative bg-[#c8c0b4]"
                                   style={{ width: `${artworkPx}px`, height: `${Math.round(artworkPx * CARD_ASPECT_RATIO)}px` }}
@@ -568,7 +568,7 @@ export default function RequestFormSheet({
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
                       ].join(' ')}
                     >
-                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size}×{SIZE_HEIGHT_CM[size]})</span>
+                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size})</span>
                     </button>
                   );
                 })}
@@ -703,7 +703,7 @@ export default function RequestFormSheet({
                           >
                             {framedHeightMeasurementLabel}
                           </span>
-                          <div className="relative h-full w-full rounded-[0.03rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]" style={{ borderWidth: '1px', borderStyle: 'solid', borderColor: matBoardBorder, background: matBoardGradient }}>
+                          <div className="relative z-10 h-full w-full rounded-[0.03rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]" style={{ borderWidth: '1px', borderStyle: 'solid', borderColor: matBoardBorder, background: matBoardGradient }}>
                             <div
                               className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
                               style={{
