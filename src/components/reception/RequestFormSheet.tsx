@@ -568,7 +568,7 @@ export default function RequestFormSheet({
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
                       ].join(' ')}
                     >
-                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size})</span>
+                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size}cm)</span>
                     </button>
                   );
                 })}

@@ -128,7 +128,7 @@ const ja: Translations = {
     nicknamePlaceholder: "1〜32文字",
     nicknameGuide: "ご案内時にお呼びしてよいお名前・肩書きをご入力ください。（例: 山田様、Director Yamada）",
     sizeLabel: "カードサイズ",
-    sizeGuideIntro: "作品本体のサイズを選択してください。",
+    sizeGuideIntro: "作品は正方形（1:1）です。サイズを選択してください。",
     sizeGuideLine15: "15×15 cm · Durico White Velvet 270g",
     sizeGuideLine20: "20×20 cm · Durico White Velvet 270g",
     sizeGuideLine30: "30×30 cm · Durico White Velvet 270g",
