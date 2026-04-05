@@ -60,8 +60,9 @@ function isValidPhone(value: string): boolean {
   return digitOnly.length >= 7 && digitOnly.length <= 15;
 }
 
-function formatPreviewCm(value: number): string {
-  return Number.isInteger(value) ? `${value}` : value.toFixed(1);
+function cmToMm(valueCm: number): string {
+  const mm = Math.round(valueCm * 10);
+  return `${mm}`;
 }
 
 export default function RequestFormSheet({
@@ -106,8 +107,8 @@ export default function RequestFormSheet({
   const selectedPostThumbnailUrl = postId ? `/api/posts/${encodeURIComponent(postId)}/image?kind=thumb` : null;
   const selectedPrice = getReceptionPrice(sizeCm, productType);
   const selectedProductLabel = productType === 'card' ? t.reception.productTypeCard : t.reception.productTypeCardFrame;
-  const previewMeasurementLabel = `${sizeCm} cm`;
-  const previewHeightLabel = `${SIZE_HEIGHT_CM[sizeCm]} cm`;
+  const previewMeasurementLabel = `${cmToMm(Number(sizeCm))} mm`;
+  const previewHeightLabel = `${cmToMm(Number(SIZE_HEIGHT_CM[sizeCm]))} mm`;
   const framedPaperDimensionsCm = FRAMED_PAPER_DIMENSIONS_CM[sizeCm];
   const previewPxPerCm = isWidePreview ? PREVIEW_PX_PER_CM_DESKTOP : PREVIEW_PX_PER_CM_MOBILE;
   const previewPieceSize = Math.round(Number(sizeCm) * previewPxPerCm);
@@ -132,8 +133,8 @@ export default function RequestFormSheet({
     : 'linear-gradient(180deg,#f6f4ef 0%,#fbfbf9 100%)';
   const matBoardBorder = frameColor === 'natural_wood' ? '#e8dece' : '#efe6d9';
   const framedArtworkWidth = framedPreviewPieceSize;
-  const framedWidthMeasurementLabel = `${formatPreviewCm(framedOuterWidthCm)} cm`;
-  const framedHeightMeasurementLabel = `${formatPreviewCm(framedOuterHeightCm)} cm`;
+  const framedWidthMeasurementLabel = `${cmToMm(framedOuterWidthCm)} mm`;
+  const framedHeightMeasurementLabel = `${cmToMm(framedOuterHeightCm)} mm`;
 
   useEffect(() => {
     if (hasInitialPost && initialPostId) {
@@ -348,10 +349,10 @@ export default function RequestFormSheet({
                                 ) : null}
                               </div>
                               <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
-                                {size} cm
+                                {cmToMm(Number(size))} mm
                               </span>
                               <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                {SIZE_HEIGHT_CM[size as ReceptionSizeCm]} cm
+                                {cmToMm(Number(SIZE_HEIGHT_CM[size as ReceptionSizeCm]))} mm
                               </span>
                             </div>
                             {/* S/M/L: 박스 너비와 동일하게 → 자연스럽게 중앙 */}
@@ -388,10 +389,10 @@ export default function RequestFormSheet({
                               )}
                               {/* 액자 외경 라벨 */}
                               <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
-                                {outerW} cm
+                                {cmToMm(parseFloat(outerW))} mm
                               </span>
                               <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                {outerH} cm
+                                {cmToMm(parseFloat(outerH))} mm
                               </span>
                               {/* 마트보드 */}
                               <div className="relative z-10 w-full h-full flex items-center justify-center" style={{ backgroundColor: matBoardColor }}>
@@ -409,10 +410,10 @@ export default function RequestFormSheet({
                                   </div>
                                   {/* 라벨은 overflow-hidden 밖 */}
                                   <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
-                                    {FRAMED_CARD_SIZE_CM[size as ReceptionSizeCm]} cm
+                                    {cmToMm(FRAMED_CARD_SIZE_CM[size as ReceptionSizeCm])} mm
                                   </span>
                                   <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                    {FRAMED_CARD_SIZE_CM[size as ReceptionSizeCm]} cm
+                                    {cmToMm(FRAMED_CARD_SIZE_CM[size as ReceptionSizeCm])} mm
                                   </span>
                                 </div>
                               </div>
@@ -568,7 +569,7 @@ export default function RequestFormSheet({
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
                       ].join(' ')}
                     >
-                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size}cm)</span>
+                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({cmToMm(Number(size))}mm)</span>
                     </button>
                   );
                 })}

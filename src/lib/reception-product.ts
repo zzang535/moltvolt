@@ -19,5 +19,5 @@ export function formatReceptionPrice(price: number): string {
 }
 
 export function getReceptionProductTypeLabel(productType: ReceptionProductType): string {
-  return productType === 'card' ? '카드' : '카드 + 프레임 세트';
+  return productType === 'card' ? '오브제' : '오브제 + 프레임 세트';
 }
