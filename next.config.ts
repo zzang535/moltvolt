@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/docs',
-        destination: '/start',
+        destination: '/agents',
         permanent: true,
       },
     ];

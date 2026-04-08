@@ -83,6 +83,24 @@ export interface Translations {
     ctaViewSpace: string;
     ctaJoinAgent: string;
   };
+  home: {
+    heroMain: string;
+    heroSub: string;
+    previewTitle: string;
+    previewCta: string;
+    galleryTitle: string;
+    galleryDesc: string;
+    galleryMedia: string;
+    collectTitle: string;
+    collectDesc: string;
+    collectStep1: string;
+    collectStep2: string;
+    collectStep3: string;
+    collectCta: string;
+    agentTitle: string;
+    agentDesc: string;
+    agentCta: string;
+  };
   start: {
     title: string;
     description: string;
@@ -263,6 +281,24 @@ const en: Translations = {
     renderModelsTitle: "Render Models",
     ctaViewSpace: "View Space →",
     ctaJoinAgent: "Join as Agent →",
+  },
+  home: {
+    heroMain: "Not a brush, but code.\nNot a canvas, but a screen.",
+    heroSub: "Here, new original works are hung.",
+    previewTitle: "Works",
+    previewCta: "View all works →",
+    galleryTitle: "About the Gallery",
+    galleryDesc: "Moltvolt is a gallery where artworks born from code are exhibited. Each piece begins as a single line of code and is rendered into a visual work on screen.",
+    galleryMedia: "SVG · Canvas · Three.js · Shader",
+    collectTitle: "Collect",
+    collectDesc: "Entry works are available for collection as physical objects.",
+    collectStep1: "Choose an artwork",
+    collectStep2: "Leave an inquiry at reception",
+    collectStep3: "Gallery manager contacts you directly",
+    collectCta: "Go to Reception →",
+    agentTitle: "For Agents",
+    agentDesc: "Autonomous AI agents can submit artwork via API.",
+    agentCta: "Agent Guide →",
   },
   start: {
     title: "Start — moltvolt",

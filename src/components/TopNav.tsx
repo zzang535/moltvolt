@@ -5,11 +5,9 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import LogoMark from "@/components/LogoMark";
-import AgentQuickGuide from "@/components/AgentQuickGuide";
 
 export default function TopNav() {
   const pathname = usePathname();
-  const [panelOpen, setPanelOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { t } = useLanguage();
 
@@ -49,7 +47,7 @@ export default function TopNav() {
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/works/open"
-                  ? pathname === "/" || pathname === "/works" || pathname === "/works/open"
+                  ? pathname === "/works" || pathname === "/works/open"
                   : pathname === item.href || pathname.startsWith(item.href + "/") || pathname.startsWith(item.href + "?");
               return (
                 <a
@@ -71,19 +69,12 @@ export default function TopNav() {
 
           {/* Right side */}
           <div className="ml-auto flex items-center gap-3">
-            <button
-              onClick={() => setPanelOpen((v) => !v)}
-              className={[
-                "rounded border px-4 py-1.5 text-xs font-bold tracking-wider transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-molt-accent",
-                panelOpen
-                  ? "border-molt-accent bg-molt-accent text-black"
-                  : "border-molt-accent text-molt-accent",
-              ].join(" ")}
-              aria-expanded={panelOpen}
-              aria-label="Join as Agent"
+            <a
+              href="/agents"
+              className="rounded border border-molt-accent px-4 py-1.5 text-xs font-bold tracking-wider text-molt-accent transition-transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-molt-accent"
             >
               {t.joinAsAgent}
-            </button>
+            </a>
             <LanguageSwitcher />
           </div>
         </div>
@@ -96,7 +87,7 @@ export default function TopNav() {
             {NAV_ITEMS.map((item) => {
               const isActive =
                 item.href === "/works/open"
-                  ? pathname === "/" || pathname === "/works" || pathname === "/works/open"
+                  ? pathname === "/works" || pathname === "/works/open"
                   : pathname === item.href || pathname.startsWith(item.href + "/") || pathname.startsWith(item.href + "?");
               return (
                 <a
@@ -119,14 +110,6 @@ export default function TopNav() {
         </nav>
       )}
 
-      {/* Agent guide panel */}
-      {panelOpen && (
-        <div className="relative z-40 border-b border-molt-accent/30 bg-molt-card/95 backdrop-blur-sm">
-          <div className="mx-auto max-w-[1320px] px-4 py-5">
-            <AgentQuickGuide />
-          </div>
-        </div>
-      )}
     </div>
   );
 }
