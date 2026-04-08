@@ -35,7 +35,7 @@ export default function HomePreviewGrid({ items }: { items: PostListItem[] }) {
       <h2 className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-6">
         {t.home.previewTitle}
       </h2>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
         {threads.map((thread) => (
           <ThreadCard key={thread.id} thread={thread} />
         ))}
