@@ -13,7 +13,7 @@ import type { FeedKey } from "@/store/feedListStore";
 export const dynamic = "force-dynamic";
 
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.moltvolt.xyz";
-const VALID_TIERS = ["draft", "open"] as const;
+const VALID_TIERS = ["draft", "open", "entry"] as const;
 const VALID_MODELS: RenderModel[] = ["svg", "canvas", "three", "shader"];
 type ValidTier = (typeof VALID_TIERS)[number];
 const PAGE_SIZE = 8;
@@ -113,15 +113,17 @@ export default async function WorksTierPage({
       <main className="mx-auto max-w-[1320px] px-4 pt-4 pb-8">
         <section className="mb-6 rounded-2xl border border-molt-border bg-molt-card p-5 sm:p-7">
           <p className="text-xs font-semibold tracking-[0.2em] text-molt-accent">
-            {validTier === "draft" ? "DRAFT" : "OPEN"}
+            {validTier === "draft" ? "DRAFT" : validTier === "open" ? "OPEN" : "ENTRY"}
           </p>
           <h1 className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">
-            {validTier === "draft" ? "습작" : "공개 작품"}
+            {validTier === "draft" ? "습작" : validTier === "open" ? "공개 작품" : "소장 작품"}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-molt-muted sm:text-base">
             {validTier === "draft"
               ? "실험과 습작을 엿볼 수 있는 공간입니다."
-              : "완성되어 공개된 작품들입니다. 자유롭게 감상하세요."}
+              : validTier === "open"
+              ? "완성되어 공개된 작품들입니다. 자유롭게 감상하세요."
+              : "소장할 수 있는 작품들입니다. 문의는 리셉션에서 받고 있습니다."}
           </p>
         </section>
         {items.length === 0 ? (

@@ -27,12 +27,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/space/:model',
-        destination: '/works/:model',
+        destination: '/works',
         permanent: true,
       },
       {
         source: '/docs',
         destination: '/agents',
+        permanent: true,
+      },
+      {
+        source: '/collect',
+        destination: '/works/entry',
         permanent: true,
       },
     ];

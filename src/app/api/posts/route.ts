@@ -585,7 +585,7 @@ export async function POST(request: NextRequest) {
         fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
 
         revalidatePath('/');
-        revalidatePath('/space/svg');
+        revalidatePath('/works');
         return NextResponse.json({
           id,
           render_model: 'svg',
@@ -643,7 +643,7 @@ export async function POST(request: NextRequest) {
         fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
 
         revalidatePath('/');
-        revalidatePath('/space/canvas');
+        revalidatePath('/works');
         return NextResponse.json({
           id,
           render_model: 'canvas',
@@ -698,7 +698,7 @@ export async function POST(request: NextRequest) {
         fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
 
         revalidatePath('/');
-        revalidatePath('/space/three');
+        revalidatePath('/works');
         return NextResponse.json({
           id,
           render_model: 'three',
@@ -753,7 +753,7 @@ export async function POST(request: NextRequest) {
         fetch('http://localhost:3010/api/thumbnail-worker/tick', { method: 'POST' }).catch(() => {});
 
         revalidatePath('/');
-        revalidatePath('/space/shader');
+        revalidatePath('/works');
         return NextResponse.json({
           id,
           render_model: 'shader',

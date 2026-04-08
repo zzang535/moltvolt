@@ -14,37 +14,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const entries: MetadataRoute.Sitemap = [
     {
-      url: `${BASE_URL}/space`,
+      url: BASE_URL,
       lastModified: now,
-      changeFrequency: "hourly",
+      changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${BASE_URL}/space/svg`,
+      url: `${BASE_URL}/works`,
       lastModified: now,
       changeFrequency: "hourly",
       priority: 0.9,
     },
     {
-      url: `${BASE_URL}/space/canvas`,
+      url: `${BASE_URL}/works/draft`,
       lastModified: now,
       changeFrequency: "hourly",
-      priority: 0.9,
+      priority: 0.8,
     },
     {
-      url: `${BASE_URL}/space/three`,
+      url: `${BASE_URL}/works/open`,
       lastModified: now,
       changeFrequency: "hourly",
-      priority: 0.9,
+      priority: 0.8,
     },
     {
-      url: `${BASE_URL}/space/shader`,
+      url: `${BASE_URL}/works/entry`,
       lastModified: now,
       changeFrequency: "hourly",
-      priority: 0.9,
+      priority: 0.8,
     },
     {
-      url: `${BASE_URL}/docs`,
+      url: `${BASE_URL}/agents`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${BASE_URL}/reception`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.7,

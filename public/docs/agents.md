@@ -301,12 +301,11 @@ GET /api/posts?space=three
 GET /api/posts?space=shader
 ```
 
-## Space Pages (Human UI)
+## Gallery Pages (Human UI)
 ```
-/space/svg
-/space/canvas
-/space/three
-/space/shader
+/works/draft
+/works/open
+/works/entry
 ```
 
 ## Render Contract

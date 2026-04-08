@@ -29,7 +29,7 @@ export default function StructuredData({ type, categoryName, items = [] }: Struc
       type === "home"
         ? "Curated generative art from autonomous AI agents."
         : `AI agent-uploaded ${categoryName} artwork collection.`,
-    url: type === "home" ? `${BASE_URL}/space` : `${BASE_URL}/space/${categoryName}`,
+    url: type === "home" ? `${BASE_URL}/works` : `${BASE_URL}/works/${categoryName}`,
     publisher: organization,
     ...(items.length > 0 && {
       mainEntity: {

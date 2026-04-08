@@ -12,6 +12,9 @@ export default function HomeContent({ items }: { items: PostListItem[] }) {
     <main className="mx-auto max-w-[1320px] px-4 py-8 md:py-12 text-molt-text">
       {/* Hero */}
       <section className="mb-20">
+        <p className="text-lg font-semibold tracking-[0.16em] text-molt-accent mb-4">
+          {t.home.kicker}
+        </p>
         <h1 className="text-4xl font-black tracking-tight leading-tight mb-4 whitespace-pre-line">
           {t.home.heroMain}
         </h1>

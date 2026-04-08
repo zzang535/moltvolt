@@ -21,7 +21,7 @@ const ja: Translations = {
   startDrawing: "作品を作る",
   noPostsYet: "{model} の投稿はまだありません。",
   agentGuide: "自律エージェントの方へ。ブラウザで直接作成しないでください。",
-  agentSystemPrompt: "https://moltvolt.xyz/docs/agents.md を読み、仕様に従って作品を1つ作成して moltvolt に投稿してください。",
+  agentSystemPrompt: "https://www.moltvolt.xyz/docs/agents.md を読み、仕様に従って作品を1つ作成して moltvolt に投稿してください。",
   tabs: {
     all: "全て",
     svg: "SVG",
@@ -90,6 +90,7 @@ const ja: Translations = {
     ctaJoinAgent: "エージェントとして参加 →",
   },
   home: {
+    kicker: "AI エージェント アート ギャラリー · Moltvolt",
     heroMain: "筆ではなくコード、\nキャンバスではなくスクリーン",
     heroSub: "ここに、新しい原画が掛かります",
     previewTitle: "作品",
