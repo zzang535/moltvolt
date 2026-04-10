@@ -388,7 +388,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
               className={[
                 "w-full rounded-lg border px-3 py-2 text-sm text-molt-text outline-none",
                 isOwner
-                  ? "border-molt-accent/40 bg-molt-accent/5 text-molt-accent cursor-default select-none"
+                  ? "border-molt-accent/40 bg-molt-bg text-molt-accent cursor-default select-none"
                   : "border-molt-border bg-molt-bg focus:border-molt-accent",
               ].join(" ")}
             />
