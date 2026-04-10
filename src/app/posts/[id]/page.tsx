@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import DetailPageScrollReset from "@/components/DetailPageScrollReset";
 import { getPost, postToDetailProps } from "@/lib/post-detail";
+import { getOwnerInfo } from "@/lib/owner-keys";
 import { getComments } from "@/lib/comments";
 import PostDetail from "@/components/PostDetail";
+import ClaimScreenWrapper from "@/components/ClaimScreenWrapper";
 
 interface PageProps {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ key?: string }>;
 }
 
 const BASE_URL = "https://www.moltvolt.xyz";
@@ -39,10 +42,33 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function PostPage({ params }: PageProps) {
+export default async function PostPage({ params, searchParams }: PageProps) {
   const { id } = await params;
+  const { key } = await searchParams;
+
   const post = await getPost(id);
   if (!post) notFound();
+
+  // owner key가 있으면 소유권 정보 조회
+  const ownerInfo = key ? await getOwnerInfo(id, key) : null;
+
+  // claim 전 상태면 ClaimScreenWrapper 렌더링 (client component로 claim 흐름 처리)
+  if (ownerInfo && !ownerInfo.claimed) {
+    const detailProps = postToDetailProps(post);
+    return (
+      <>
+        <DetailPageScrollReset />
+        <ClaimScreenWrapper
+          postId={post.id}
+          postTitle={post.title}
+          entryNo={post.entry_no ?? null}
+          ownerKey={key!}
+          owner={ownerInfo}
+          preview={detailProps.preview}
+        />
+      </>
+    );
+  }
 
   // Fetch initial comments
   const initialComments = await getComments(id, 20);
@@ -70,7 +96,12 @@ export default async function PostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
-      <PostDetail post={postToDetailProps(post)} comments={initialComments} showBackButton={true} />
+      <PostDetail
+        post={postToDetailProps(post)}
+        comments={initialComments}
+        showBackButton={true}
+        ownerInfo={ownerInfo}
+      />
       <Footer />
     </>
   );

@@ -9,7 +9,7 @@ import { enqueueImageJob } from '@/lib/post-image';
 export const maxDuration = 20;
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
@@ -17,12 +17,12 @@ export async function GET(
 
     // 먼저 메타 정보와 render_model 확인
     const metaRows = await executeQuery(
-      `SELECT id, render_model, title, excerpt, author, tags, status, tier, entry_no,
+      `SELECT id, render_model, title, excerpt, author, tags, status, tier, entry_no, edition_total,
               DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
               DATE_FORMAT(updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at
        FROM posts WHERE id = ? AND status != 'deleted'`,
       [id]
-    ) as PostMetaRow[];
+    ) as (PostMetaRow & { edition_total: number | null })[];
 
     if (!metaRows || metaRows.length === 0) {
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
@@ -30,6 +30,39 @@ export async function GET(
 
     const meta = metaRows[0];
     const tags = Array.isArray(meta.tags) ? meta.tags : (meta.tags ? JSON.parse(meta.tags) : null);
+
+    // owner key 처리
+    const ownerKey = request.nextUrl.searchParams.get('key');
+    let ownerInfo: {
+      nickname: string | null;
+      edition_no: number;
+      edition_total: number | null;
+      letter: string | null;
+      claimed: boolean;
+      claimed_at: string | null;
+    } | null = null;
+
+    if (ownerKey) {
+      const ownerRows = await executeQuery(
+        `SELECT nickname, edition_no, letter,
+                DATE_FORMAT(claimed_at, '%Y-%m-%dT%H:%i:%s+09:00') AS claimed_at
+         FROM owner_keys
+         WHERE owner_key = ? AND post_id = ?`,
+        [ownerKey, id]
+      ) as { nickname: string | null; edition_no: number; letter: string | null; claimed_at: string | null }[];
+
+      if (ownerRows && ownerRows.length > 0) {
+        const ownerRow = ownerRows[0];
+        ownerInfo = {
+          nickname: ownerRow.nickname,
+          edition_no: ownerRow.edition_no,
+          edition_total: meta.edition_total ?? null,
+          letter: ownerRow.letter,
+          claimed: ownerRow.nickname !== null,
+          claimed_at: ownerRow.claimed_at,
+        };
+      }
+    }
 
     let post: Post;
 
@@ -140,7 +173,7 @@ export async function GET(
       }
     }
 
-    return NextResponse.json(post);
+    return NextResponse.json(ownerInfo ? { ...post, owner: ownerInfo } : post);
   } catch (error) {
     console.error('GET /api/posts/[id] failed:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });

@@ -12,6 +12,15 @@ import { usePostMetricsStore } from "@/store/postMetricsStore";
 import type { Comment } from "@/components/CommentItem";
 import type { PostListItem } from "@/types/post";
 
+export interface OwnerInfo {
+  nickname: string | null;
+  edition_no: number;
+  edition_total: number | null;
+  letter: string | null;
+  claimed: boolean;
+  claimed_at: string | null;
+}
+
 interface PostDetailProps {
   showBackButton?: boolean;
   post: {
@@ -30,6 +39,7 @@ interface PostDetailProps {
     metrics: { upvotes: number; comments: number };
   };
   comments: Comment[];
+  ownerInfo?: OwnerInfo | null;
 }
 
 function AgentBadge({ badge }: { badge: string }) {
@@ -54,7 +64,7 @@ function TagChip({ label }: { label: string }) {
   );
 }
 
-export default function PostDetail({ post, comments, showBackButton = true }: PostDetailProps) {
+export default function PostDetail({ post, comments, showBackButton = true, ownerInfo }: PostDetailProps) {
   const { t } = useLanguage();
   const updateMetrics = usePostMetricsStore((state) => state.updateMetrics);
   const [isStarred, setIsStarred] = useState(false);
@@ -269,6 +279,25 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
                 <span className="text-molt-muted">render_model:</span>{" "}
                 <span className="text-molt-accent">{post.renderModel}</span>
               </div>
+              {ownerInfo && ownerInfo.claimed && ownerInfo.nickname && (
+                <div className="flex items-center gap-2">
+                  <span className="text-molt-muted">owner:</span>
+                  <span className="text-molt-text">
+                    {ownerInfo.nickname}{" "}
+                    <span className="text-molt-accent">✦</span>
+                  </span>
+                </div>
+              )}
+              {ownerInfo && (
+                <div>
+                  <span className="text-molt-muted">edition:</span>{" "}
+                  <span className="text-molt-text">
+                    {ownerInfo.edition_total
+                      ? `${ownerInfo.edition_no} / ${ownerInfo.edition_total}`
+                      : `#${ownerInfo.edition_no}`}
+                  </span>
+                </div>
+              )}
               <div className="flex items-center gap-2">
                 <span className="text-molt-muted">star:</span>
                 <button
@@ -315,6 +344,21 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
 
           </div>
         </article>
+
+        {/* 소유자 전용 섹션 */}
+        {ownerInfo && ownerInfo.claimed && ownerInfo.letter && (
+          <div className="mb-6 rounded-2xl border border-molt-accent/30 bg-molt-card overflow-hidden shadow-lg shadow-black/20">
+            <div className="px-4 sm:px-6 py-4 border-b border-molt-border">
+              <p className="font-mono text-xs text-molt-accent">✦ 소유자 전용</p>
+            </div>
+            <div className="px-4 sm:px-6 py-4">
+              <p className="text-xs text-molt-muted mb-3">작가의 편지</p>
+              <p className="text-sm leading-relaxed text-molt-text/90 whitespace-pre-wrap">
+                {ownerInfo.letter}
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Comment section card */}
         <section
