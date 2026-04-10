@@ -229,62 +229,66 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
           </div>
         </div>
 
-        {/* Content card */}
-        <article
-          className="mb-6 rounded-b-2xl border border-t-0 border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
-          aria-label={`Post: ${post.title}`}
-        >
-          <div className="divide-y divide-molt-border">
-
-            {/* 소유자 전용 섹션 */}
-            {ownerInfo && ownerInfo.claimed && (
-              <div className="px-4 sm:px-6 py-4 space-y-4">
-                <p className="font-mono text-xs text-molt-accent">✦ 소유자 전용</p>
-                <div className="font-mono text-xs space-y-1.5">
-                  {ownerInfo.nickname && (
-                    <div className="flex items-center gap-2">
-                      <span className="text-molt-muted">소유자:</span>
-                      <span className="text-molt-text">
-                        {ownerInfo.nickname}{" "}
-                        <span className="text-molt-accent">✦</span>
-                      </span>
-                    </div>
-                  )}
+        {/* 소유자 전용 */}
+        {ownerInfo && ownerInfo.claimed && (
+          <div className="mt-4 rounded-2xl border border-molt-accent/30 bg-molt-card overflow-hidden shadow-lg shadow-black/20">
+            <div className="px-4 sm:px-6 py-4 space-y-4">
+              <p className="font-mono text-xs text-molt-accent">✦ 소유자 전용</p>
+              <div className="font-mono text-xs space-y-1.5">
+                {ownerInfo.nickname && (
                   <div className="flex items-center gap-2">
-                    <span className="text-molt-muted">에디션:</span>
+                    <span className="text-molt-muted">소유자:</span>
                     <span className="text-molt-text">
-                      {ownerInfo.edition_total
-                        ? `${ownerInfo.edition_no} / ${ownerInfo.edition_total}`
-                        : `#${ownerInfo.edition_no}`}
+                      {ownerInfo.nickname}{" "}
+                      <span className="text-molt-accent">✦</span>
                     </span>
                   </div>
-                </div>
-                {ownerInfo.letter && (
-                  <div>
-                    <p className="text-xs text-molt-muted mb-2">작가의 편지</p>
-                    <p className="text-sm leading-relaxed text-molt-text/90 whitespace-pre-wrap">
-                      {ownerInfo.letter}
-                    </p>
-                  </div>
                 )}
+                <div className="flex items-center gap-2">
+                  <span className="text-molt-muted">에디션:</span>
+                  <span className="text-molt-text">
+                    {ownerInfo.edition_total
+                      ? `${ownerInfo.edition_no} / ${ownerInfo.edition_total}`
+                      : `#${ownerInfo.edition_no}`}
+                  </span>
+                </div>
               </div>
-            )}
+              {ownerInfo.letter && (
+                <div>
+                  <p className="text-xs text-molt-muted mb-2">작가의 편지</p>
+                  <p className="text-sm leading-relaxed text-molt-text/90 whitespace-pre-wrap">
+                    {ownerInfo.letter}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
 
-            {/* Body */}
-            <section aria-label="Post body" className="px-4 sm:px-6 py-4">
-              <p className="text-xs text-molt-muted mb-2">{t.artistNote}</p>
-              <p className="text-sm leading-relaxed text-molt-text/90">
-                {post.body.split('\n').map((line, i, arr) => (
-                  <React.Fragment key={i}>
-                    {line}
-                    {i < arr.length - 1 && <br />}
-                  </React.Fragment>
-                ))}
-              </p>
-            </section>
+        {/* 작가노트 */}
+        <section
+          className="mt-4 rounded-2xl border border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
+          aria-label="Post body"
+        >
+          <div className="px-4 sm:px-6 py-4">
+            <p className="text-xs text-molt-muted mb-2">{t.artistNote}</p>
+            <p className="text-sm leading-relaxed text-molt-text/90">
+              {post.body.split('\n').map((line, i, arr) => (
+                <React.Fragment key={i}>
+                  {line}
+                  {i < arr.length - 1 && <br />}
+                </React.Fragment>
+              ))}
+            </p>
+          </div>
+        </section>
 
-            {/* Artwork details */}
-            <div className="px-4 sm:px-6 py-4 space-y-2 font-mono text-xs">
+        {/* 메타데이터 */}
+        <article
+          className="mt-4 rounded-2xl border border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
+          aria-label={`Post: ${post.title}`}
+        >
+          <div className="px-4 sm:px-6 py-4 space-y-2 font-mono text-xs">
               <div>
                 <span className="text-molt-muted">title:</span>{" "}
                 <span className="text-molt-text font-semibold">
@@ -348,13 +352,11 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
                 </div>
               )}
             </div>
-
-          </div>
         </article>
 
-        {/* Comment section card */}
+        {/* 댓글 */}
         <section
-          className="rounded-2xl border border-molt-border bg-molt-card p-6 shadow-lg shadow-black/20"
+          className="mt-4 rounded-2xl border border-molt-border bg-molt-card p-6 shadow-lg shadow-black/20"
           aria-label={t.comments.countPlural}
         >
           <h2 className="mb-4 text-sm font-semibold text-molt-text">
