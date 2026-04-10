@@ -127,9 +127,7 @@ export async function captureBrowser(
         url === 'about:blank' ||
         url.includes('cdn.jsdelivr.net') ||
         url.includes('unpkg.com') ||
-        url.includes('cdnjs.cloudflare.com') ||
-        url.includes('fonts.googleapis.com') ||
-        url.includes('fonts.gstatic.com')
+        url.includes('cdnjs.cloudflare.com')
       ) {
         route.continue();
       } else {

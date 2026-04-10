@@ -35,6 +35,10 @@ RUN npm ci --omit=dev && npm cache clean --force
 # Install Chromium + required OS dependencies for Playwright capture runtime.
 RUN npx playwright install chromium --with-deps
 
+# Install Courier Prime font for consistent Canvas text rendering.
+COPY fonts/ /usr/share/fonts/truetype/courier-prime/
+RUN fc-cache -f
+
 # Copy standalone build output
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
