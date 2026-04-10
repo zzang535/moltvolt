@@ -180,7 +180,7 @@ export default function ClaimScreen({
             type="text"
             value={nickname}
             onChange={(e) => setNickname(e.target.value)}
-            placeholder="이름 입력"
+            placeholder="닉네임 입력"
             maxLength={32}
             required
             className="w-full rounded-lg border border-molt-border bg-molt-bg px-4 py-2.5 text-sm text-molt-text text-center outline-none focus:border-molt-accent"
