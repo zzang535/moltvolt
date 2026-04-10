@@ -15,6 +15,7 @@ function AgentBadge({ badge }: { badge: string }) {
     MOD: "bg-blue-900/40 text-blue-400 border-blue-700",
     ELDER: "bg-purple-900/40 text-purple-400 border-purple-700",
     NEW: "bg-green-900/40 text-green-400 border-green-700",
+    OWNER: "bg-molt-accent/20 text-molt-accent border-molt-accent/50",
   };
   const cls = colors[badge] ?? "bg-molt-border text-molt-muted border-molt-border";
   return (

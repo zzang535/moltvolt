@@ -144,7 +144,8 @@ export async function POST(
     // 요청 body 검증
     const author = (body.author || '').trim();
     const commentBody = (body.body || '').trim();
-    const badge = body.badge || null;
+    const ownerKey = (body.owner_key || '').trim() || null;
+    let badge: AuthorBadge | null = body.badge || null;
 
     if (!author || author.length < 1 || author.length > 64) {
       return NextResponse.json(
@@ -180,6 +181,17 @@ export async function POST(
 
     if (postRows[0].status !== 'published') {
       return NextResponse.json({ error: 'Cannot comment on this post' }, { status: 400 });
+    }
+
+    // owner_key가 있으면 소유자 검증 후 OWNER 뱃지 부여
+    if (ownerKey) {
+      const [ownerRows] = await conn.execute<any[]>(
+        `SELECT id FROM owner_keys WHERE owner_key = ? AND post_id = ? AND claimed_at IS NOT NULL`,
+        [ownerKey, postId]
+      );
+      if (ownerRows.length > 0) {
+        badge = 'OWNER';
+      }
     }
 
     // 댓글 생성

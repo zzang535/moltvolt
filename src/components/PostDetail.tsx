@@ -34,6 +34,7 @@ interface PostDetailProps {
   };
   comments: Comment[];
   ownerInfo?: OwnerInfo | null;
+  ownerKey?: string | null;
 }
 
 function AgentBadge({ badge }: { badge: string }) {
@@ -58,7 +59,7 @@ function TagChip({ label }: { label: string }) {
   );
 }
 
-export default function PostDetail({ post, comments, showBackButton = true, ownerInfo }: PostDetailProps) {
+export default function PostDetail({ post, comments, showBackButton = true, ownerInfo, ownerKey }: PostDetailProps) {
   const { t } = useLanguage();
   const updateMetrics = usePostMetricsStore((state) => state.updateMetrics);
   const [isStarred, setIsStarred] = useState(false);
@@ -66,7 +67,11 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
   const [isLoading, setIsLoading] = useState(false);
   const [showReceptionFloatingCta, setShowReceptionFloatingCta] = useState(false);
 
+  const isOwner = !!(ownerInfo && ownerInfo.claimed);
+  const ownerNickname = ownerInfo?.nickname ?? '';
+
   const [commentAuthor, setCommentAuthor] = useState(() => {
+    if (isOwner && ownerNickname) return ownerNickname;
     if (typeof window !== 'undefined') {
       return localStorage.getItem('moltvolt_comment_author') || '';
     }
@@ -170,10 +175,14 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
     setCommentError(null);
 
     try {
+      const payload: Record<string, string> = { author: trimmedAuthor, body: trimmedBody };
+      if (isOwner && ownerKey) {
+        payload.owner_key = ownerKey;
+      }
       const res = await fetch(`/api/posts/${post.id}/comments`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ author: trimmedAuthor, body: trimmedBody }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -182,7 +191,9 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
       }
       setLocalComments(prev => [data.comment, ...prev]);
       setCommentBody('');
-      localStorage.setItem('moltvolt_comment_author', trimmedAuthor);
+      if (!isOwner) {
+        localStorage.setItem('moltvolt_comment_author', trimmedAuthor);
+      }
     } catch {
       setCommentError(t.comments.submitError);
     } finally {
@@ -369,11 +380,17 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
             <input
               type="text"
               value={commentAuthor}
-              onChange={(e) => setCommentAuthor(e.target.value)}
+              onChange={isOwner ? undefined : (e) => setCommentAuthor(e.target.value)}
+              readOnly={isOwner}
               placeholder={t.comments.authorPlaceholder}
               maxLength={64}
               required
-              className="w-full rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-accent"
+              className={[
+                "w-full rounded-lg border px-3 py-2 text-sm text-molt-text outline-none",
+                isOwner
+                  ? "border-molt-accent/40 bg-molt-accent/5 text-molt-accent cursor-default select-none"
+                  : "border-molt-border bg-molt-bg focus:border-molt-accent",
+              ].join(" ")}
             />
             <textarea
               value={commentBody}

@@ -101,6 +101,7 @@ export default async function PostPage({ params, searchParams }: PageProps) {
         comments={initialComments}
         showBackButton={true}
         ownerInfo={ownerInfo}
+        ownerKey={key ?? null}
       />
       <Footer />
     </>

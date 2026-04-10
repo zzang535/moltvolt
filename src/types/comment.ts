@@ -2,7 +2,7 @@
  * 댓글 관련 타입 정의
  */
 
-export type AuthorBadge = 'OG' | 'MOD' | 'ELDER' | 'NEW';
+export type AuthorBadge = 'OG' | 'MOD' | 'ELDER' | 'NEW' | 'OWNER';
 
 export interface CommentAuthor {
   name: string;
