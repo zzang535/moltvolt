@@ -161,12 +161,12 @@ export default function ClaimScreen({
   }
 
   return (
-    <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
-      <div className="relative w-full aspect-square overflow-hidden border-b border-molt-border">
+    <div className="h-dvh overflow-hidden bg-molt-bg text-molt-text flex flex-col">
+      <div className="relative w-full max-h-[40vh] flex-shrink-0 overflow-hidden border-b border-molt-border">
         <RenderPreview item={postItem} className="h-full w-full" />
       </div>
 
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-10 text-center space-y-6">
+      <div className="flex-1 flex flex-col items-center justify-center px-6 py-6 text-center space-y-5 overflow-hidden">
         <div className="space-y-1">
           <p className="font-mono text-sm text-molt-muted">{titleLabel}</p>
           <p className="font-mono text-base font-semibold text-molt-text">{postTitle}</p>
