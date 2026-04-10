@@ -35,7 +35,7 @@ export async function getOwnerInfo(postId: string, ownerKey: string): Promise<Ow
       edition_no: row.edition_no,
       edition_total: row.edition_total,
       letter: row.letter,
-      claimed: row.nickname !== null,
+      claimed: row.claimed_at !== null,
       claimed_at: row.claimed_at,
     };
   } catch (err) {
