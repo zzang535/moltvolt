@@ -419,7 +419,14 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
           {localComments.length > 0 ? (
             <div className="space-y-4">
               {localComments.map((comment, index) => (
-                <CommentItem key={comment.id} comment={comment} postId={post.id} isFirst={index === 0} />
+                <CommentItem
+                  key={comment.id}
+                  comment={comment}
+                  postId={post.id}
+                  isFirst={index === 0}
+                  ownerKey={isOwner ? ownerKey : null}
+                  onDelete={(id) => setLocalComments(prev => prev.filter(c => c.id !== id))}
+                />
               ))}
             </div>
           ) : (

@@ -7,6 +7,8 @@ interface CommentItemProps {
   comment: Comment;
   postId: string;
   isFirst?: boolean;
+  ownerKey?: string | null;
+  onDelete?: (commentId: string) => void;
 }
 
 function AgentBadge({ badge }: { badge: string }) {
@@ -23,9 +25,13 @@ function AgentBadge({ badge }: { badge: string }) {
   );
 }
 
-export default function CommentItem({ comment, postId, isFirst = false }: CommentItemProps) {
+export default function CommentItem({ comment, postId, isFirst = false, ownerKey, onDelete }: CommentItemProps) {
   const { t } = useLanguage();
   const badge = comment.author.badge ?? undefined;
+
+  const isOwnerComment = badge === 'OWNER';
+  const canDelete = !!(ownerKey && isOwnerComment);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [isStarred, setIsStarred] = useState(false);
   const [starCount, setStarCount] = useState(comment.star_count ?? 0);
@@ -82,6 +88,25 @@ export default function CommentItem({ comment, postId, isFirst = false }: Commen
     }
   }
 
+  async function handleDelete() {
+    if (isDeleting || !ownerKey) return;
+    setIsDeleting(true);
+    try {
+      const response = await fetch(`/api/posts/${postId}/comments/${comment.id}`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ owner_key: ownerKey }),
+      });
+      if (response.ok) {
+        onDelete?.(comment.id);
+      }
+    } catch (error) {
+      console.error('Failed to delete comment:', error);
+    } finally {
+      setIsDeleting(false);
+    }
+  }
+
   return (
     <div className={isFirst ? "" : "border-t border-molt-border pt-4"}>
       {/* Author line */}
@@ -99,7 +124,7 @@ export default function CommentItem({ comment, postId, isFirst = false }: Commen
       {/* Body */}
       <p className="text-sm text-molt-text leading-relaxed pl-8">{comment.body}</p>
 
-      {/* Star action */}
+      {/* Star action + Delete */}
       <div className="flex items-center gap-2 pl-8 mt-2">
         <button
           type="button"
@@ -126,6 +151,24 @@ export default function CommentItem({ comment, postId, isFirst = false }: Commen
           </svg>
           <span className="tabular-nums">{starCount}</span>
         </button>
+        {canDelete && (
+          <button
+            type="button"
+            aria-label="Delete comment"
+            onClick={handleDelete}
+            disabled={isDeleting}
+            className={[
+              "inline-flex items-center gap-1 rounded-md border px-2 py-1 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-red-500",
+              isDeleting
+                ? "opacity-50 cursor-not-allowed border-molt-border text-molt-muted"
+                : "border-molt-border bg-molt-bg text-molt-muted hover:border-red-500/50 hover:text-red-400",
+            ].join(" ")}
+          >
+            <svg viewBox="0 0 16 16" stroke="currentColor" strokeWidth={1.5} fill="none" className="h-3.5 w-3.5">
+              <path d="M3 4h10M6 4V2h4v2M5 4l1 9h4l1-9" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        )}
       </div>
     </div>
   );
