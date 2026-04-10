@@ -356,7 +356,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
 
         {/* 댓글 */}
         <section
-          className="mt-4 rounded-2xl border border-molt-border bg-molt-card p-6 shadow-lg shadow-black/20"
+          className="mt-4 rounded-2xl border border-molt-border bg-molt-card px-4 sm:px-6 py-4 shadow-lg shadow-black/20"
           aria-label={t.comments.countPlural}
         >
           <h2 className="mb-4 text-sm font-semibold text-molt-text">
