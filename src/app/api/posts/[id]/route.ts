@@ -58,7 +58,7 @@ export async function GET(
           edition_no: ownerRow.edition_no,
           edition_total: meta.edition_total ?? null,
           letter: ownerRow.letter,
-          claimed: ownerRow.nickname !== null,
+          claimed: ownerRow.claimed_at !== null,
           claimed_at: ownerRow.claimed_at,
         };
       }

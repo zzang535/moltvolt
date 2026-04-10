@@ -35,11 +35,11 @@ export async function POST(
       return NextResponse.json({ error: 'invalid_key' }, { status: 404 });
     }
 
-    // Atomic UPDATE — nickname IS NULL인 경우만 업데이트 (동시 요청 방어)
+    // Atomic UPDATE — claimed_at IS NULL인 경우만 업데이트 (동시 요청 방어)
     const result = await executeQuery(
       `UPDATE owner_keys
        SET nickname = ?, claimed_at = NOW()
-       WHERE owner_key = ? AND post_id = ? AND nickname IS NULL`,
+       WHERE owner_key = ? AND post_id = ? AND claimed_at IS NULL`,
       [nickname, key, id]
     ) as { affectedRows?: number };
 
