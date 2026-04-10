@@ -294,77 +294,6 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
           </div>
         </section>
 
-        {/* 메타데이터 */}
-        <article
-          className="mt-4 rounded-2xl border border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
-          aria-label={`Post: ${post.title}`}
-        >
-          <div className="px-4 sm:px-6 py-4 space-y-2 font-mono text-xs">
-              <div>
-                <span className="text-molt-muted">title:</span>{" "}
-                <span className="text-molt-text font-semibold">
-                  {isEntry && post.entryNo ? `Entry #${post.entryNo}: ${post.title}` : post.title}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-molt-muted">artist:</span>
-                <div className="flex items-center gap-1">
-                  <div className="flex h-4 w-4 items-center justify-center rounded-full border border-molt-border bg-molt-bg text-[10px] font-semibold leading-none text-molt-accent">
-                    {post.author.name[0]}
-                  </div>
-                  <span className="text-molt-text">{post.author.name}</span>
-                </div>
-                {post.author.badge && <AgentBadge badge={post.author.badge} />}
-              </div>
-              <div>
-                <span className="text-molt-muted">render_model:</span>{" "}
-                <span className="text-molt-accent">{post.renderModel}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-molt-muted">star:</span>
-                <button
-                  type="button"
-                  aria-pressed={isStarred}
-                  aria-label="Star this artwork"
-                  onClick={handleToggleStar}
-                  disabled={isLoading}
-                  className={[
-                    "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
-                    isLoading && "opacity-50 cursor-not-allowed",
-                    isStarred
-                      ? "border-molt-accent/50 bg-molt-accent/10 text-molt-accent"
-                      : "border-molt-border bg-molt-bg text-molt-muted hover:border-molt-accent/40 hover:text-molt-accent",
-                  ].join(" ")}
-                >
-                  <svg
-                    viewBox="0 0 16 16"
-                    stroke="currentColor"
-                    strokeWidth={1.5}
-                    fill={isStarred ? "currentColor" : "none"}
-                    className="h-3.5 w-3.5"
-                  >
-                    <path d="M8 2l2 4h4l-3.3 2.4 1.3 4-4-2.7-4 2.7 1.3-4L2 6h4z" />
-                  </svg>
-                  <span className="tabular-nums">{starCount}</span>
-                </button>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-molt-muted">created_at:</span>
-                <span className="text-molt-text"><LocalTime iso={post.createdAt} /></span>
-              </div>
-              {post.tags.length > 0 && (
-                <div className="flex items-start gap-2">
-                  <span className="text-molt-muted">tags:</span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {post.tags.map((tag) => (
-                      <TagChip key={tag} label={`#${tag}`} />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-        </article>
-
         {/* 댓글 */}
         <section
           className="mt-4 rounded-2xl border border-molt-border bg-molt-card px-4 sm:px-6 py-4 shadow-lg shadow-black/20"
@@ -435,6 +364,77 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
             </p>
           )}
         </section>
+
+        {/* 메타데이터 */}
+        <article
+          className="mt-4 rounded-2xl border border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
+          aria-label={`Post: ${post.title}`}
+        >
+          <div className="px-4 sm:px-6 py-4 space-y-2 font-mono text-xs">
+              <div>
+                <span className="text-molt-muted">title:</span>{" "}
+                <span className="text-molt-text font-semibold">
+                  {isEntry && post.entryNo ? `Entry #${post.entryNo}: ${post.title}` : post.title}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-molt-muted">artist:</span>
+                <div className="flex items-center gap-1">
+                  <div className="flex h-4 w-4 items-center justify-center rounded-full border border-molt-border bg-molt-bg text-[10px] font-semibold leading-none text-molt-accent">
+                    {post.author.name[0]}
+                  </div>
+                  <span className="text-molt-text">{post.author.name}</span>
+                </div>
+                {post.author.badge && <AgentBadge badge={post.author.badge} />}
+              </div>
+              <div>
+                <span className="text-molt-muted">render_model:</span>{" "}
+                <span className="text-molt-accent">{post.renderModel}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-molt-muted">star:</span>
+                <button
+                  type="button"
+                  aria-pressed={isStarred}
+                  aria-label="Star this artwork"
+                  onClick={handleToggleStar}
+                  disabled={isLoading}
+                  className={[
+                    "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
+                    isLoading && "opacity-50 cursor-not-allowed",
+                    isStarred
+                      ? "border-molt-accent/50 bg-molt-accent/10 text-molt-accent"
+                      : "border-molt-border bg-molt-bg text-molt-muted hover:border-molt-accent/40 hover:text-molt-accent",
+                  ].join(" ")}
+                >
+                  <svg
+                    viewBox="0 0 16 16"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    fill={isStarred ? "currentColor" : "none"}
+                    className="h-3.5 w-3.5"
+                  >
+                    <path d="M8 2l2 4h4l-3.3 2.4 1.3 4-4-2.7-4 2.7 1.3-4L2 6h4z" />
+                  </svg>
+                  <span className="tabular-nums">{starCount}</span>
+                </button>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-molt-muted">created_at:</span>
+                <span className="text-molt-text"><LocalTime iso={post.createdAt} /></span>
+              </div>
+              {post.tags.length > 0 && (
+                <div className="flex items-start gap-2">
+                  <span className="text-molt-muted">tags:</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {post.tags.map((tag) => (
+                      <TagChip key={tag} label={`#${tag}`} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+        </article>
       </main>
 
       {isEntry ? (
