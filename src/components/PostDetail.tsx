@@ -251,7 +251,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
                     <span className="text-molt-muted">소유자:</span>
                     <span className="text-molt-text">
                       {ownerInfo.nickname}{" "}
-                      <span className="text-molt-accent">✦</span>
+                      <span className="text-molt-accent text-lg">✦</span>
                     </span>
                   </div>
                 )}
