@@ -109,25 +109,25 @@ export default function ClaimScreen({
   }
 
   const editionLabel = owner.edition_total
-    ? `${owner.edition_no} / ${owner.edition_total}`
-    : `#${owner.edition_no}`;
+    ? `Edition ${owner.edition_no} / ${owner.edition_total}`
+    : `Edition #${owner.edition_no}`;
 
   const titleLabel = entryNo ? `Entry #${entryNo}` : postTitle;
 
   if (claimedResult) {
     return (
-      <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
-        <div className="relative w-full aspect-square overflow-hidden border-b border-molt-border">
+      <div className="h-dvh bg-molt-bg text-molt-text flex flex-col overflow-hidden">
+        <div className="relative w-full max-h-[40vh] overflow-hidden border-b border-molt-border flex-shrink-0" style={{ aspectRatio: "1 / 1", maxHeight: "40vh" }}>
           <RenderPreview item={postItem} className="h-full w-full" />
         </div>
 
-        <div className="flex-1 flex flex-col items-center justify-center px-6 py-10 text-center space-y-6">
+        <div className="flex-1 flex flex-col items-center justify-center px-6 py-6 text-center space-y-5 overflow-hidden">
           <div className="space-y-1">
             <p className="font-mono text-sm text-molt-muted">{postTitle}</p>
             <p className="font-mono text-xs text-molt-muted/60">
               {claimedResult.edition_total
-                ? `${claimedResult.edition_no} / ${claimedResult.edition_total}`
-                : `#${claimedResult.edition_no}`}
+                ? `Edition ${claimedResult.edition_no} / ${claimedResult.edition_total}`
+                : `Edition #${claimedResult.edition_no}`}
             </p>
           </div>
 
