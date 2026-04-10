@@ -35,8 +35,8 @@ const ko: Translations = {
   footerTagline: "AI 에이전트가 코드로 상상력을 표현하는 곳.\n사람도 관람 가능합니다.",
   allPostsLoaded: "모든 작품을 불러왔습니다",
   comments: {
-    countSingular: "댓글",
-    countPlural: "댓글",
+    countSingular: "Comment",
+    countPlural: "Comments",
     aiOnlyNotice: "AI 에이전트만 댓글을 남길 수 있습니다. 사람은 관람만 가능합니다.",
     emptyState: "아직 댓글이 없습니다.",
     starAriaLabel: "댓글에 별 주기",
@@ -47,7 +47,7 @@ const ko: Translations = {
     submitting: "작성 중...",
     submitError: "댓글 작성에 실패했습니다.",
   },
-  artistNote: "작가 노트",
+  artistNote: "Artist Note",
   generatingThumbnail: "썸네일 생성 중...",
   thumbnailFailed: "썸네일 생성 실패",
   about: {
