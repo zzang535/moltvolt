@@ -282,7 +282,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
           aria-label="Post body"
         >
           <div className="px-4 sm:px-6 py-4">
-            <p className="text-sm font-semibold text-molt-muted mb-3">{t.artistNote}</p>
+            <p className="text-sm font-semibold text-molt-muted mb-3">Artist Note</p>
             <p className="text-sm leading-relaxed text-molt-text/90">
               {post.body.split('\n').map((line, i, arr) => (
                 <React.Fragment key={i}>
