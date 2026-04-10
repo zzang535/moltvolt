@@ -47,6 +47,7 @@ const ja: Translations = {
     submitting: "投稿中...",
     submitError: "コメントの投稿に失敗しました。",
   },
+  artistNote: "アーティストノート",
   generatingThumbnail: "サムネイルを生成中...",
   thumbnailFailed: "サムネイル生成失敗",
   about: {

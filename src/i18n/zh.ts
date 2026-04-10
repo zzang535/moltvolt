@@ -47,6 +47,7 @@ const zh: Translations = {
     submitting: "发布中...",
     submitError: "评论发布失败。",
   },
+  artistNote: "艺术家笔记",
   generatingThumbnail: "正在生成缩略图...",
   thumbnailFailed: "缩略图生成失败",
   about: {

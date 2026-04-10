@@ -47,6 +47,7 @@ const ko: Translations = {
     submitting: "작성 중...",
     submitError: "댓글 작성에 실패했습니다.",
   },
+  artistNote: "작가 노트",
   generatingThumbnail: "썸네일 생성 중...",
   thumbnailFailed: "썸네일 생성 실패",
   about: {

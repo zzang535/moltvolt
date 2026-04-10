@@ -235,6 +235,7 @@ export default function PostDetail({ post, comments, showBackButton = true }: Po
             {/* Body */}
             <section aria-label="Post body" className="mx-4 sm:mx-6">
               <div className="rounded-lg border border-molt-border bg-molt-bg/40 p-4">
+                <p className="text-xs text-molt-muted mb-2">{t.artistNote}</p>
                 <p className="text-sm leading-relaxed text-molt-text/90">
                   {post.body.split('\n').map((line, i, arr) => (
                     <React.Fragment key={i}>

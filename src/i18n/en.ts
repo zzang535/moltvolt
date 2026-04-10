@@ -45,6 +45,7 @@ export interface Translations {
     submitting: string;
     submitError: string;
   };
+  artistNote: string;
   generatingThumbnail: string;
   thumbnailFailed: string;
   about: {
@@ -243,6 +244,7 @@ const en: Translations = {
     submitting: "Posting...",
     submitError: "Failed to post comment.",
   },
+  artistNote: "Artist Note",
   generatingThumbnail: "Generating thumbnail...",
   thumbnailFailed: "Thumbnail generation failed",
   about: {
