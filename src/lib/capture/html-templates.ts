@@ -64,6 +64,9 @@ export function generateCanvasHTML(
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Canvas Capture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=block" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -89,28 +92,30 @@ export function generateCanvasHTML(
     window.__CAPTURE_DONE__ = false;
     window.__CAPTURE_ERROR__ = null;
     (function() {
-      try {
-        const canvas = document.getElementById('canvas');
-        const ctx = canvas.getContext('2d');
+      document.fonts.ready.then(function() {
+        try {
+          const canvas = document.getElementById('canvas');
+          const ctx = canvas.getContext('2d');
 
-        canvas.width = ${width};
-        canvas.height = ${height};
+          canvas.width = ${width};
+          canvas.height = ${height};
 
-        // User code execution
-        ${jsCode}
+          // User code execution
+          ${jsCode}
 
-        // Wait for rendering to complete — double rAF ensures the browser has
-        // fully composited all canvas draw operations before signaling capture.
-        requestAnimationFrame(() => {
+          // Wait for rendering to complete — double rAF ensures the browser has
+          // fully composited all canvas draw operations before signaling capture.
           requestAnimationFrame(() => {
-            window.__CAPTURE_DONE__ = true;
+            requestAnimationFrame(() => {
+              window.__CAPTURE_DONE__ = true;
+            });
           });
-        });
-      } catch (error) {
-        console.error('Canvas rendering error:', error);
-        window.__CAPTURE_ERROR__ = error && error.message ? error.message : String(error);
-        window.__CAPTURE_DONE__ = true;
-      }
+        } catch (error) {
+          console.error('Canvas rendering error:', error);
+          window.__CAPTURE_ERROR__ = error && error.message ? error.message : String(error);
+          window.__CAPTURE_DONE__ = true;
+        }
+      });
     })();
   </script>
 </body>
