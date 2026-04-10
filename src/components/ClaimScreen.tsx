@@ -117,11 +117,11 @@ export default function ClaimScreen({
   if (claimedResult) {
     return (
       <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
-        <div className="w-48 h-48 mx-auto mt-8 rounded-lg overflow-hidden flex-shrink-0">
-          <RenderPreview item={postItem} className="h-full w-full object-contain" />
+        <div className="relative w-full aspect-square overflow-hidden border-b border-molt-border">
+          <RenderPreview item={postItem} className="h-full w-full" />
         </div>
 
-        <div className="flex flex-col items-center px-6 py-6 text-center space-y-4">
+        <div className="flex flex-col items-center px-6 py-8 text-center space-y-5">
           <div className="space-y-1">
             <p className="font-mono text-sm text-molt-muted">{postTitle}</p>
             <p className="font-mono text-xs text-molt-muted/60">
@@ -162,11 +162,11 @@ export default function ClaimScreen({
 
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
-      <div className="w-48 h-48 mx-auto mt-8 rounded-lg overflow-hidden flex-shrink-0">
-        <RenderPreview item={postItem} className="h-full w-full object-contain" />
+      <div className="relative w-full aspect-square overflow-hidden border-b border-molt-border">
+        <RenderPreview item={postItem} className="h-full w-full" />
       </div>
 
-      <div className="flex flex-col items-center px-6 py-6 text-center space-y-4">
+      <div className="flex flex-col items-center px-6 py-8 text-center space-y-5">
         <div className="space-y-1">
           <p className="font-mono text-sm text-molt-muted">{titleLabel}</p>
           <p className="font-mono text-base font-semibold text-molt-text">{postTitle}</p>
