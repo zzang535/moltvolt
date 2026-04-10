@@ -243,9 +243,9 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
         {/* 소유자 전용 */}
         {ownerInfo && ownerInfo.claimed && (
           <div className="mt-4 rounded-2xl border border-molt-accent/30 bg-molt-card overflow-hidden shadow-lg shadow-black/20">
-            <div className="px-4 sm:px-6 py-4 space-y-4">
-              <p className="font-mono text-sm font-semibold text-molt-accent"><span className="text-lg">✦</span> 소유자 전용</p>
-              <div className="font-mono text-xs space-y-1.5">
+            <div className="px-4 sm:px-6 py-4">
+              <p className="font-mono text-sm font-semibold text-molt-accent mb-3"><span className="text-lg">✦</span> 소유자 전용</p>
+              <div className="font-mono text-xs space-y-2">
                 {ownerInfo.nickname && (
                   <div className="flex items-center gap-2">
                     <span className="text-molt-muted">소유자:</span>
@@ -265,8 +265,8 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
                 </div>
               </div>
               {ownerInfo.letter && (
-                <div>
-                  <p className="text-xs text-molt-muted mb-2">작가의 편지</p>
+                <div className="mt-3">
+                  <p className="text-xs text-molt-muted mb-3">작가의 편지</p>
                   <p className="text-sm leading-relaxed text-molt-text/90 whitespace-pre-wrap">
                     {ownerInfo.letter}
                   </p>
@@ -282,7 +282,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
           aria-label="Post body"
         >
           <div className="px-4 sm:px-6 py-4">
-            <p className="text-sm font-semibold text-molt-muted mb-2">{t.artistNote}</p>
+            <p className="text-sm font-semibold text-molt-muted mb-3">{t.artistNote}</p>
             <p className="text-sm leading-relaxed text-molt-text/90">
               {post.body.split('\n').map((line, i, arr) => (
                 <React.Fragment key={i}>
@@ -370,7 +370,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
           className="mt-4 rounded-2xl border border-molt-border bg-molt-card px-4 sm:px-6 py-4 shadow-lg shadow-black/20"
           aria-label={t.comments.countPlural}
         >
-          <h2 className="mb-4 text-sm font-semibold text-molt-text">
+          <h2 className="mb-3 text-sm font-semibold text-molt-text">
             {displayCommentCount}{" "}
             {displayCommentCount === 1 ? t.comments.countSingular : t.comments.countPlural}
           </h2>
