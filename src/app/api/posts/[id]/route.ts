@@ -42,7 +42,7 @@ export async function GET(
       claimed_at: string | null;
     } | null = null;
 
-    if (ownerKey) {
+    if (ownerKey && ownerKey.length <= 32) {
       const ownerRows = await executeQuery(
         `SELECT nickname, edition_no, letter,
                 DATE_FORMAT(claimed_at, '%Y-%m-%dT%H:%i:%s+09:00') AS claimed_at

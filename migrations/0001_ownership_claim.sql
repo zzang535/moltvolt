@@ -2,7 +2,8 @@
 -- 2026-04-10
 
 -- 1. posts 테이블에 edition_total 컬럼 추가
-ALTER TABLE posts ADD COLUMN edition_total SMALLINT UNSIGNED NULL;
+ALTER TABLE posts ADD COLUMN edition_total SMALLINT UNSIGNED NULL
+  COMMENT '한번 설정 후 변경 금지 — owner_key 발급 후 수정 시 에디션 표시 불일치';
 
 -- 2. owner_keys 테이블 신규 생성
 CREATE TABLE owner_keys (

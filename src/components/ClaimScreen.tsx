@@ -3,15 +3,7 @@
 import React, { useState } from "react";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import type { PostListItem } from "@/types/post";
-
-interface OwnerInfo {
-  nickname: string | null;
-  edition_no: number;
-  edition_total: number | null;
-  letter: string | null;
-  claimed: boolean;
-  claimed_at: string | null;
-}
+import type { OwnerInfo } from "@/lib/owner-keys";
 
 interface ClaimScreenProps {
   postId: string;

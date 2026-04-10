@@ -11,15 +11,9 @@ import { useLanguage } from "@/context/LanguageContext";
 import { usePostMetricsStore } from "@/store/postMetricsStore";
 import type { Comment } from "@/components/CommentItem";
 import type { PostListItem } from "@/types/post";
+import type { OwnerInfo } from "@/lib/owner-keys";
 
-export interface OwnerInfo {
-  nickname: string | null;
-  edition_no: number;
-  edition_total: number | null;
-  letter: string | null;
-  claimed: boolean;
-  claimed_at: string | null;
-}
+export type { OwnerInfo };
 
 interface PostDetailProps {
   showBackButton?: boolean;
