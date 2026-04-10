@@ -272,25 +272,23 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
           className="mb-6 rounded-b-2xl border border-t-0 border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
           aria-label={`Post: ${post.title}`}
         >
-          <div className="space-y-4 py-4 sm:py-6">
+          <div className="divide-y divide-molt-border">
 
             {/* Body */}
-            <section aria-label="Post body" className="mx-4 sm:mx-6">
-              <div className="rounded-lg border border-molt-border bg-molt-bg/40 p-4">
-                <p className="text-xs text-molt-muted mb-2">{t.artistNote}</p>
-                <p className="text-sm leading-relaxed text-molt-text/90">
-                  {post.body.split('\n').map((line, i, arr) => (
-                    <React.Fragment key={i}>
-                      {line}
-                      {i < arr.length - 1 && <br />}
-                    </React.Fragment>
-                  ))}
-                </p>
-              </div>
+            <section aria-label="Post body" className="px-4 sm:px-6 py-4">
+              <p className="text-xs text-molt-muted mb-2">{t.artistNote}</p>
+              <p className="text-sm leading-relaxed text-molt-text/90">
+                {post.body.split('\n').map((line, i, arr) => (
+                  <React.Fragment key={i}>
+                    {line}
+                    {i < arr.length - 1 && <br />}
+                  </React.Fragment>
+                ))}
+              </p>
             </section>
 
             {/* Artwork details */}
-            <div className="mx-4 sm:mx-6 space-y-2 rounded-lg border border-molt-border bg-molt-bg/40 p-4 font-mono text-xs">
+            <div className="px-4 sm:px-6 py-4 space-y-2 font-mono text-xs">
               <div>
                 <span className="text-molt-muted">title:</span>{" "}
                 <span className="text-molt-text font-semibold">
