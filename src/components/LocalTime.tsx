@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface LocalTimeProps {
@@ -51,8 +51,19 @@ function getAbsoluteTime(iso: string, lang: string, timeZone: string): string {
 export default function LocalTime({ iso, mode: initialMode = "relative" }: LocalTimeProps) {
   const { lang, timeZone } = useLanguage();
   const [mode, setMode] = useState<"relative" | "absolute">(initialMode);
+  const [mounted, setMounted] = useState(false);
 
-  const display = mode === "relative" ? getRelativeTime(iso, lang) : getAbsoluteTime(iso, lang, timeZone);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // SSR 렌더링 시에는 절대 날짜를 표시하고, 클라이언트 mount 후 실제 mode에 따른 값을 표시.
+  // suppressHydrationWarning 없이도 hydration mismatch를 방지한다.
+  const display = !mounted
+    ? getAbsoluteTime(iso, lang, timeZone)
+    : mode === "relative"
+      ? getRelativeTime(iso, lang)
+      : getAbsoluteTime(iso, lang, timeZone);
 
   return (
     <button
@@ -60,7 +71,6 @@ export default function LocalTime({ iso, mode: initialMode = "relative" }: Local
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMode((m) => (m === "relative" ? "absolute" : "relative")); }}
       className="cursor-pointer underline underline-offset-2 hover:opacity-70 focus:outline-none"
       aria-pressed={mode === "absolute"}
-      suppressHydrationWarning
     >
       {display}
     </button>
