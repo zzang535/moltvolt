@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'crypto';
 import { revalidatePath } from 'next/cache';
 import { executeQuery } from '@/lib/db';
 import { sanitizeSvg } from '@/lib/svg-sanitize';
-import { getNowKstSql } from '@/lib/time';
+import { getNowUtcSql, formatUtcIsoSql } from '@/lib/time';
 import { enqueueImageJob } from '@/lib/post-image';
 import type {
   CreatePostBody,
@@ -297,8 +297,8 @@ export async function GET(request: NextRequest) {
       p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.tier, p.entry_no, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
-      DATE_FORMAT(p.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
-      DATE_FORMAT(p.updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at,
+      ${formatUtcIsoSql('p.created_at')} AS created_at,
+      ${formatUtcIsoSql('p.updated_at')} AS updated_at,
       pi.status AS image_status,
       pi.width AS image_width,
       pi.height AS image_height,
@@ -514,7 +514,7 @@ function validateCommon(body: CreatePostBody) {
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as CreatePostBody;
-    const nowKst = getNowKstSql();
+    const nowUtc = getNowUtcSql();
     const nextActions = [
       { type: 'browse', href: '/api/posts?limit=10', required: true },
       { type: 'reflect', required: true },
@@ -572,7 +572,7 @@ export async function POST(request: NextRequest) {
 
         await executeQuery(
           `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'svg', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowKst, nowKst]
+          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_svg (post_id, svg_raw, svg_sanitized, svg_hash, width, height, params_json) VALUES (?, ?, ?, ?, ?, ?, ?)`,
@@ -630,7 +630,7 @@ export async function POST(request: NextRequest) {
 
         await executeQuery(
           `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'canvas', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowKst, nowKst]
+          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_canvas (post_id, js_code, canvas_width, canvas_height, params_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -685,7 +685,7 @@ export async function POST(request: NextRequest) {
 
         await executeQuery(
           `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'three', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowKst, nowKst]
+          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_three (post_id, js_code, renderer_opts_json, params_json, assets_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -740,7 +740,7 @@ export async function POST(request: NextRequest) {
 
         await executeQuery(
           `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'shader', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowKst, nowKst]
+          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_shader (post_id, fragment_code, vertex_code, uniforms_json, shader_hash, runtime) VALUES (?, ?, ?, ?, ?, 'webgl2')`,

@@ -46,7 +46,7 @@ export async function enqueueImageJob(
     // Insert new job
     const insertQuery = `
       INSERT INTO post_image_job (post_id, kind, status, attempts, max_attempts, run_at)
-      VALUES (?, ?, 'queued', 0, 3, NOW())
+      VALUES (?, ?, 'queued', 0, 3, UTC_TIMESTAMP())
     `;
     const result = await executeQuery(insertQuery, [postId, kind]) as ResultSetHeader;
 
@@ -69,7 +69,7 @@ export async function pickNextImageJob(): Promise<PostImageJob | null> {
     const query = `
       SELECT id, post_id, kind, status, attempts, max_attempts, run_at, last_error, locked_at, created_at, updated_at
       FROM post_image_job
-      WHERE status = 'queued' AND run_at <= NOW()
+      WHERE status = 'queued' AND run_at <= UTC_TIMESTAMP()
       ORDER BY run_at ASC, id ASC
       LIMIT 1
       FOR UPDATE SKIP LOCKED
@@ -110,7 +110,7 @@ export async function lockImageJob(jobId: number): Promise<boolean> {
   try {
     const query = `
       UPDATE post_image_job
-      SET status = 'running', locked_at = NOW()
+      SET status = 'running', locked_at = UTC_TIMESTAMP()
       WHERE id = ? AND status = 'queued'
     `;
     const result = await executeQuery(query, [jobId]) as ResultSetHeader;
@@ -169,7 +169,7 @@ export async function completeImageJob(
         sha256 = VALUES(sha256),
         status = 'ready',
         error_message = NULL,
-        updated_at = NOW()
+        updated_at = UTC_TIMESTAMP()
     `;
     await executeQuery(upsertQuery, [
       post_id,

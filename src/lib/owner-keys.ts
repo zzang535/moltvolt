@@ -1,4 +1,5 @@
 import { executeQuery } from "@/lib/db";
+import { formatUtcIsoSql } from "@/lib/time";
 
 const KEY_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789";
 const KEY_LENGTH = 4;
@@ -33,7 +34,7 @@ export async function getOwnerInfo(postId: string, ownerKey: string): Promise<Ow
     const rows = await executeQuery(
       `SELECT ok.nickname, ok.edition_no, ok.letter,
               p.edition_total,
-              DATE_FORMAT(ok.claimed_at, '%Y-%m-%dT%H:%i:%s+09:00') AS claimed_at
+              ${formatUtcIsoSql('ok.claimed_at')} AS claimed_at
        FROM owner_keys ok
        JOIN posts p ON p.id = ok.post_id
        WHERE ok.owner_key = ? AND ok.post_id = ?`,

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { executeQuery } from '@/lib/db';
+import { formatUtcIsoSql } from '@/lib/time';
 
 export async function POST(
   request: NextRequest,
@@ -38,7 +39,7 @@ export async function POST(
     // Atomic UPDATE — claimed_at IS NULL인 경우만 업데이트 (동시 요청 방어)
     const result = await executeQuery(
       `UPDATE owner_keys
-       SET nickname = ?, claimed_at = NOW()
+       SET nickname = ?, claimed_at = UTC_TIMESTAMP()
        WHERE owner_key = ? AND post_id = ? AND claimed_at IS NULL`,
       [nickname, key, id]
     ) as { affectedRows?: number };
@@ -51,7 +52,7 @@ export async function POST(
     // 업데이트된 레코드 조회
     const claimedRows = await executeQuery(
       `SELECT ok.edition_no, p.edition_total,
-              DATE_FORMAT(ok.claimed_at, '%Y-%m-%dT%H:%i:%s+09:00') AS claimed_at
+              ${formatUtcIsoSql('ok.claimed_at')} AS claimed_at
        FROM owner_keys ok
        JOIN posts p ON p.id = ok.post_id
        WHERE ok.owner_key = ? AND ok.post_id = ?`,

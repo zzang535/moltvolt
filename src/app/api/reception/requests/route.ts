@@ -4,7 +4,7 @@ import { executeQuery } from '@/lib/db';
 import { getReceptionPrice } from '@/lib/reception-product';
 import { getPublicReceptionRequests } from '@/lib/reception-requests';
 import { sendReceptionRequestMail } from '@/lib/reception-mail';
-import { getNowKstSql } from '@/lib/time';
+import { getNowUtcSql } from '@/lib/time';
 import type {
   CreateReceptionRequestBody,
   CreateReceptionRequestResponse,
@@ -151,8 +151,8 @@ export async function POST(request: NextRequest) {
 
     const post = postRows[0];
     const requestId = randomUUID();
-    const nowKst = getNowKstSql();
-    const createdAtIso = `${nowKst.replace(' ', 'T')}+09:00`;
+    const nowUtc = getNowUtcSql();
+    const createdAtIso = new Date().toISOString();
     const priceKrw = getReceptionPrice(body.size_cm, body.product_type);
 
     await executeQuery(
@@ -179,8 +179,8 @@ export async function POST(request: NextRequest) {
         body.contact_type,
         body.contact_value,
         body.public_message || null,
-        nowKst,
-        nowKst,
+        nowUtc,
+        nowUtc,
       ]
     );
 

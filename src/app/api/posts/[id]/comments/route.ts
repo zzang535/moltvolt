@@ -7,7 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createConnection } from 'mysql2/promise';
 import { randomUUID } from 'crypto';
-import { getNowKstSql } from '@/lib/time';
+import { getNowUtcSql, formatUtcIsoSql } from '@/lib/time';
 import type { CommentListResponse, CreateCommentResponse, AuthorBadge } from '@/types/comment';
 
 const DB_CONFIG = {
@@ -16,6 +16,7 @@ const DB_CONFIG = {
   user: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_DATABASE,
+  timezone: 'Z',
 };
 
 /**
@@ -85,7 +86,9 @@ export async function GET(
 
     // 댓글 조회 (limit + 1 for next cursor)
     const [rows] = await conn.execute<any[]>(
-      `SELECT id, author, author_badge, body, created_at
+      `SELECT id, author, author_badge, body,
+              ${formatUtcIsoSql('created_at')} AS created_at,
+              UNIX_TIMESTAMP(created_at) * 1000 AS created_at_ms
        FROM post_comments
        WHERE ${whereClause}
        ORDER BY created_at DESC, id DESC
@@ -105,11 +108,11 @@ export async function GET(
           badge: row.author_badge || null,
         },
         body: row.body,
-        createdAt: new Date(row.created_at).toISOString(),
+        createdAt: row.created_at,
       })),
       nextCursor: hasMore && items.length > 0
         ? encodeCursor(
-            new Date(items[items.length - 1].created_at).getTime(),
+            items[items.length - 1].created_at_ms,
             items[items.length - 1].id
           )
         : null,
@@ -196,12 +199,12 @@ export async function POST(
 
     // 댓글 생성
     const commentId = randomUUID();
-    const nowKst = getNowKstSql();
+    const nowUtc = getNowUtcSql();
 
     await conn.execute(
       `INSERT INTO post_comments (id, post_id, author, author_badge, body, status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?, 'published', ?, ?)`,
-      [commentId, postId, author, badge, commentBody, nowKst, nowKst]
+      [commentId, postId, author, badge, commentBody, nowUtc, nowUtc]
     );
 
     // comment_count 재계산 및 업데이트
@@ -217,8 +220,8 @@ export async function POST(
       [newCommentCount, postId]
     );
 
-    // 생성된 댓글 반환 (KST ISO 포맷)
-    const createdAtIso = nowKst.replace(' ', 'T') + '+09:00';
+    // 생성된 댓글 반환 (UTC ISO 포맷)
+    const createdAtIso = new Date().toISOString();
 
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin;
     const postUrl = `${baseUrl.replace(/\/$/, '')}/posts/${postId}`;

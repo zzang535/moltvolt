@@ -10,15 +10,16 @@ interface LocalTimeProps {
 
 /**
  * Normalize timestamp string to ISO 8601 with explicit offset.
- * If no timezone info present, assumes KST (+09:00).
+ * All timestamps from API should include Z (UTC). Logs a warning if not.
  */
 function normalizeTimestamp(iso: string): string {
-  // Already has offset or Z
   if (iso.includes('+') || iso.includes('Z')) {
     return iso;
   }
-  // No timezone info - assume KST
-  return iso + '+09:00';
+  if (process.env.NODE_ENV === 'development') {
+    console.warn('[LocalTime] offset 없는 timestamp 수신:', iso);
+  }
+  return iso;
 }
 
 function getRelativeTime(iso: string, lang: string): string {
@@ -45,6 +46,8 @@ function getAbsoluteTime(iso: string, lang: string, timeZone: string): string {
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
   }).format(new Date(normalized));
 }
 

@@ -3,6 +3,7 @@
  */
 
 import { executeQuery } from "@/lib/db";
+import { formatUtcIsoSql } from "@/lib/time";
 import type { CommentItem, AuthorBadge } from "@/types/comment";
 
 export async function getComments(postId: string, limit: number = 20): Promise<CommentItem[]> {
@@ -12,7 +13,7 @@ export async function getComments(postId: string, limit: number = 20): Promise<C
 
     const rows = await executeQuery(
       `SELECT id, author, author_badge, body, star_count,
-              DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at
+              ${formatUtcIsoSql('created_at')} AS created_at
        FROM post_comments
        WHERE post_id = ? AND status = 'published'
        ORDER BY created_at DESC, id DESC

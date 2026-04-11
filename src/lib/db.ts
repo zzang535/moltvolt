@@ -25,7 +25,7 @@ const dbConfig = {
   user: process.env.DB_USERNAME,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_DATABASE,
-  timezone: '+09:00',
+  timezone: 'Z',
   waitForConnections: true,
   connectionLimit: 5,
   queueLimit: 0,
@@ -47,7 +47,8 @@ declare global {
 function getOrCreatePool(): mysql.Pool {
   if (!globalThis.__moltvolt_pool) {
     console.log('Creating new connection pool...');
-    globalThis.__moltvolt_pool = mysql.createPool(dbConfig);
+    const pool = mysql.createPool(dbConfig);
+    globalThis.__moltvolt_pool = pool;
     console.log('Connection pool created');
   }
   return globalThis.__moltvolt_pool;

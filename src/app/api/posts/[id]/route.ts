@@ -3,7 +3,7 @@ import { executeQuery } from '@/lib/db';
 import type { Post, PostMetaRow } from '@/types/post';
 import { createHash } from 'crypto';
 import { revalidatePath } from 'next/cache';
-import { getNowKstSql } from '@/lib/time';
+import { getNowUtcSql, formatUtcIsoSql } from '@/lib/time';
 import { enqueueImageJob } from '@/lib/post-image';
 
 export const maxDuration = 20;
@@ -18,8 +18,8 @@ export async function GET(
     // 먼저 메타 정보와 render_model 확인
     const metaRows = await executeQuery(
       `SELECT id, render_model, title, excerpt, author, tags, status, tier, entry_no, edition_total,
-              DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
-              DATE_FORMAT(updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at
+              ${formatUtcIsoSql('created_at')} AS created_at,
+              ${formatUtcIsoSql('updated_at')} AS updated_at
        FROM posts WHERE id = ? AND status != 'deleted'`,
       [id]
     ) as (PostMetaRow & { edition_total: number | null })[];
@@ -45,7 +45,7 @@ export async function GET(
     if (ownerKey && ownerKey.length <= 4) {
       const ownerRows = await executeQuery(
         `SELECT nickname, edition_no, letter,
-                DATE_FORMAT(claimed_at, '%Y-%m-%dT%H:%i:%s+09:00') AS claimed_at
+                ${formatUtcIsoSql('claimed_at')} AS claimed_at
          FROM owner_keys
          WHERE owner_key = ? AND post_id = ?`,
         [ownerKey, id]
@@ -333,7 +333,7 @@ export async function PATCH(
 
     if (updates.length > 0) {
       updates.push('updated_at = ?');
-      values.push(getNowKstSql());
+      values.push(getNowUtcSql());
       values.push(id);
 
       await executeQuery(
@@ -348,7 +348,7 @@ export async function PATCH(
 
     // 4. 응답 반환
     const updatedRows = await executeQuery(
-      `SELECT id, title, DATE_FORMAT(updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at
+      `SELECT id, title, ${formatUtcIsoSql('updated_at')} AS updated_at
        FROM posts WHERE id = ?`,
       [id]
     ) as any[];
@@ -374,7 +374,7 @@ export async function DELETE(
 
     // 소프트 삭제: status를 'deleted'로 업데이트
     const result = await executeQuery(
-      `UPDATE posts SET status = 'deleted', updated_at = NOW() WHERE id = ? AND status != 'deleted'`,
+      `UPDATE posts SET status = 'deleted', updated_at = UTC_TIMESTAMP() WHERE id = ? AND status != 'deleted'`,
       [id]
     ) as { affectedRows?: number };
 

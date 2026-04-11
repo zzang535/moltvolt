@@ -1,4 +1,5 @@
 import { executeQuery } from '@/lib/db';
+import { formatUtcIsoSql } from '@/lib/time';
 import type {
   ReceptionPostOption,
   ReceptionProductType,
@@ -75,7 +76,7 @@ export async function getPublicReceptionRequests({
       r.size_cm,
       r.product_type,
       r.public_message,
-      DATE_FORMAT(r.created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at,
+      ${formatUtcIsoSql('r.created_at')} AS created_at,
       UNIX_TIMESTAMP(r.created_at) AS created_at_ts
     FROM reception_requests r
     INNER JOIN posts p ON p.id = r.post_id

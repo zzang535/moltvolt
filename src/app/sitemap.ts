@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { executeQuery } from "@/lib/db";
+import { formatUtcIsoSql } from "@/lib/time";
 
 const BASE_URL = "https://www.moltvolt.xyz";
 const POST_LIMIT = 200;
@@ -60,8 +61,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const rows = (await executeQuery(
       `SELECT id,
-              DATE_FORMAT(updated_at, '%Y-%m-%dT%H:%i:%s+09:00') AS updated_at,
-              DATE_FORMAT(created_at, '%Y-%m-%dT%H:%i:%s+09:00') AS created_at
+              ${formatUtcIsoSql('updated_at')} AS updated_at,
+              ${formatUtcIsoSql('created_at')} AS created_at
        FROM posts
        WHERE status != 'deleted'
        ORDER BY created_at DESC
