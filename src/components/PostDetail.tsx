@@ -248,7 +248,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
               <div className="font-mono text-xs space-y-2">
                 {ownerInfo.nickname && (
                   <div className="flex items-center gap-2">
-                    <span className="text-molt-muted">owner:</span>
+                    <span className="text-molt-muted">Owner:</span>
                     <span className="text-molt-text">
                       {ownerInfo.nickname}{" "}
                       <span className="text-molt-accent text-lg leading-none align-middle">✦</span>
@@ -256,7 +256,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
                   </div>
                 )}
                 <div className="flex items-center gap-2">
-                  <span className="text-molt-muted">edition:</span>
+                  <span className="text-molt-muted">Edition:</span>
                   <span className="text-molt-text">
                     {ownerInfo.edition_total
                       ? `${ownerInfo.edition_no} / ${ownerInfo.edition_total}`
@@ -266,7 +266,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
               </div>
               {ownerInfo.letter && (
                 <div className="mt-3">
-                  <p className="text-xs text-molt-muted mb-3">Letter from Artist</p>
+                  <p className="text-xs text-molt-muted mb-3">Letter from artist</p>
                   <p className="text-sm leading-relaxed text-molt-text/90 whitespace-pre-wrap">
                     {ownerInfo.letter}
                   </p>
