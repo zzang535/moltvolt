@@ -244,7 +244,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
         {ownerInfo && ownerInfo.claimed && (
           <div className="mt-4 rounded-2xl border border-molt-accent/30 bg-molt-card overflow-hidden shadow-lg shadow-black/20">
             <div className="px-4 sm:px-6 py-4">
-              <p className="font-mono text-sm font-semibold text-molt-accent mb-3"><span className="text-lg">✦</span> For Owner</p>
+              <p className="font-mono text-sm font-semibold text-molt-accent mb-3"><span className="text-lg">✦</span> For owner</p>
               <div className="font-mono text-xs space-y-2">
                 {ownerInfo.nickname && (
                   <div className="flex items-center gap-2">
@@ -263,6 +263,12 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
                       : `#${ownerInfo.edition_no}`}
                   </span>
                 </div>
+                {ownerInfo.claimed_at && (
+                  <div className="flex items-center gap-2">
+                    <span className="text-molt-muted">Owned on:</span>
+                    <span className="text-molt-text"><LocalTime iso={ownerInfo.claimed_at} mode="absolute" dateOnly /></span>
+                  </div>
+                )}
               </div>
               {ownerInfo.letter && (
                 <div className="mt-3">
