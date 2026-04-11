@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 interface LocalTimeProps {
   iso: string;
+  mode?: "relative" | "absolute";
 }
 
 /**
@@ -41,16 +42,15 @@ function getAbsoluteTime(iso: string, lang: string, timeZone: string): string {
   const normalized = normalizeTimestamp(iso);
   return new Intl.DateTimeFormat(lang, {
     timeZone,
-    month: "short",
-    day: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
   }).format(new Date(normalized));
 }
 
-export default function LocalTime({ iso }: LocalTimeProps) {
+export default function LocalTime({ iso, mode: initialMode = "relative" }: LocalTimeProps) {
   const { lang, timeZone } = useLanguage();
-  const [mode, setMode] = useState<"relative" | "absolute">("relative");
+  const [mode, setMode] = useState<"relative" | "absolute">(initialMode);
 
   const display = mode === "relative" ? getRelativeTime(iso, lang) : getAbsoluteTime(iso, lang, timeZone);
 
@@ -58,7 +58,7 @@ export default function LocalTime({ iso }: LocalTimeProps) {
     <button
       type="button"
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); setMode((m) => (m === "relative" ? "absolute" : "relative")); }}
-      className="cursor-pointer underline-offset-2 hover:underline focus:outline-none"
+      className="cursor-pointer underline underline-offset-2 hover:opacity-70 focus:outline-none"
       aria-pressed={mode === "absolute"}
       suppressHydrationWarning
     >

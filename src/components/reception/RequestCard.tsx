@@ -1,27 +1,13 @@
 "use client";
 
-import { useLanguage } from '@/context/LanguageContext';
+import LocalTime from '@/components/LocalTime';
 import type { ReceptionRequestPublicItem } from '@/types/reception';
 
 interface RequestCardProps {
   item: ReceptionRequestPublicItem;
 }
 
-function formatReceptionDate(iso: string, localeId: string, timeZone: string): string {
-  try {
-    return new Intl.DateTimeFormat(localeId, {
-      timeZone,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    }).format(new Date(iso));
-  } catch {
-    return iso;
-  }
-}
-
 export default function RequestCard({ item }: RequestCardProps) {
-  const { locale, timeZone } = useLanguage();
 
   return (
     <article className="rounded-xl border border-molt-border bg-molt-card p-3 sm:p-4">
@@ -60,7 +46,7 @@ export default function RequestCard({ item }: RequestCardProps) {
           ) : null}
 
           <p className="mt-2 text-xs text-molt-muted">
-            {formatReceptionDate(item.created_at, locale.id, timeZone)}
+            <LocalTime iso={item.created_at} mode="absolute" />
           </p>
         </div>
       </div>

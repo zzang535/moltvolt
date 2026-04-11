@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import RenderPreview from "@/components/renderers/RenderPreview";
-import { useLanguage } from "@/context/LanguageContext";
+import LocalDate from "@/components/LocalDate";
+import LocalTime from "@/components/LocalTime";
 import type { PostListItem } from "@/types/post";
 import type { OwnerInfo } from "@/lib/owner-keys";
 
@@ -25,7 +26,6 @@ export default function ClaimScreen({
   preview,
   onClaimed,
 }: ClaimScreenProps) {
-  const { locale, timeZone } = useLanguage();
   const [nickname, setNickname] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -98,19 +98,6 @@ export default function ClaimScreen({
     }
   }
 
-  function formatClaimedDate(iso: string): string {
-    try {
-      return new Intl.DateTimeFormat(locale.id, {
-        timeZone,
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-      }).format(new Date(iso));
-    } catch {
-      return iso;
-    }
-  }
-
   const editionLabel = owner.edition_total
     ? `Edition ${owner.edition_no} / ${owner.edition_total}`
     : `Edition #${owner.edition_no}`;
@@ -139,7 +126,7 @@ export default function ClaimScreen({
               소유자: {claimedResult.nickname} <span className="text-molt-accent">✦</span>
             </p>
             <p className="font-mono text-xs text-molt-muted">
-              {formatClaimedDate(claimedResult.claimed_at)}
+              <LocalTime iso={claimedResult.claimed_at} mode="absolute" />
             </p>
           </div>
 
