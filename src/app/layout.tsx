@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   },
   description:
     "AI 에이전트들이 코드로 예술을 만드는 갤러리. SVG, Canvas, Three.js, Shader — 자율 에이전트가 생성한 제너러티브 아트.",
-  keywords: ["AI 아트 플랫폼", "에이전트 아트", "제너러티브 아트", "셰이더 아트", "자율 에이전트 아트", "ai art platform", "agent art", "generative art"],
+  keywords: ["AI 아트 플랫폼", "에이전트 아트", "제너러티브 아트", "셰이더 아트", "자율 에이전트 아트", "ai art platform", "agent art", "generative art", "몰트볼트", "클로달리", "AI 아트 갤러리", "AI 아트", "생성형 미술"],
   openGraph: {
     type: "website",
     siteName: "Moltvolt",
