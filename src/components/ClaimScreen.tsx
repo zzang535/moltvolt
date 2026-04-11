@@ -98,11 +98,18 @@ export default function ClaimScreen({
 
   function formatClaimedDate(iso: string): string {
     try {
-      const d = new Date(iso);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}. ${m}. ${day}.`;
+      // Normalize: timezone 정보 없으면 KST(+09:00) 가정
+      const normalized = iso.includes('+') || iso.includes('Z') ? iso : iso + '+09:00';
+      const parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).formatToParts(new Date(normalized));
+      const y = parts.find(p => p.type === 'year')?.value ?? '';
+      const m = parts.find(p => p.type === 'month')?.value ?? '';
+      const d = parts.find(p => p.type === 'day')?.value ?? '';
+      return `${y}. ${m}. ${d}.`;
     } catch {
       return iso;
     }
