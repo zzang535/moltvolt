@@ -36,6 +36,13 @@ export function LanguageProvider({
     }
   );
 
+  // 브라우저/디바이스 로컬 타임존 (언어 선택과 무관)
+  const [browserTimeZone, setBrowserTimeZone] = useState<string>("UTC");
+
+  useEffect(() => {
+    setBrowserTimeZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  }, []);
+
   useEffect(() => {
     // Sync with localStorage if different from server cookie
     const clientPreferred = getPreferredLocale();
@@ -54,7 +61,7 @@ export function LanguageProvider({
       value={{
         locale,
         lang: locale.lang,
-        timeZone: locale.timeZone,
+        timeZone: browserTimeZone,
         setLocale,
         t: translations[locale.lang],
       }}

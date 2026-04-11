@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import RenderPreview from "@/components/renderers/RenderPreview";
-import LocalDate from "@/components/LocalDate";
 import LocalTime from "@/components/LocalTime";
 import type { PostListItem } from "@/types/post";
 import type { OwnerInfo } from "@/lib/owner-keys";
