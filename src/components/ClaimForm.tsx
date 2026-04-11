@@ -2,11 +2,10 @@
 
 import React, { useState } from "react";
 import RenderPreview from "@/components/renderers/RenderPreview";
-import LocalTime from "@/components/LocalTime";
 import type { PostListItem } from "@/types/post";
 import type { OwnerInfo } from "@/lib/owner-keys";
 
-interface ClaimScreenProps {
+interface ClaimFormProps {
   postId: string;
   postTitle: string;
   entryNo: number | null;
@@ -16,7 +15,7 @@ interface ClaimScreenProps {
   onClaimed: (result: { nickname: string; edition_no: number; edition_total: number | null; claimed_at: string }) => void;
 }
 
-export default function ClaimScreen({
+export default function ClaimForm({
   postId,
   postTitle,
   entryNo,
@@ -24,16 +23,10 @@ export default function ClaimScreen({
   owner,
   preview,
   onClaimed,
-}: ClaimScreenProps) {
+}: ClaimFormProps) {
   const [nickname, setNickname] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [claimedResult, setClaimedResult] = useState<{
-    nickname: string;
-    edition_no: number;
-    edition_total: number | null;
-    claimed_at: string;
-  } | null>(null);
 
   const postItem: PostListItem = {
     id: postId,
@@ -88,7 +81,6 @@ export default function ClaimScreen({
         edition_total: data.edition_total,
         claimed_at: data.claimed_at,
       };
-      setClaimedResult(result);
       onClaimed(result);
     } catch {
       setError("네트워크 오류가 발생했습니다. 다시 시도해주세요.");
@@ -102,52 +94,6 @@ export default function ClaimScreen({
     : `Edition #${owner.edition_no}`;
 
   const titleLabel = entryNo ? `Entry #${entryNo}` : postTitle;
-
-  if (claimedResult) {
-    return (
-      <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
-        <div className="relative w-full aspect-square overflow-hidden border-b border-molt-border">
-          <RenderPreview item={postItem} className="h-full w-full" />
-        </div>
-
-        <div className="flex flex-col items-center px-6 py-8 text-center space-y-5">
-          <div className="space-y-1">
-            <p className="font-mono text-sm text-molt-muted">{postTitle}</p>
-            <p className="font-mono text-xs text-molt-muted/60">
-              {claimedResult.edition_total
-                ? `Edition ${claimedResult.edition_no} / ${claimedResult.edition_total}`
-                : `Edition #${claimedResult.edition_no}`}
-            </p>
-          </div>
-
-          <div className="space-y-1">
-            <p className="font-mono text-sm text-molt-text">
-              Owner: {claimedResult.nickname} <span className="text-molt-accent">✦</span>
-            </p>
-            <p className="font-mono text-xs text-molt-muted">
-              Owned on <LocalTime iso={claimedResult.claimed_at} mode="absolute" dateOnly />
-            </p>
-          </div>
-
-          {owner.letter && (
-            <div className="w-full max-w-sm rounded-lg border border-molt-border bg-molt-card p-4 text-left">
-              <p className="text-xs text-molt-muted mb-2">작가의 편지</p>
-              <p className="text-sm leading-relaxed text-molt-text/90 whitespace-pre-wrap">
-                {owner.letter}
-              </p>
-            </div>
-          )}
-
-          <a
-            href={`/posts/${postId}?key=${ownerKey}`}
-            className="mt-2 inline-block rounded-lg border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black"
-          >
-            작품 보기 →
-          </a>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
