@@ -46,7 +46,7 @@ export default function RequestCard({ item }: RequestCardProps) {
           ) : null}
 
           <p className="mt-2 text-xs text-molt-muted">
-            <LocalTime iso={item.created_at} mode="absolute" />
+            <LocalTime iso={item.created_at} mode="absolute" dateOnly />
           </p>
         </div>
       </div>
