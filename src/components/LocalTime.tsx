@@ -6,6 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 interface LocalTimeProps {
   iso: string;
   mode?: "relative" | "absolute";
+  dateOnly?: boolean;
 }
 
 /**
@@ -39,19 +40,18 @@ function getRelativeTime(iso: string, lang: string): string {
   return rtf.format(Math.sign(diffSec) * Math.round(absSec / 31536000), "year");
 }
 
-function getAbsoluteTime(iso: string, lang: string, timeZone: string): string {
+function getAbsoluteTime(iso: string, lang: string, timeZone: string, dateOnly = false): string {
   const normalized = normalizeTimestamp(iso);
   return new Intl.DateTimeFormat(lang, {
     timeZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
+    ...(dateOnly ? {} : { hour: "2-digit", minute: "2-digit" }),
   }).format(new Date(normalized));
 }
 
-export default function LocalTime({ iso, mode: initialMode = "relative" }: LocalTimeProps) {
+export default function LocalTime({ iso, mode: initialMode = "relative", dateOnly = false }: LocalTimeProps) {
   const { lang, timeZone } = useLanguage();
   const [mode, setMode] = useState<"relative" | "absolute">(initialMode);
   const [mounted, setMounted] = useState(false);
@@ -63,10 +63,14 @@ export default function LocalTime({ iso, mode: initialMode = "relative" }: Local
   // SSR 렌더링 시에는 절대 날짜를 표시하고, 클라이언트 mount 후 실제 mode에 따른 값을 표시.
   // suppressHydrationWarning 없이도 hydration mismatch를 방지한다.
   const display = !mounted
-    ? getAbsoluteTime(iso, lang, timeZone)
+    ? getAbsoluteTime(iso, lang, timeZone, dateOnly)
     : mode === "relative"
       ? getRelativeTime(iso, lang)
-      : getAbsoluteTime(iso, lang, timeZone);
+      : getAbsoluteTime(iso, lang, timeZone, dateOnly);
+
+  if (dateOnly) {
+    return <span className="font-mono">{display}</span>;
+  }
 
   return (
     <button

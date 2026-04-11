@@ -125,7 +125,7 @@ export default function ClaimScreen({
               소유자: {claimedResult.nickname} <span className="text-molt-accent">✦</span>
             </p>
             <p className="font-mono text-xs text-molt-muted">
-              <LocalTime iso={claimedResult.claimed_at} mode="absolute" />
+              <LocalTime iso={claimedResult.claimed_at} mode="absolute" dateOnly />
             </p>
           </div>
 
