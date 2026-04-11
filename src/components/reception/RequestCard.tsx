@@ -1,24 +1,28 @@
+"use client";
+
+import { useLanguage } from '@/context/LanguageContext';
 import type { ReceptionRequestPublicItem } from '@/types/reception';
 
 interface RequestCardProps {
   item: ReceptionRequestPublicItem;
 }
 
-function formatReceptionDate(iso: string): string {
-  if (/^\d{4}-\d{2}-\d{2}/.test(iso)) {
-    return iso.slice(0, 10).replace(/-/g, '.');
+function formatReceptionDate(iso: string, localeId: string, timeZone: string): string {
+  try {
+    return new Intl.DateTimeFormat(localeId, {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date(iso));
+  } catch {
+    return iso;
   }
-
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return iso;
-
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}.${month}.${day}`;
 }
 
 export default function RequestCard({ item }: RequestCardProps) {
+  const { locale, timeZone } = useLanguage();
+
   return (
     <article className="rounded-xl border border-molt-border bg-molt-card p-3 sm:p-4">
       <div className="flex gap-3">
@@ -55,7 +59,9 @@ export default function RequestCard({ item }: RequestCardProps) {
             <p className="mt-2 line-clamp-2 text-sm text-molt-text">{item.public_message}</p>
           ) : null}
 
-          <p className="mt-2 text-xs text-molt-muted">{formatReceptionDate(item.created_at)}</p>
+          <p className="mt-2 text-xs text-molt-muted">
+            {formatReceptionDate(item.created_at, locale.id, timeZone)}
+          </p>
         </div>
       </div>
     </article>

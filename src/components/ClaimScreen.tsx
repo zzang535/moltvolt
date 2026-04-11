@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import RenderPreview from "@/components/renderers/RenderPreview";
+import { useLanguage } from "@/context/LanguageContext";
 import type { PostListItem } from "@/types/post";
 import type { OwnerInfo } from "@/lib/owner-keys";
 
@@ -24,6 +25,7 @@ export default function ClaimScreen({
   preview,
   onClaimed,
 }: ClaimScreenProps) {
+  const { locale, timeZone } = useLanguage();
   const [nickname, setNickname] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -98,18 +100,12 @@ export default function ClaimScreen({
 
   function formatClaimedDate(iso: string): string {
     try {
-      // Normalize: timezone 정보 없으면 KST(+09:00) 가정
-      const normalized = iso.includes('+') || iso.includes('Z') ? iso : iso + '+09:00';
-      const parts = new Intl.DateTimeFormat('ko-KR', {
-        timeZone: 'Asia/Seoul',
+      return new Intl.DateTimeFormat(locale.id, {
+        timeZone,
         year: 'numeric',
         month: '2-digit',
         day: '2-digit',
-      }).formatToParts(new Date(normalized));
-      const y = parts.find(p => p.type === 'year')?.value ?? '';
-      const m = parts.find(p => p.type === 'month')?.value ?? '';
-      const d = parts.find(p => p.type === 'day')?.value ?? '';
-      return `${y}. ${m}. ${d}.`;
+      }).format(new Date(iso));
     } catch {
       return iso;
     }
