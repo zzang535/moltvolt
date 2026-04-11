@@ -47,14 +47,11 @@ function getAbsoluteTime(iso: string, lang: string, timeZone: string, dateOnly =
     const fmt = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
     return fmt.format(d).replace(/-/g, ".");
   }
-  return new Intl.DateTimeFormat(lang, {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(d);
+  const datePart = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" })
+    .format(d).replace(/-/g, ".");
+  const timePart = new Intl.DateTimeFormat("en-US", { timeZone, hour: "2-digit", minute: "2-digit", hour12: true })
+    .format(d);
+  return `${datePart} ${timePart}`;
 }
 
 export default function LocalTime({ iso, mode: initialMode = "relative", dateOnly = false }: LocalTimeProps) {
