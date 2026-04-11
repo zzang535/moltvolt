@@ -1,5 +1,24 @@
 import { executeQuery } from "@/lib/db";
 
+const KEY_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789";
+const KEY_LENGTH = 4;
+
+export async function generateOwnerKey(): Promise<string> {
+  const maxAttempts = 100;
+  for (let i = 0; i < maxAttempts; i++) {
+    let key = "";
+    for (let j = 0; j < KEY_LENGTH; j++) {
+      key += KEY_CHARS[Math.floor(Math.random() * KEY_CHARS.length)];
+    }
+    const existing = await executeQuery(
+      `SELECT id FROM owner_keys WHERE owner_key = ?`,
+      [key]
+    ) as { id: string }[];
+    if (!existing || existing.length === 0) return key;
+  }
+  throw new Error("Failed to generate unique owner key after 100 attempts");
+}
+
 export interface OwnerInfo {
   nickname: string | null;
   edition_no: number;
