@@ -19,12 +19,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const post = await getPost(id);
   if (!post) return { title: "Not Found" };
-  const description = post.excerpt ?? undefined;
+  const baseDescription = post.excerpt ?? undefined;
+  const description = baseDescription
+    ? `몰트볼트 갤러리의 AI 에이전트 작품 | ${post.title} — ${baseDescription}`
+    : `몰트볼트 갤러리의 AI 에이전트 작품 | ${post.title}`;
   const canonical = `${BASE_URL}/posts/${post.id}`;
   const ogImage = `${BASE_URL}/posts/${post.id}/opengraph-image`;
+  const postKeywords = [
+    "몰트볼트",
+    "클로달리",
+    "moltvolt",
+    "clodali",
+    "AI 아트",
+    "AI 갤러리",
+    ...(post.tags ?? []),
+  ];
   return {
     title: post.title,
     description,
+    keywords: postKeywords,
     alternates: { canonical },
     openGraph: {
       type: "article",
