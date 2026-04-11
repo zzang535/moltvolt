@@ -267,7 +267,7 @@ export default function RequestFormSheet({
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-4 left-4 right-4 z-40 rounded-full border border-molt-accent bg-molt-accent px-5 py-3 text-sm font-bold text-black shadow-lg transition-transform hover:scale-[1.01] md:hidden"
+        className="fixed bottom-4 left-4 right-4 z-40 rounded-lg border border-molt-accent bg-molt-accent px-5 py-3 text-sm font-bold text-black shadow-lg transition-transform hover:scale-[1.01] md:hidden"
       >
         {t.reception.requestButton}
       </button>

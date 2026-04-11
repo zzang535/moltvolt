@@ -37,7 +37,7 @@ export default function ReceptionPageClient({
         <button
           type="button"
           onClick={() => openSheetRef.current?.()}
-          className="mt-5 hidden rounded-full border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black transition-transform hover:scale-[1.02] md:inline-flex"
+          className="mt-5 hidden rounded-lg border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black transition-transform hover:scale-[1.02] md:inline-flex"
         >
           {t.reception.requestButton}
         </button>
