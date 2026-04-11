@@ -42,13 +42,19 @@ function getRelativeTime(iso: string, lang: string): string {
 
 function getAbsoluteTime(iso: string, lang: string, timeZone: string, dateOnly = false): string {
   const normalized = normalizeTimestamp(iso);
+  const d = new Date(normalized);
+  if (dateOnly) {
+    const fmt = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" });
+    return fmt.format(d).replace(/-/g, ".");
+  }
   return new Intl.DateTimeFormat(lang, {
     timeZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-    ...(dateOnly ? {} : { hour: "2-digit", minute: "2-digit" }),
-  }).format(new Date(normalized));
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(d);
 }
 
 export default function LocalTime({ iso, mode: initialMode = "relative", dateOnly = false }: LocalTimeProps) {
