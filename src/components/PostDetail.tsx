@@ -446,7 +446,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
       {isEntry ? (
         <Link
           href={receptionHref}
-          className="fixed bottom-5 right-4 z-30 rounded-full border border-molt-accent bg-molt-accent px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-molt-accent/25 transition-transform hover:scale-105 md:bottom-7 md:right-8"
+          className="fixed bottom-5 right-4 z-30 rounded-lg border border-molt-accent bg-molt-accent px-5 py-2.5 text-sm font-bold text-black shadow-lg shadow-molt-accent/25 transition-transform hover:scale-105 md:bottom-7 md:right-8"
         >
           {t.reception.detailFloatingCta}
         </Link>
