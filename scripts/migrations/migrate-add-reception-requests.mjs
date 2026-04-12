@@ -29,7 +29,7 @@ async function main() {
           id CHAR(36) PRIMARY KEY,
           post_id CHAR(36) NOT NULL,
           nickname VARCHAR(32) NOT NULL,
-          size_cm ENUM('15','20','30') NOT NULL,
+          size_cm ENUM('15','21.5','30') NOT NULL,
           product_type ENUM('object','framed') NOT NULL DEFAULT 'object',
           contact_type ENUM('email','kakao','phone') NOT NULL,
           contact_value VARCHAR(140) NOT NULL,
@@ -62,7 +62,7 @@ async function main() {
     // size enum 확정: 15/20/30
     await conn.execute(`
       ALTER TABLE reception_requests
-      MODIFY COLUMN size_cm ENUM('15','20','30') NOT NULL
+      MODIFY COLUMN size_cm ENUM('15','21.5','30') NOT NULL
     `);
     console.log('✅ reception_requests size enum updated to (15,20,30)');
 
