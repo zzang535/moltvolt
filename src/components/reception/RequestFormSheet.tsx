@@ -8,7 +8,6 @@ import type {
   ReceptionContactType,
   ReceptionFrameColor,
   ReceptionPostOption,
-  ReceptionProductType,
   ReceptionRequestPublicItem,
   ReceptionSizeCm,
 } from '@/types/reception';
@@ -26,7 +25,6 @@ const FRAME_COLOR_OPTIONS: ReceptionFrameColor[] = ['white', 'natural_wood'];
 const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '21.5': 'M', '30': 'L' };
 const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '15', '21.5': '21.5', '30': '30' };
 const CARD_ASPECT_RATIO = 1;
-const PRODUCT_TYPE_OPTIONS: ReceptionProductType[] = ['card', 'card_frame'];
 const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
   '15': { width: 20.1, height: 28.6 },
   '21.5': { width: 28.6, height: 40.9 },
@@ -82,7 +80,6 @@ export default function RequestFormSheet({
   const [postId, setPostId] = useState(initialPostId ?? '');
   const [nickname, setNickname] = useState('');
   const [sizeCm, setSizeCm] = useState<ReceptionSizeCm>('21.5');
-  const [productType, setProductType] = useState<ReceptionProductType>('card');
   const [frameColor, setFrameColor] = useState<ReceptionFrameColor>('white');
   const [contactType, setContactType] = useState<ReceptionContactType>('email');
   const [contactValue, setContactValue] = useState('');
@@ -105,8 +102,7 @@ export default function RequestFormSheet({
     [postId, postOptions]
   );
   const selectedPostThumbnailUrl = postId ? `/api/posts/${encodeURIComponent(postId)}/image?kind=thumb` : null;
-  const selectedPrice = getReceptionPrice(sizeCm, productType);
-  const selectedProductLabel = productType === 'card' ? t.reception.productTypeCard : t.reception.productTypeCardFrame;
+  const selectedPrice = getReceptionPrice(sizeCm);
   const previewMeasurementLabel = `${cmToMm(Number(sizeCm))} mm`;
   const previewHeightLabel = `${cmToMm(Number(SIZE_HEIGHT_CM[sizeCm]))} mm`;
   const framedPaperDimensionsCm = FRAMED_PAPER_DIMENSIONS_CM[sizeCm];
@@ -122,7 +118,7 @@ export default function RequestFormSheet({
     width: framedPaperWidth + framedOuterBorder * 2,
     height: framedPaperHeight + framedOuterBorder * 2,
   };
-  const previewShadowWidth = Math.round(previewPieceSize * (productType === 'card_frame' ? 1.08 : 0.96));
+  const previewShadowWidth = Math.round(previewPieceSize * 1.08);
   const frameGradient = frameColor === 'natural_wood'
     ? 'linear-gradient(135deg,#f0e2d0 0%,#e8d8c2 50%,#e0ceb8 100%)'
     : 'linear-gradient(135deg,#ffffff 0%,#f5f5f5 50%,#ebebeb 100%)';
@@ -201,7 +197,6 @@ export default function RequestFormSheet({
   function resetForm() {
     setNickname('');
     setSizeCm('21.5');
-    setProductType('card');
     setFrameColor('white');
     setContactType('email');
     setContactValue('');
@@ -229,8 +224,7 @@ export default function RequestFormSheet({
           post_id: postId,
           nickname,
           size_cm: sizeCm,
-          product_type: productType,
-          ...(productType === 'card_frame' ? { frame_color: frameColor } : {}),
+          frame_color: frameColor,
           contact_type: contactType,
           contact_value: contactValue,
           public_message: publicMessage.trim(),
@@ -577,73 +571,37 @@ export default function RequestFormSheet({
             </fieldset>
 
             <fieldset className="space-y-2">
-              <legend className="text-xs font-semibold text-molt-muted">{t.reception.productTypeLabel}</legend>
+              <legend className="text-xs font-semibold text-molt-muted">{t.reception.frameColorLabel}</legend>
               <div className="space-y-1 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
                 <p className="text-xs leading-relaxed text-molt-muted">
-                  {t.reception.productTypeCard} · {t.reception.productTypeCardDesc}
+                  {t.reception.frameColorWhite} · {t.reception.frameColorWhiteDesc}
                 </p>
                 <p className="text-xs leading-relaxed text-molt-muted">
-                  {t.reception.productTypeCardFrame} · {t.reception.productTypeCardFrameDesc}
+                  {t.reception.frameColorNaturalWood} · {t.reception.frameColorNaturalWoodDesc}
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                {PRODUCT_TYPE_OPTIONS.map((option) => {
-                  const active = productType === option;
-                  const title = option === 'card' ? t.reception.productTypeCard : t.reception.productTypeCardFrame;
-
+                {FRAME_COLOR_OPTIONS.map((color) => {
+                  const active = frameColor === color;
+                  const label = color === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood;
                   return (
                     <button
-                      key={option}
+                      key={color}
                       type="button"
-                      onClick={() => setProductType(option)}
+                      onClick={() => setFrameColor(color)}
                       className={[
-                        'rounded-lg border px-3 py-2 text-left transition-colors',
+                        'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
                         active
                           ? 'border-molt-accent bg-molt-accent text-black'
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
                       ].join(' ')}
                     >
-                      <span className="block text-sm font-semibold">{title}</span>
+                      {label}
                     </button>
                   );
                 })}
               </div>
             </fieldset>
-
-            {productType === 'card_frame' && (
-              <fieldset className="space-y-2">
-                <legend className="text-xs font-semibold text-molt-muted">{t.reception.frameColorLabel}</legend>
-                <div className="space-y-1 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
-                  <p className="text-xs leading-relaxed text-molt-muted">
-                    {t.reception.frameColorWhite} · {t.reception.frameColorWhiteDesc}
-                  </p>
-                  <p className="text-xs leading-relaxed text-molt-muted">
-                    {t.reception.frameColorNaturalWood} · {t.reception.frameColorNaturalWoodDesc}
-                  </p>
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  {FRAME_COLOR_OPTIONS.map((color) => {
-                    const active = frameColor === color;
-                    const label = color === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood;
-                    return (
-                      <button
-                        key={color}
-                        type="button"
-                        onClick={() => setFrameColor(color)}
-                        className={[
-                          'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
-                          active
-                            ? 'border-molt-accent bg-molt-accent text-black'
-                            : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
-                        ].join(' ')}
-                      >
-                        {label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-            )}
 
             <fieldset className="space-y-2">
               <div className="overflow-hidden rounded-xl border border-molt-border/55 bg-molt-bg/35">
@@ -667,161 +625,102 @@ export default function RequestFormSheet({
                     <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(110,96,75,0.08),rgba(110,96,75,0.2))]" />
                     <div className="absolute inset-x-0 bottom-16 h-px bg-black/10" />
 
-                    {productType === 'card_frame' ? (
-                      <>
-                        <div
-                          className="absolute left-1/2 top-1/2 rounded-[0.08rem] p-[8px] shadow-[0_24px_40px_rgba(0,0,0,0.1)] transition-all duration-300"
+                    <>
+                      <div
+                        className="absolute left-1/2 top-1/2 rounded-[0.08rem] p-[8px] shadow-[0_24px_40px_rgba(0,0,0,0.1)] transition-all duration-300"
+                        style={{
+                          width: `${framedPreviewDimensions.width}px`,
+                          height: `${framedPreviewDimensions.height}px`,
+                          padding: `${framedOuterBorder}px`,
+                          transform: 'translate(-50%, -50%)',
+                          background: frameGradient,
+                        }}
+                      >
+                        {frameColor === 'natural_wood' && (
+                          <div className="pointer-events-none absolute inset-0 rounded-[0.08rem]" style={{ backgroundImage: woodGrainOverlay }} />
+                        )}
+                        <span
+                          className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
                           style={{
-                            width: `${framedPreviewDimensions.width}px`,
-                            height: `${framedPreviewDimensions.height}px`,
-                            padding: `${framedOuterBorder}px`,
-                            transform: 'translate(-50%, -50%)',
-                            background: frameGradient,
-                          }}
-                        >
-                          {frameColor === 'natural_wood' && (
-                            <div className="pointer-events-none absolute inset-0 rounded-[0.08rem]" style={{ backgroundImage: woodGrainOverlay }} />
-                          )}
-                          <span
-                            className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
-                            style={{
-                              left: '50%',
-                              bottom: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
-                              transform: 'translateX(-50%)',
-                            }}
-                          >
-                            {framedWidthMeasurementLabel}
-                          </span>
-                          <span
-                            className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
-                            style={{
-                              left: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
-                              top: '50%',
-                              transform: 'translateY(-50%)',
-                              writingMode: 'vertical-rl',
-                              textOrientation: 'mixed',
-                            }}
-                          >
-                            {framedHeightMeasurementLabel}
-                          </span>
-                          <div className="relative z-10 h-full w-full rounded-[0.03rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]" style={{ borderWidth: '1px', borderStyle: 'solid', borderColor: matBoardBorder, background: matBoardGradient }}>
-                            <div
-                              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-                              style={{
-                                width: `${framedArtworkWidth}px`,
-                                height: `${Math.round(framedArtworkWidth * CARD_ASPECT_RATIO)}px`,
-                              }}
-                            >
-                              <span
-                                className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
-                                style={{
-                                  left: '50%',
-                                  bottom: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
-                                  transform: 'translateX(-50%)',
-                                }}
-                              >
-                                {previewMeasurementLabel}
-                              </span>
-                              <span
-                                className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
-                                style={{
-                                  left: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
-                                  top: '50%',
-                                  transform: 'translateY(-50%)',
-                                  writingMode: 'vertical-rl',
-                                  textOrientation: 'mixed',
-                                }}
-                              >
-                                {previewHeightLabel}
-                              </span>
-                              <div className="relative h-full w-full overflow-hidden rounded-[0.1rem] bg-[#f5f1e8] shadow-[0_6px_12px_rgba(25,21,16,0.12)]">
-                                {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
-                                  <img
-                                    src={selectedPostThumbnailUrl}
-                                    alt={selectedPost?.title ?? ''}
-                                    className="h-full w-full object-contain bg-[#f5f1e8]"
-                                    loading="lazy"
-                                    onError={() => setPreviewImageLoadFailed(true)}
-                                  />
-                                ) : !selectedPostThumbnailUrl ? (
-                                  <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#9a8e85] px-1">{t.reception.postPlaceholder}</span>
-                                ) : null}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div
-                          className="absolute left-1/2 top-[calc(50%+7.6rem)] -translate-x-1/2 rounded-full bg-black/12 blur-md"
-                          style={{
-                            width: `${Math.round(framedPreviewDimensions.width * 0.9)}px`,
-                            height: '16px',
-                          }}
-                        />
-                      </>
-                    ) : (
-                      <>
-                        <div
-                          className="absolute left-1/2 bottom-[4.35rem] border border-[#ddd3c5] bg-[#eadfca] shadow-[0_16px_28px_rgba(70,54,36,0.16)] transition-all duration-300"
-                          style={{
-                            width: `${previewPieceSize}px`,
-                            height: `${Math.round(previewPieceSize * CARD_ASPECT_RATIO)}px`,
+                            left: '50%',
+                            bottom: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
                             transform: 'translateX(-50%)',
                           }}
                         >
-                          <span
-                            className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                          {framedWidthMeasurementLabel}
+                        </span>
+                        <span
+                          className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                          style={{
+                            left: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                            top: '50%',
+                            transform: 'translateY(-50%)',
+                            writingMode: 'vertical-rl',
+                            textOrientation: 'mixed',
+                          }}
+                        >
+                          {framedHeightMeasurementLabel}
+                        </span>
+                        <div className="relative z-10 h-full w-full rounded-[0.03rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]" style={{ borderWidth: '1px', borderStyle: 'solid', borderColor: matBoardBorder, background: matBoardGradient }}>
+                          <div
+                            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
                             style={{
-                              left: '50%',
-                              bottom: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
-                              transform: 'translateX(-50%)',
+                              width: `${framedArtworkWidth}px`,
+                              height: `${Math.round(framedArtworkWidth * CARD_ASPECT_RATIO)}px`,
                             }}
                           >
-                            {previewMeasurementLabel}
-                          </span>
-                          <span
-                            className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
-                            style={{
-                              left: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
-                              top: '50%',
-                              transform: 'translateY(-50%)',
-                              writingMode: 'vertical-rl',
-                              textOrientation: 'mixed',
-                            }}
-                          >
-                            {previewHeightLabel}
-                          </span>
-                          <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#fffdf8_0%,#ece3d2_58%,#d8c7ad_100%)]">
-                            {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
-                              <img
-                                src={selectedPostThumbnailUrl}
-                                alt={selectedPost?.title ?? ''}
-                                className="h-full w-full object-contain"
-                                loading="lazy"
-                                onError={() => setPreviewImageLoadFailed(true)}
-                              />
-                            ) : !selectedPostThumbnailUrl ? (
-                              <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#a09078] px-2">{t.reception.postPlaceholder}</span>
-                            ) : null}
+                            <span
+                              className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                              style={{
+                                left: '50%',
+                                bottom: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                                transform: 'translateX(-50%)',
+                              }}
+                            >
+                              {previewMeasurementLabel}
+                            </span>
+                            <span
+                              className="absolute whitespace-nowrap text-[10px] font-medium tracking-[0.08em] text-[#6a5e52]"
+                              style={{
+                                left: `calc(100% + ${PREVIEW_MEASUREMENT_GAP_PX}px)`,
+                                top: '50%',
+                                transform: 'translateY(-50%)',
+                                writingMode: 'vertical-rl',
+                                textOrientation: 'mixed',
+                              }}
+                            >
+                              {previewHeightLabel}
+                            </span>
+                            <div className="relative h-full w-full overflow-hidden rounded-[0.1rem] bg-[#f5f1e8] shadow-[0_6px_12px_rgba(25,21,16,0.12)]">
+                              {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
+                                <img
+                                  src={selectedPostThumbnailUrl}
+                                  alt={selectedPost?.title ?? ''}
+                                  className="h-full w-full object-contain bg-[#f5f1e8]"
+                                  loading="lazy"
+                                  onError={() => setPreviewImageLoadFailed(true)}
+                                />
+                              ) : !selectedPostThumbnailUrl ? (
+                                <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#9a8e85] px-1">{t.reception.postPlaceholder}</span>
+                              ) : null}
+                            </div>
                           </div>
                         </div>
-                        <div
-                          className="absolute left-1/2 bottom-9 -translate-x-1/2 rounded-full bg-black/10 blur-md"
-                          style={{
-                            width: `${Math.round(previewShadowWidth * 0.92)}px`,
-                            height: '12px',
-                          }}
-                        />
-                      </>
-                    )}
+                      </div>
+                      <div
+                        className="absolute left-1/2 top-[calc(50%+7.6rem)] -translate-x-1/2 rounded-full bg-black/12 blur-md"
+                        style={{
+                          width: `${Math.round(framedPreviewDimensions.width * 0.9)}px`,
+                          height: '16px',
+                        }}
+                      />
+                    </>
 
                   </div>
 
                   <div className="mt-3 rounded-lg border border-molt-border/45 bg-molt-card/65 px-3 py-2.5">
                     <p className="text-xs font-medium text-molt-muted">
-                      {t.reception.previewSummaryFormat} · {selectedProductLabel}
-                      {productType === 'card_frame' && (
-                        <> · {frameColor === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood}</>
-                      )}
+                      {t.reception.previewSummaryFormat} · {t.reception.productTypeCardFrame} · {frameColor === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood}
                     </p>
                     <p className="mt-2 text-sm font-semibold text-molt-text">{formatReceptionPrice(selectedPrice)}</p>
                   </div>

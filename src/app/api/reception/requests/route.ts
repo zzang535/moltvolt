@@ -10,13 +10,11 @@ import type {
   CreateReceptionRequestResponse,
   ReceptionContactType,
   ReceptionFrameColor,
-  ReceptionProductType,
   ReceptionRequestPublicItem,
   ReceptionSizeCm,
 } from '@/types/reception';
 
 const VALID_SIZES: ReceptionSizeCm[] = ['15', '21.5', '30'];
-const VALID_PRODUCT_TYPES: ReceptionProductType[] = ['card', 'card_frame'];
 const VALID_CONTACT_TYPES: ReceptionContactType[] = ['email', 'kakao', 'phone'];
 const VALID_FRAME_COLORS: ReceptionFrameColor[] = ['white', 'natural_wood'];
 const DEFAULT_LIMIT = 12;
@@ -48,8 +46,7 @@ function normalizeBody(body: Partial<CreateReceptionRequestBody>): CreateRecepti
     post_id: String(body.post_id ?? '').trim(),
     nickname: String(body.nickname ?? '').trim(),
     size_cm: String(body.size_cm ?? '').trim() as ReceptionSizeCm,
-    product_type: String(body.product_type ?? '').trim() as ReceptionProductType,
-    frame_color: body.frame_color ? (String(body.frame_color).trim() as ReceptionFrameColor) : undefined,
+    frame_color: String(body.frame_color ?? '').trim() as ReceptionFrameColor,
     contact_type: String(body.contact_type ?? '').trim() as ReceptionContactType,
     contact_value: String(body.contact_value ?? '').trim(),
     public_message: String(body.public_message ?? '').trim(),
@@ -69,14 +66,8 @@ function validateBody(body: CreateReceptionRequestBody): string | null {
     return 'size_cm must be one of 15, 21.5, 30';
   }
 
-  if (!VALID_PRODUCT_TYPES.includes(body.product_type)) {
-    return 'product_type must be one of card, card_frame';
-  }
-
-  if (body.product_type === 'card_frame') {
-    if (!body.frame_color || !VALID_FRAME_COLORS.includes(body.frame_color)) {
-      return 'frame_color must be one of white, natural_wood when product_type is card_frame';
-    }
+  if (!VALID_FRAME_COLORS.includes(body.frame_color)) {
+    return 'frame_color must be one of white, natural_wood';
   }
 
   if (!VALID_CONTACT_TYPES.includes(body.contact_type)) {
@@ -153,7 +144,7 @@ export async function POST(request: NextRequest) {
     const requestId = randomUUID();
     const nowUtc = getNowUtcSql();
     const createdAtIso = new Date().toISOString();
-    const priceKrw = getReceptionPrice(body.size_cm, body.product_type);
+    const priceKrw = getReceptionPrice(body.size_cm);
 
     await executeQuery(
       `INSERT INTO reception_requests (
@@ -174,8 +165,8 @@ export async function POST(request: NextRequest) {
         body.post_id,
         body.nickname,
         body.size_cm,
-        body.product_type,
-        body.frame_color || null,
+        'card_frame',
+        body.frame_color,
         body.contact_type,
         body.contact_value,
         body.public_message || null,
@@ -191,7 +182,6 @@ export async function POST(request: NextRequest) {
       post_thumbnail_url: `/api/posts/${body.post_id}/image?kind=thumb`,
       nickname: body.nickname,
       size_cm: body.size_cm,
-      product_type: body.product_type,
       public_message: body.public_message || null,
       created_at: createdAtIso,
     };
@@ -202,7 +192,6 @@ export async function POST(request: NextRequest) {
       postTitle: post.title,
       nickname: body.nickname,
       sizeCm: body.size_cm,
-      productType: body.product_type,
       frameColor: body.frame_color,
       priceKrw,
       contactType: body.contact_type,

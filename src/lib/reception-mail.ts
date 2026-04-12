@@ -1,14 +1,13 @@
 import nodemailer from 'nodemailer';
-import { formatReceptionPrice, getReceptionProductTypeLabel } from '@/lib/reception-product';
-import type { ReceptionContactType, ReceptionFrameColor, ReceptionProductType, ReceptionSizeCm } from '@/types/reception';
+import { formatReceptionPrice } from '@/lib/reception-product';
+import type { ReceptionContactType, ReceptionFrameColor, ReceptionSizeCm } from '@/types/reception';
 
 interface SendReceptionRequestMailInput {
   postId: string;
   postTitle: string;
   nickname: string;
   sizeCm: ReceptionSizeCm;
-  productType: ReceptionProductType;
-  frameColor?: ReceptionFrameColor;
+  frameColor: ReceptionFrameColor;
   priceKrw: number;
   contactType: ReceptionContactType;
   contactValue: string;
@@ -97,8 +96,8 @@ export async function sendReceptionRequestMail(input: SendReceptionRequestMailIn
     `작품명: ${input.postTitle}`,
     `post_id: ${input.postId}`,
     `닉네임: ${input.nickname}`,
-    `구성: ${getReceptionProductTypeLabel(input.productType)}`,
-    ...(input.frameColor ? [`프레임 색상: ${input.frameColor === 'white' ? '화이트' : '내추럴 우드'}`] : []),
+    `구성: 오브제 + 프레임 세트`,
+    `프레임 색상: ${input.frameColor === 'white' ? '화이트' : '내추럴 우드'}`,
     `사이즈: ${input.sizeCm} x ${input.sizeCm} cm`,
     `가격: ${formatReceptionPrice(input.priceKrw)}`,
     `연락처: ${input.contactType} / ${input.contactValue}`,

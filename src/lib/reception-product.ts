@@ -1,13 +1,13 @@
-import type { ReceptionProductType, ReceptionSizeCm } from '@/types/reception';
+import type { ReceptionSizeCm } from '@/types/reception';
 
-export const RECEPTION_PRICE_MAP: Record<ReceptionSizeCm, Record<ReceptionProductType, number>> = {
-  '15': { card: 29000, card_frame: 39000 },
-  '21.5': { card: 39000, card_frame: 59000 },
-  '30': { card: 59000, card_frame: 89000 },
+export const RECEPTION_PRICE_MAP: Record<ReceptionSizeCm, number> = {
+  '15': 39000,
+  '21.5': 59000,
+  '30': 89000,
 };
 
-export function getReceptionPrice(sizeCm: ReceptionSizeCm, productType: ReceptionProductType): number {
-  return RECEPTION_PRICE_MAP[sizeCm][productType];
+export function getReceptionPrice(sizeCm: ReceptionSizeCm): number {
+  return RECEPTION_PRICE_MAP[sizeCm];
 }
 
 export function formatReceptionPrice(price: number): string {
@@ -16,8 +16,4 @@ export function formatReceptionPrice(price: number): string {
     currency: 'KRW',
     maximumFractionDigits: 0,
   }).format(price);
-}
-
-export function getReceptionProductTypeLabel(productType: ReceptionProductType): string {
-  return productType === 'card' ? '오브제' : '오브제 + 프레임 세트';
 }
