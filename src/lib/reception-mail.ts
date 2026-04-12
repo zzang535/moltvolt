@@ -96,7 +96,7 @@ export async function sendReceptionRequestMail(input: SendReceptionRequestMailIn
     `작품명: ${input.postTitle}`,
     `post_id: ${input.postId}`,
     `닉네임: ${input.nickname}`,
-    `구성: 오브제 + 프레임 세트`,
+    `구성: 피스`,
     `프레임 색상: ${input.frameColor === 'white' ? '화이트' : '내추럴 우드'}`,
     `사이즈: ${input.sizeMm} x ${input.sizeMm} mm`,
     `가격: ${formatReceptionPrice(input.priceKrw)}`,
