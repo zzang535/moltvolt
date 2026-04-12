@@ -718,7 +718,7 @@ export default function RequestFormSheet({
 
                   <div className="mt-3 rounded-lg border border-molt-border/45 bg-molt-card/65 px-3 py-2.5">
                     <p className="text-xs font-medium text-molt-muted">
-                      {t.reception.previewSummaryFormat} · {t.reception.productTypeCardFrame} · {frameColor === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood}
+                      {t.reception.previewSummaryFormat} · {SIZE_LABELS[sizeCm]} · {frameColor === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood}
                     </p>
                     <p className="mt-2 text-sm font-semibold text-molt-text">{formatReceptionPrice(selectedPrice)}</p>
                   </div>
