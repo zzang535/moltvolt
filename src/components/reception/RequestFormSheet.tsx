@@ -123,11 +123,9 @@ export default function RequestFormSheet({
     ? 'linear-gradient(135deg,#f0e2d0 0%,#e8d8c2 50%,#e0ceb8 100%)'
     : 'linear-gradient(135deg,#ffffff 0%,#f5f5f5 50%,#ebebeb 100%)';
   const woodGrainOverlay = 'repeating-linear-gradient(92deg,transparent 0px,transparent 2px,rgba(195,168,130,0.22) 2px,rgba(195,168,130,0.22) 4px,transparent 4px,transparent 5px,rgba(190,162,125,0.12) 5px,rgba(190,162,125,0.12) 6px),repeating-linear-gradient(92deg,transparent 0px,transparent 8px,rgba(200,172,135,0.16) 8px,rgba(200,172,135,0.16) 11px,transparent 11px,transparent 14px)';
-  const matBoardColor = frameColor === 'natural_wood' ? '#f5f0e4' : '#f5f0e8';
-  const matBoardGradient = frameColor === 'natural_wood'
-    ? 'linear-gradient(180deg,#f3efe2 0%,#f8f5ed 100%)'
-    : 'linear-gradient(180deg,#f6f4ef 0%,#fbfbf9 100%)';
-  const matBoardBorder = frameColor === 'natural_wood' ? '#e8dece' : '#efe6d9';
+  const matBoardColor = '#f5f0e8';
+  const matBoardGradient = 'linear-gradient(180deg,#f6f4ef 0%,#fbfbf9 100%)';
+  const matBoardBorder = '#efe6d9';
   const framedArtworkWidth = framedPreviewPieceSize;
   const framedWidthMeasurementLabel = `${cmToMm(framedOuterWidthCm)} mm`;
   const framedHeightMeasurementLabel = `${cmToMm(framedOuterHeightCm)} mm`;
