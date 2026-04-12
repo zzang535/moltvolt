@@ -11,10 +11,10 @@ import type {
   ReceptionContactType,
   ReceptionFrameColor,
   ReceptionRequestPublicItem,
-  ReceptionSizeCm,
+  ReceptionSizeMm,
 } from '@/types/reception';
 
-const VALID_SIZES: ReceptionSizeCm[] = ['15', '21.5', '30'];
+const VALID_SIZES: ReceptionSizeMm[] = ['150', '215', '300'];
 const VALID_CONTACT_TYPES: ReceptionContactType[] = ['email', 'kakao', 'phone'];
 const VALID_FRAME_COLORS: ReceptionFrameColor[] = ['white', 'natural_wood'];
 const DEFAULT_LIMIT = 12;
@@ -45,7 +45,7 @@ function normalizeBody(body: Partial<CreateReceptionRequestBody>): CreateRecepti
   return {
     post_id: String(body.post_id ?? '').trim(),
     nickname: String(body.nickname ?? '').trim(),
-    size_cm: String(body.size_cm ?? '').trim() as ReceptionSizeCm,
+    size_mm: String(body.size_mm ?? '').trim() as ReceptionSizeMm,
     frame_color: String(body.frame_color ?? '').trim() as ReceptionFrameColor,
     contact_type: String(body.contact_type ?? '').trim() as ReceptionContactType,
     contact_value: String(body.contact_value ?? '').trim(),
@@ -62,8 +62,8 @@ function validateBody(body: CreateReceptionRequestBody): string | null {
     return 'nickname must be 1-32 characters';
   }
 
-  if (!VALID_SIZES.includes(body.size_cm)) {
-    return 'size_cm must be one of 15, 21.5, 30';
+  if (!VALID_SIZES.includes(body.size_mm)) {
+    return 'size_mm must be one of 150, 215, 300';
   }
 
   if (!VALID_FRAME_COLORS.includes(body.frame_color)) {
@@ -144,14 +144,14 @@ export async function POST(request: NextRequest) {
     const requestId = randomUUID();
     const nowUtc = getNowUtcSql();
     const createdAtIso = new Date().toISOString();
-    const priceKrw = getReceptionPrice(body.size_cm);
+    const priceKrw = getReceptionPrice(body.size_mm);
 
     await executeQuery(
       `INSERT INTO reception_requests (
         id,
         post_id,
+        size_mm,
         nickname,
-        size_cm,
         product_type,
         frame_color,
         contact_type,
@@ -163,8 +163,8 @@ export async function POST(request: NextRequest) {
       [
         requestId,
         body.post_id,
+        body.size_mm,
         body.nickname,
-        body.size_cm,
         'card_frame',
         body.frame_color,
         body.contact_type,
@@ -181,7 +181,7 @@ export async function POST(request: NextRequest) {
       post_title: post.title,
       post_thumbnail_url: `/api/posts/${body.post_id}/image?kind=thumb`,
       nickname: body.nickname,
-      size_cm: body.size_cm,
+      size_mm: body.size_mm,
       public_message: body.public_message || null,
       created_at: createdAtIso,
     };
@@ -191,7 +191,7 @@ export async function POST(request: NextRequest) {
       postId: body.post_id,
       postTitle: post.title,
       nickname: body.nickname,
-      sizeCm: body.size_cm,
+      sizeMm: body.size_mm,
       frameColor: body.frame_color,
       priceKrw,
       contactType: body.contact_type,

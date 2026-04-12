@@ -9,7 +9,7 @@ import type {
   ReceptionFrameColor,
   ReceptionPostOption,
   ReceptionRequestPublicItem,
-  ReceptionSizeCm,
+  ReceptionSizeMm,
 } from '@/types/reception';
 
 interface RequestFormSheetProps {
@@ -20,22 +20,22 @@ interface RequestFormSheetProps {
   onRegisterOpen?: (openFn: () => void) => void;
 }
 
-const SIZE_OPTIONS: ReceptionSizeCm[] = ['15', '21.5', '30'];
+const SIZE_OPTIONS: ReceptionSizeMm[] = ['150', '215', '300'];
 const FRAME_COLOR_OPTIONS: ReceptionFrameColor[] = ['white', 'natural_wood'];
-const SIZE_LABELS: Record<ReceptionSizeCm, string> = { '15': 'S', '21.5': 'M', '30': 'L' };
-const SIZE_HEIGHT_CM: Record<ReceptionSizeCm, string> = { '15': '15', '21.5': '21.5', '30': '30' };
+const SIZE_LABELS: Record<ReceptionSizeMm, string> = { '150': 'S', '215': 'M', '300': 'L' };
+const SIZE_HEIGHT_MM: Record<ReceptionSizeMm, string> = { '150': '150', '215': '215', '300': '300' };
 const CARD_ASPECT_RATIO = 1;
-const FRAMED_PAPER_DIMENSIONS_CM: Record<ReceptionSizeCm, { width: number; height: number }> = {
-  '15': { width: 20.1, height: 28.6 },
-  '21.5': { width: 28.6, height: 40.9 },
-  '30': { width: 40.9, height: 58.4 },
+const FRAMED_PAPER_DIMENSIONS_MM: Record<ReceptionSizeMm, { width: number; height: number }> = {
+  '150': { width: 201, height: 286 },
+  '215': { width: 286, height: 409 },
+  '300': { width: 409, height: 584 },
 };
 // 프레임 뷰에서 좌우 여백을 ~25/30/35mm로 맞추기 위한 임시 카드 크기 오버라이드
 // 실제 카드 사이즈(SIZE_OPTIONS 등)는 변경하지 않음
-const FRAMED_CARD_SIZE_CM: Record<ReceptionSizeCm, number> = {
-  '15': 15, // 용지 대비 39.1%
-  '21.5': 21.5, // 용지 대비 39.5%
-  '30': 30, // 용지 대비 38.9%
+const FRAMED_CARD_SIZE_MM: Record<ReceptionSizeMm, number> = {
+  '150': 150, // 용지 대비 39.1%
+  '215': 215, // 용지 대비 39.5%
+  '300': 300, // 용지 대비 38.9%
 };
 const PREVIEW_PX_PER_CM_MOBILE = 4.2;
 const PREVIEW_PX_PER_CM_DESKTOP = PREVIEW_PX_PER_CM_MOBILE * 2;
@@ -58,11 +58,6 @@ function isValidPhone(value: string): boolean {
   return digitOnly.length >= 7 && digitOnly.length <= 15;
 }
 
-function cmToMm(valueCm: number): string {
-  const mm = Math.round(valueCm * 10);
-  return `${mm}`;
-}
-
 export default function RequestFormSheet({
   postOptions,
   initialPostId,
@@ -79,7 +74,7 @@ export default function RequestFormSheet({
   }, [onRegisterOpen]);
   const [postId, setPostId] = useState(initialPostId ?? '');
   const [nickname, setNickname] = useState('');
-  const [sizeCm, setSizeCm] = useState<ReceptionSizeCm>('21.5');
+  const [sizeMm, setSizeMm] = useState<ReceptionSizeMm>('215');
   const [frameColor, setFrameColor] = useState<ReceptionFrameColor>('white');
   const [contactType, setContactType] = useState<ReceptionContactType>('email');
   const [contactValue, setContactValue] = useState('');
@@ -102,18 +97,19 @@ export default function RequestFormSheet({
     [postId, postOptions]
   );
   const selectedPostThumbnailUrl = postId ? `/api/posts/${encodeURIComponent(postId)}/image?kind=thumb` : null;
-  const selectedPrice = getReceptionPrice(sizeCm);
-  const previewMeasurementLabel = `${cmToMm(Number(sizeCm))} mm`;
-  const previewHeightLabel = `${cmToMm(Number(SIZE_HEIGHT_CM[sizeCm]))} mm`;
-  const framedPaperDimensionsCm = FRAMED_PAPER_DIMENSIONS_CM[sizeCm];
-  const previewPxPerCm = isWidePreview ? PREVIEW_PX_PER_CM_DESKTOP : PREVIEW_PX_PER_CM_MOBILE;
-  const previewPieceSize = Math.round(Number(sizeCm) * previewPxPerCm);
-  const framedPreviewPieceSize = Math.round(FRAMED_CARD_SIZE_CM[sizeCm] * previewPxPerCm);
-  const framedPaperWidth = Math.round(framedPaperDimensionsCm.width * previewPxPerCm);
-  const framedPaperHeight = Math.round(framedPaperDimensionsCm.height * previewPxPerCm);
-  const framedOuterBorder = Math.round(FRAMED_BORDER_CM * previewPxPerCm);
-  const framedOuterWidthCm = framedPaperDimensionsCm.width + FRAMED_BORDER_CM * 2;
-  const framedOuterHeightCm = framedPaperDimensionsCm.height + FRAMED_BORDER_CM * 2;
+  const selectedPrice = getReceptionPrice(sizeMm);
+  const previewMeasurementLabel = `${sizeMm} mm`;
+  const previewHeightLabel = `${SIZE_HEIGHT_MM[sizeMm]} mm`;
+  const framedPaperDimensionsMm = FRAMED_PAPER_DIMENSIONS_MM[sizeMm];
+  // preview constants use px/mm (previously px/cm); values scaled by 0.1
+  const previewPxPerMm = isWidePreview ? PREVIEW_PX_PER_CM_DESKTOP / 10 : PREVIEW_PX_PER_CM_MOBILE / 10;
+  const previewPieceSize = Math.round(Number(sizeMm) * previewPxPerMm);
+  const framedPreviewPieceSize = Math.round(FRAMED_CARD_SIZE_MM[sizeMm] * previewPxPerMm);
+  const framedPaperWidth = Math.round(framedPaperDimensionsMm.width * previewPxPerMm);
+  const framedPaperHeight = Math.round(framedPaperDimensionsMm.height * previewPxPerMm);
+  const framedOuterBorder = Math.round(FRAMED_BORDER_CM * 10 * previewPxPerMm);
+  const framedOuterWidthMm = framedPaperDimensionsMm.width + FRAMED_BORDER_CM * 10 * 2;
+  const framedOuterHeightMm = framedPaperDimensionsMm.height + FRAMED_BORDER_CM * 10 * 2;
   const framedPreviewDimensions = {
     width: framedPaperWidth + framedOuterBorder * 2,
     height: framedPaperHeight + framedOuterBorder * 2,
@@ -127,8 +123,8 @@ export default function RequestFormSheet({
   const matBoardGradient = 'linear-gradient(180deg,#f6f4ef 0%,#fbfbf9 100%)';
   const matBoardBorder = '#efe6d9';
   const framedArtworkWidth = framedPreviewPieceSize;
-  const framedWidthMeasurementLabel = `${cmToMm(framedOuterWidthCm)} mm`;
-  const framedHeightMeasurementLabel = `${cmToMm(framedOuterHeightCm)} mm`;
+  const framedWidthMeasurementLabel = `${Math.round(framedOuterWidthMm)} mm`;
+  const framedHeightMeasurementLabel = `${Math.round(framedOuterHeightMm)} mm`;
 
   useEffect(() => {
     if (hasInitialPost && initialPostId) {
@@ -194,7 +190,7 @@ export default function RequestFormSheet({
 
   function resetForm() {
     setNickname('');
-    setSizeCm('21.5');
+    setSizeMm('215');
     setFrameColor('white');
     setContactType('email');
     setContactValue('');
@@ -221,7 +217,7 @@ export default function RequestFormSheet({
         body: JSON.stringify({
           post_id: postId,
           nickname,
-          size_cm: sizeCm,
+          size_mm: sizeMm,
           frame_color: frameColor,
           contact_type: contactType,
           contact_value: contactValue,
@@ -292,8 +288,8 @@ export default function RequestFormSheet({
             </div>
 
             {(() => {
-              const pxPerCm = 6.5;
-              const sizes = ['15', '21.5', '30'] as ReceptionSizeCm[];
+              const pxPerMm = 0.65;
+              const sizes = ['150', '215', '300'] as ReceptionSizeMm[];
               const labels = ['S', 'M', 'L'];
               const labelStyle = {
                 fontSize: '10px',
@@ -326,7 +322,7 @@ export default function RequestFormSheet({
                     <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">{t.reception.productTypeCard}</p>
                     <GallerySpace>
                       {sizes.map((size, i) => {
-                        const artworkPx = Math.round(Number(size) * pxPerCm);
+                        const artworkPx = Math.round(Number(size) * pxPerMm);
                         return (
                           <div key={size} className="flex flex-col items-center gap-2">
                             <div
@@ -341,10 +337,10 @@ export default function RequestFormSheet({
                                 ) : null}
                               </div>
                               <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
-                                {cmToMm(Number(size))} mm
+                                {size} mm
                               </span>
                               <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                {cmToMm(Number(SIZE_HEIGHT_CM[size as ReceptionSizeCm]))} mm
+                                {SIZE_HEIGHT_MM[size]} mm
                               </span>
                             </div>
                             {/* S/M/L: 박스 너비와 동일하게 → 자연스럽게 중앙 */}
@@ -362,13 +358,13 @@ export default function RequestFormSheet({
                     <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">{t.reception.productTypeCardFrame}</p>
                     <GallerySpace gap="gap-10">
                       {sizes.map((size, i) => {
-                        const paperDim = FRAMED_PAPER_DIMENSIONS_CM[size];
-                        const borderPx = Math.round(FRAMED_BORDER_CM * pxPerCm);
-                        const artworkPx = Math.round(FRAMED_CARD_SIZE_CM[size] * pxPerCm);
-                        const totalW = Math.round(paperDim.width * pxPerCm) + borderPx * 2;
-                        const totalH = Math.round(paperDim.height * pxPerCm) + borderPx * 2;
-                        const outerW = (paperDim.width + FRAMED_BORDER_CM * 2).toFixed(1);
-                        const outerH = (paperDim.height + FRAMED_BORDER_CM * 2).toFixed(1);
+                        const paperDim = FRAMED_PAPER_DIMENSIONS_MM[size];
+                        const borderPx = Math.round(FRAMED_BORDER_CM * 10 * pxPerMm);
+                        const artworkPx = Math.round(FRAMED_CARD_SIZE_MM[size] * pxPerMm);
+                        const totalW = Math.round(paperDim.width * pxPerMm) + borderPx * 2;
+                        const totalH = Math.round(paperDim.height * pxPerMm) + borderPx * 2;
+                        const outerW = Math.round(paperDim.width + FRAMED_BORDER_CM * 10 * 2);
+                        const outerH = Math.round(paperDim.height + FRAMED_BORDER_CM * 10 * 2);
                         return (
                           <div key={size} className="flex flex-col items-center gap-2">
                             {/* 액자 박스가 기준점 */}
@@ -381,10 +377,10 @@ export default function RequestFormSheet({
                               )}
                               {/* 액자 외경 라벨 */}
                               <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
-                                {cmToMm(parseFloat(outerW))} mm
+                                {outerW} mm
                               </span>
                               <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                {cmToMm(parseFloat(outerH))} mm
+                                {outerH} mm
                               </span>
                               {/* 마트보드 */}
                               <div className="relative z-10 w-full h-full flex items-center justify-center" style={{ backgroundColor: matBoardColor }}>
@@ -402,10 +398,10 @@ export default function RequestFormSheet({
                                   </div>
                                   {/* 라벨은 overflow-hidden 밖 */}
                                   <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
-                                    {cmToMm(FRAMED_CARD_SIZE_CM[size as ReceptionSizeCm])} mm
+                                    {FRAMED_CARD_SIZE_MM[size]} mm
                                   </span>
                                   <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                    {cmToMm(FRAMED_CARD_SIZE_CM[size as ReceptionSizeCm])} mm
+                                    {FRAMED_CARD_SIZE_MM[size]} mm
                                   </span>
                                 </div>
                               </div>
@@ -548,12 +544,12 @@ export default function RequestFormSheet({
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {SIZE_OPTIONS.map((size) => {
-                  const active = sizeCm === size;
+                  const active = sizeMm === size;
                   return (
                     <button
                       key={size}
                       type="button"
-                      onClick={() => setSizeCm(size)}
+                      onClick={() => setSizeMm(size)}
                       className={[
                         'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
                         active
@@ -561,7 +557,7 @@ export default function RequestFormSheet({
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
                       ].join(' ')}
                     >
-                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({cmToMm(Number(size))}mm)</span>
+                      <span className="block whitespace-nowrap">{SIZE_LABELS[size]} ({size}mm)</span>
                     </button>
                   );
                 })}
@@ -718,7 +714,7 @@ export default function RequestFormSheet({
 
                   <div className="mt-3 rounded-lg border border-molt-border/45 bg-molt-card/65 px-3 py-2.5">
                     <p className="text-xs font-medium text-molt-muted">
-                      {t.reception.previewSummaryFormat} · {SIZE_LABELS[sizeCm]} · {frameColor === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood}
+                      {t.reception.previewSummaryFormat} · {SIZE_LABELS[sizeMm]} · {frameColor === 'white' ? t.reception.frameColorWhite : t.reception.frameColorNaturalWood}
                     </p>
                     <p className="mt-2 text-sm font-semibold text-molt-text">{formatReceptionPrice(selectedPrice)}</p>
                   </div>

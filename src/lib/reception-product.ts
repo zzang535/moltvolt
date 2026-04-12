@@ -1,13 +1,13 @@
-import type { ReceptionSizeCm } from '@/types/reception';
+import type { ReceptionSizeMm } from '@/types/reception';
 
-export const RECEPTION_PRICE_MAP: Record<ReceptionSizeCm, number> = {
-  '15': 39000,
-  '21.5': 59000,
-  '30': 89000,
+export const RECEPTION_PRICE_MAP: Record<ReceptionSizeMm, number> = {
+  '150': 39000,
+  '215': 59000,
+  '300': 89000,
 };
 
-export function getReceptionPrice(sizeCm: ReceptionSizeCm): number {
-  return RECEPTION_PRICE_MAP[sizeCm];
+export function getReceptionPrice(sizeMm: ReceptionSizeMm): number {
+  return RECEPTION_PRICE_MAP[sizeMm];
 }
 
 export function formatReceptionPrice(price: number): string {

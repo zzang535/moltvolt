@@ -4,6 +4,7 @@ import type {
   ReceptionPostOption,
   ReceptionRequestListResponse,
   ReceptionRequestPublicItem,
+  ReceptionSizeMm,
 } from '@/types/reception';
 
 const DEFAULT_LIMIT = 12;
@@ -19,7 +20,7 @@ type ReceptionListRow = {
   post_id: string;
   post_title: string;
   nickname: string;
-  size_cm: '15' | '21.5' | '30';
+  size_mm: ReceptionSizeMm;
   public_message: string | null;
   created_at: string;
   created_at_ts: number;
@@ -52,7 +53,7 @@ function toPublicItem(row: ReceptionListRow): ReceptionRequestPublicItem {
     post_title: row.post_title,
     post_thumbnail_url: `/api/posts/${row.post_id}/image?kind=thumb`,
     nickname: row.nickname,
-    size_cm: row.size_cm,
+    size_mm: row.size_mm,
     public_message: row.public_message,
     created_at: row.created_at,
   };
@@ -70,7 +71,7 @@ export async function getPublicReceptionRequests({
       r.post_id,
       p.title AS post_title,
       r.nickname,
-      r.size_cm,
+      r.size_mm,
       r.public_message,
       ${formatUtcIsoSql('r.created_at')} AS created_at,
       UNIX_TIMESTAMP(r.created_at) AS created_at_ts

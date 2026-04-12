@@ -37,7 +37,7 @@ export default function RequestCard({ item }: RequestCardProps) {
               </a>
             </div>
             <span className="shrink-0 rounded-full border border-molt-accent/40 px-2 py-0.5 text-xs font-semibold text-molt-accent">
-              {item.size_cm} x {item.size_cm} cm
+              {item.size_mm} x {item.size_mm} mm
             </span>
           </div>
 

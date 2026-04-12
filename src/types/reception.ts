@@ -1,4 +1,4 @@
-export type ReceptionSizeCm = '15' | '21.5' | '30';
+export type ReceptionSizeMm = '150' | '215' | '300';
 export type ReceptionContactType = 'email' | 'kakao' | 'phone';
 export type ReceptionFrameColor = 'white' | 'natural_wood';
 
@@ -8,7 +8,7 @@ export interface ReceptionRequestPublicItem {
   post_title: string;
   post_thumbnail_url: string;
   nickname: string;
-  size_cm: ReceptionSizeCm;
+  size_mm: ReceptionSizeMm;
   public_message: string | null;
   /**
    * ISO 8601 timestamp with explicit KST offset (+09:00)
@@ -25,7 +25,7 @@ export interface ReceptionRequestListResponse {
 export interface CreateReceptionRequestBody {
   post_id: string;
   nickname: string;
-  size_cm: ReceptionSizeCm;
+  size_mm: ReceptionSizeMm;
   frame_color: ReceptionFrameColor;
   contact_type: ReceptionContactType;
   contact_value: string;
