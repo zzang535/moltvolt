@@ -13,6 +13,10 @@ interface ClaimFormProps {
   owner: OwnerInfo;
   preview: PostListItem["preview"];
   onClaimed: (result: { nickname: string; edition_no: number; edition_total: number | null; claimed_at: string }) => void;
+  devMode?: {
+    edition_no: number;
+    edition_total: number | null;
+  };
 }
 
 export default function ClaimForm({
@@ -23,6 +27,7 @@ export default function ClaimForm({
   owner,
   preview,
   onClaimed,
+  devMode,
 }: ClaimFormProps) {
   const [nickname, setNickname] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -54,6 +59,18 @@ export default function ClaimForm({
 
     setSubmitting(true);
     setError(null);
+
+    if (devMode) {
+      await new Promise((r) => setTimeout(r, 400));
+      onClaimed({
+        nickname: trimmed,
+        edition_no: devMode.edition_no,
+        edition_total: devMode.edition_total,
+        claimed_at: new Date().toISOString(),
+      });
+      setSubmitting(false);
+      return;
+    }
 
     try {
       const res = await fetch(`/api/posts/${postId}/claim`, {
