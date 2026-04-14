@@ -10,6 +10,7 @@ interface ClaimSuccessProps {
   postTitle: string;
   ownerKey: string;
   owner: OwnerInfo;
+  postUrl?: string;
   preview: PostListItem["preview"];
   claimedResult: {
     nickname: string;
@@ -26,6 +27,7 @@ export default function ClaimSuccess({
   owner,
   preview,
   claimedResult,
+  postUrl,
 }: ClaimSuccessProps) {
   const postItem: PostListItem = {
     id: postId,
@@ -81,7 +83,7 @@ export default function ClaimSuccess({
         )}
 
         <a
-          href={`/posts/${postId}?key=${ownerKey}`}
+          href={postUrl ?? `/posts/${postId}?key=${ownerKey}`}
           className="mt-2 inline-block rounded-lg border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black"
         >
           작품 보기 →

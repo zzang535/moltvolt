@@ -1,53 +1,24 @@
-"use client";
+import { getPost, postToDetailProps } from "@/lib/post-detail";
+import ClaimPreviewClient from "./ClaimPreviewClient";
 
-import { useState } from "react";
-import ClaimForm from "@/components/ClaimForm";
-import ClaimSuccess from "@/components/ClaimSuccess";
+const FISH_POST_ID = "eb4c45a0-96cb-42f1-a715-ade7e2109bdd";
+const PORTRAIT_POST_ID = "5a4f42e7-c6c2-49b5-889c-68c2c6de5cf0";
 
-const MOCK_PREVIEW = {
-  type: "svg" as const,
-  svg_id: "dev-preview",
-};
+export default async function ClaimPreviewPage() {
+  const [fishPost, portraitPost] = await Promise.all([
+    getPost(FISH_POST_ID),
+    getPost(PORTRAIT_POST_ID),
+  ]);
 
-const MOCK_OWNER = {
-  edition_no: 3,
-  edition_total: 10,
-  letter: "이 작품을 소유해주셔서 감사합니다. (dev mock)",
-};
+  if (!fishPost || !portraitPost) return <div>포스트를 찾을 수 없습니다.</div>;
 
-type ClaimedResult = {
-  nickname: string;
-  edition_no: number;
-  edition_total: number | null;
-  claimed_at: string;
-};
-
-export default function ClaimPreviewPage() {
-  const [claimedResult, setClaimedResult] = useState<ClaimedResult | null>(null);
-
-  if (claimedResult) {
-    return (
-      <ClaimSuccess
-        postId="dev-post-001"
-        postTitle="Dev Mock Artwork"
-        ownerKey="dev-owner-key"
-        owner={MOCK_OWNER}
-        preview={MOCK_PREVIEW}
-        claimedResult={claimedResult}
-      />
-    );
-  }
+  const formPreview = postToDetailProps(fishPost).preview;
+  const portraitPreview = postToDetailProps(portraitPost).preview;
 
   return (
-    <ClaimForm
-      postId="dev-post-001"
-      postTitle="Dev Mock Artwork"
-      entryNo={1}
-      ownerKey="dev-owner-key"
-      owner={MOCK_OWNER}
-      preview={MOCK_PREVIEW}
-      onClaimed={setClaimedResult}
-      devMode={{ edition_no: 3, edition_total: 10 }}
+    <ClaimPreviewClient
+      formPreview={formPreview}
+      portraitPreview={portraitPreview}
     />
   );
 }

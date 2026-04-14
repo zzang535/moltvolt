@@ -9,6 +9,7 @@ interface SvgRendererProps {
 }
 
 function normalizeSvg(svg: string): string {
+  if (!svg) return "";
   // viewBox가 없는 경우 width/height로 생성
   if (!/viewBox\s*=/i.test(svg)) {
     const wMatch = svg.match(/width\s*=\s*["']?([\d.]+)/i);

@@ -17,6 +17,7 @@ interface ClaimFormProps {
     edition_no: number;
     edition_total: number | null;
   };
+  animation?: boolean;
 }
 
 export default function ClaimForm({
@@ -28,9 +29,11 @@ export default function ClaimForm({
   preview,
   onClaimed,
   devMode,
+  animation,
 }: ClaimFormProps) {
   const [nickname, setNickname] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [checked, setChecked] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const postItem: PostListItem = {
@@ -62,6 +65,10 @@ export default function ClaimForm({
 
     if (devMode) {
       await new Promise((r) => setTimeout(r, 400));
+      if (animation) {
+        setChecked(true);
+        await new Promise((r) => setTimeout(r, 700));
+      }
       onClaimed({
         nickname: trimmed,
         edition_no: devMode.edition_no,
@@ -143,9 +150,11 @@ export default function ClaimForm({
           <button
             type="submit"
             disabled={submitting || !nickname.trim()}
-            className="w-full rounded-lg border border-molt-accent bg-molt-accent px-4 py-2.5 text-sm font-bold text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg border border-molt-accent bg-molt-accent px-4 py-2.5 text-sm font-bold text-black transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {submitting ? "등록 중..." : "등록"}
+            {animation && checked ? (
+              <span className="inline-block transition-transform duration-300 scale-110">✓</span>
+            ) : submitting ? "등록 중..." : "등록"}
           </button>
         </form>
       </div>
