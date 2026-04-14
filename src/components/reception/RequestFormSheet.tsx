@@ -316,46 +316,9 @@ export default function RequestFormSheet({
               );
 
               return (
-                <div className="space-y-10">
-                  {/* Object */}
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">{t.reception.productTypeCard}</p>
-                    <GallerySpace>
-                      {sizes.map((size, i) => {
-                        const artworkPx = Math.round(Number(size) * pxPerMm);
-                        return (
-                          <div key={size} className="flex flex-col items-center gap-2">
-                            <div
-                              className="relative border border-[#ddd3c5] shadow-[0_16px_28px_rgba(70,54,36,0.16)]"
-                              style={{ width: `${artworkPx}px`, height: `${Math.round(artworkPx * CARD_ASPECT_RATIO)}px`, marginTop: '18px' }}
-                            >
-                              <div className="absolute inset-0 overflow-hidden bg-[linear-gradient(135deg,#fffdf8_0%,#ece3d2_58%,#d8c7ad_100%)]">
-                                {selectedPostThumbnailUrl && !previewImageLoadFailed ? (
-                                  <img src={selectedPostThumbnailUrl} alt="" className="h-full w-full object-contain" loading="lazy" onError={() => setPreviewImageLoadFailed(true)} />
-                                ) : !selectedPostThumbnailUrl ? (
-                                  <span className="absolute inset-0 flex items-center justify-center text-center text-[9px] leading-tight text-[#a09078] px-2">{t.reception.postPlaceholder}</span>
-                                ) : null}
-                              </div>
-                              <span style={{ ...labelStyle, left: '50%', bottom: '100%', transform: 'translateX(-50%)' }}>
-                                {size} mm
-                              </span>
-                              <span style={{ ...labelStyle, left: '100%', top: '50%', transform: 'translateY(-50%)', writingMode: 'vertical-rl', textOrientation: 'mixed' }}>
-                                {SIZE_HEIGHT_MM[size]} mm
-                              </span>
-                            </div>
-                            {/* S/M/L: 박스 너비와 동일하게 → 자연스럽게 중앙 */}
-                            <span style={{ display: 'block', width: `${artworkPx}px`, textAlign: 'center', fontSize: '10px', fontWeight: 600, color: '#8a7a68' }}>
-                              {labels[i]}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </GallerySpace>
-                  </div>
-
+                <div>
                   {/* Framed */}
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-widest text-molt-muted mb-3">{t.reception.productTypeCardFrame}</p>
                     <GallerySpace gap="gap-10">
                       {sizes.map((size, i) => {
                         const paperDim = FRAMED_PAPER_DIMENSIONS_MM[size];
@@ -457,7 +420,7 @@ export default function RequestFormSheet({
             </button>
           </div>
 
-          <form className="space-y-4" onSubmit={handleSubmit}>
+          <form className="space-y-6" onSubmit={handleSubmit}>
             <div className="space-y-1">
               <label htmlFor="reception-nickname" className="text-xs font-semibold text-molt-muted">
                 {t.reception.nicknameLabel}
@@ -474,7 +437,7 @@ export default function RequestFormSheet({
                 value={nickname}
                 onChange={(event) => setNickname(event.target.value)}
                 placeholder={t.reception.nicknamePlaceholder}
-                className="w-full rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-accent"
+                className="w-full rounded-lg border border-molt-border bg-molt-bg h-[42px] px-3 text-sm text-molt-text outline-none focus:border-molt-accent"
               />
             </div>
 
@@ -484,7 +447,7 @@ export default function RequestFormSheet({
               </label>
               <select
                 id="reception-post"
-                className="w-full rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-accent"
+                className="w-full rounded-lg border border-molt-border bg-molt-bg h-[42px] px-3 text-sm text-molt-text outline-none focus:border-molt-accent"
                 value={postId}
                 onChange={(event) => setPostId(event.target.value)}
                 required
@@ -496,7 +459,6 @@ export default function RequestFormSheet({
                   </option>
                 ))}
               </select>
-            </div>
 
             {selectedPost && selectedPostThumbnailUrl ? (
               <div className="flex items-center gap-3 rounded-lg border border-molt-border bg-molt-bg/40 p-3">
@@ -535,12 +497,12 @@ export default function RequestFormSheet({
                 </div>
               </div>
             ) : null}
+            </div>
 
             <fieldset className="space-y-2">
               <legend className="text-xs font-semibold text-molt-muted">{t.reception.sizeLabel}</legend>
               <div className="space-y-2 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
                 <p className="text-xs text-molt-muted">{t.reception.sizeGuideIntro}</p>
-                <p className="text-xs leading-relaxed text-molt-muted">{t.reception.sizeGuideOutro}</p>
               </div>
               <div className="grid grid-cols-3 gap-2">
                 {SIZE_OPTIONS.map((size) => {
@@ -551,7 +513,7 @@ export default function RequestFormSheet({
                       type="button"
                       onClick={() => setSizeMm(size)}
                       className={[
-                        'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
+                        'h-[42px] rounded-lg border px-3 text-sm font-semibold transition-colors',
                         active
                           ? 'border-molt-accent bg-molt-accent text-black'
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
@@ -584,7 +546,7 @@ export default function RequestFormSheet({
                       type="button"
                       onClick={() => setFrameColor(color)}
                       className={[
-                        'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
+                        'h-[42px] rounded-lg border px-3 text-sm font-semibold transition-colors',
                         active
                           ? 'border-molt-accent bg-molt-accent text-black'
                           : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
@@ -597,22 +559,19 @@ export default function RequestFormSheet({
               </div>
             </fieldset>
 
-            <fieldset className="space-y-2">
+            <fieldset className="space-y-1">
+              <legend className="text-xs font-semibold text-molt-muted">{t.reception.previewLabel}</legend>
+              <div className="flex items-center justify-between gap-2 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
+                <p className="text-xs leading-relaxed text-molt-muted">{t.reception.previewHint}</p>
+                <button
+                  type="button"
+                  onClick={() => setSizeCompareOpen(true)}
+                  className="hidden min-[968px]:block shrink-0 text-[10px] text-molt-muted hover:text-molt-text px-2 py-1 rounded border border-molt-border/40 hover:border-molt-border/70 transition-colors whitespace-nowrap"
+                >
+                  {t.reception.previewAllSizes}
+                </button>
+              </div>
               <div className="overflow-hidden rounded-xl border border-molt-border/55 bg-molt-bg/35">
-                <div className="border-b border-molt-border/55 px-3 py-2 flex items-start justify-between gap-2">
-                  <div>
-                    <p className="text-xs font-semibold text-molt-muted">{t.reception.previewLabel}</p>
-                    <p className="mt-1 text-[11px] leading-relaxed text-molt-muted">{t.reception.previewHint}</p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSizeCompareOpen(true)}
-                    className="hidden min-[968px]:block shrink-0 mt-0.5 text-[10px] text-molt-muted hover:text-molt-text px-2 py-1 rounded border border-molt-border/40 hover:border-molt-border/70 transition-colors whitespace-nowrap"
-                  >
-                    {t.reception.previewAllSizes}
-                  </button>
-                </div>
-
                 <div className="px-3 pb-3 pt-3">
                   <div className="relative overflow-hidden rounded-lg border border-molt-border/45 bg-[linear-gradient(180deg,#faf8f2_0%,#f1ede4_68%,#ddd4c3_100%)]" style={{ aspectRatio: '1' }}>
                     <div className="absolute inset-x-0 top-0 h-16 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.75),transparent_70%)]" />
@@ -733,7 +692,7 @@ export default function RequestFormSheet({
                   type="button"
                   onClick={() => setContactType('email')}
                   className={[
-                    'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
+                    'h-[42px] rounded-lg border px-3 text-sm font-semibold transition-colors',
                     contactType === 'email'
                       ? 'border-molt-accent bg-molt-accent text-black'
                       : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
@@ -745,7 +704,7 @@ export default function RequestFormSheet({
                   type="button"
                   onClick={() => setContactType('kakao')}
                   className={[
-                    'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
+                    'h-[42px] rounded-lg border px-3 text-sm font-semibold transition-colors',
                     contactType === 'kakao'
                       ? 'border-molt-accent bg-molt-accent text-black'
                       : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
@@ -757,7 +716,7 @@ export default function RequestFormSheet({
                   type="button"
                   onClick={() => setContactType('phone')}
                   className={[
-                    'rounded-lg border px-3 py-2 text-sm font-semibold transition-colors',
+                    'h-[42px] rounded-lg border px-3 text-sm font-semibold transition-colors',
                     contactType === 'phone'
                       ? 'border-molt-accent bg-molt-accent text-black'
                       : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
@@ -785,7 +744,7 @@ export default function RequestFormSheet({
                       ? t.reception.contactPhonePlaceholder
                       : t.reception.contactKakaoPlaceholder
                 }
-                className="w-full rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-accent"
+                className="w-full rounded-lg border border-molt-border bg-molt-bg h-[42px] px-3 text-sm text-molt-text outline-none focus:border-molt-accent"
               />
             </div>
 
@@ -811,10 +770,15 @@ export default function RequestFormSheet({
               </p>
             ) : null}
 
+            <div className="space-y-1">
+              <p className="text-[11px] leading-relaxed text-molt-muted">{t.reception.sizeGuideOutro}</p>
+              <p className="text-[11px] leading-relaxed text-molt-muted">{t.reception.printColorNote}</p>
+            </div>
+
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-lg border border-molt-accent bg-molt-accent px-4 py-2.5 text-sm font-bold text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-[42px] w-full rounded-lg border border-molt-accent bg-molt-accent px-4 text-sm font-bold text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? t.reception.submitting : t.reception.submit}
             </button>

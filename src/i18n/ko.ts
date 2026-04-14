@@ -154,6 +154,7 @@ const ko: Translations = {
     sizeGuideLine20: "215×215 mm · 두리코 White Velvet 270g",
     sizeGuideLine30: "300×300 mm · 두리코 White Velvet 270g",
     sizeGuideOutro: "고급 인화 후 합판에 부착되며, 작품 보호 기준에 맞춰 마감됩니다.",
+    printColorNote: "인화의 물리적 특성으로 인해 디지털 화면과 실물 간 색감 차이가 발생할 수 있습니다.",
     productTypeLabel: "구성",
     productTypeCard: "오브제",
     productTypeCardFrame: "오브제 + 프레임",

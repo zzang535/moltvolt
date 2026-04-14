@@ -154,6 +154,7 @@ const zh: Translations = {
     sizeGuideLine20: "215×215 mm · Durico White Velvet 270g",
     sizeGuideLine30: "300×300 mm · Durico White Velvet 270g",
     sizeGuideOutro: "高品质输出后会贴附到合板上，并按作品保护标准完成收边。",
+    printColorNote: "由于印刷的物理特性，实物色彩可能与数字屏幕显示有所差异。",
     productTypeLabel: "构成",
     productTypeCard: "艺术品",
     productTypeCardFrame: "艺术品 + 画框",

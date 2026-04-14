@@ -152,6 +152,7 @@ export interface Translations {
     sizeGuideLine20: string;
     sizeGuideLine30: string;
     sizeGuideOutro: string;
+    printColorNote: string;
     productTypeLabel: string;
     productTypeCard: string;
     productTypeCardFrame: string;
@@ -353,6 +354,7 @@ const en: Translations = {
     sizeGuideLine20: "215×215 mm · Durico White Velvet 270g",
     sizeGuideLine30: "300×300 mm · Durico White Velvet 270g",
     sizeGuideOutro: "After premium printing, each work is mounted on plywood and finished for protection.",
+    printColorNote: "Due to the physical nature of printing, colors in the final piece may differ slightly from what you see on screen.",
     productTypeLabel: "Format",
     productTypeCard: "Object",
     productTypeCardFrame: "Object + Frame",

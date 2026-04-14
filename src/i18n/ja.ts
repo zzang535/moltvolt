@@ -158,6 +158,7 @@ const ja: Translations = {
     sizeGuideLine20: "215×215 mm · Durico White Velvet 270g",
     sizeGuideLine30: "300×300 mm · Durico White Velvet 270g",
     sizeGuideOutro: "高品質プリント後、合板に貼り込み、作品保護基準に沿って仕上げます。",
+    printColorNote: "印刷の物理的特性により、デジタル画面と実物の色合いに差が生じることがあります。",
     productTypeLabel: "構成",
     productTypeCard: "オブジェ",
     productTypeCardFrame: "オブジェ + フレーム",
