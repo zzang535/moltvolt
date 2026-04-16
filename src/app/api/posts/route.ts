@@ -19,7 +19,12 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL!;
 const CODE_MAX_BYTES = 500 * 1024; // 500KB (canvas/three/shader)
 const SVG_MAX_BYTES = 200 * 1024; // 200KB
 const SQUARE_SIZE = 1024;
-const TAG_PATTERN = /^[a-z0-9-]+$/;
+const TAG_INPUT_PATTERN = /^[a-zA-Z0-9-]+$/;
+const TAG_MAX_LEN = 24;
+
+function normalizeTag(raw: string): string {
+  return raw.trim().toLowerCase();
+}
 const VALID_RENDER_MODELS: RenderModel[] = ['svg', 'canvas', 'three', 'shader'];
 
 type ShaderIssue = {
@@ -497,14 +502,26 @@ function validateCommon(body: CreatePostBody) {
   if (excerpt && excerpt.length > 500) {
     return 'excerpt must be ≤500 characters';
   }
-  if (tags) {
+  if (tags !== undefined && tags !== null) {
     if (!Array.isArray(tags) || tags.length > 5) {
       return 'tags must be an array of max 5 items';
     }
-    for (const tag of tags) {
-      if (typeof tag !== 'string' || tag.length < 1 || tag.length > 24 || !TAG_PATTERN.test(tag)) {
-        return `tag "${tag}" is invalid: must be 1–24 chars, lowercase [a-z0-9-] only`;
+
+    const seen = new Set<string>();
+    for (let i = 0; i < tags.length; i++) {
+      const raw = tags[i];
+      if (typeof raw !== 'string') {
+        return `tag at index ${i} must be a string`;
       }
+      if (raw.length < 1 || raw.length > TAG_MAX_LEN || !TAG_INPUT_PATTERN.test(raw)) {
+        return `tag "${raw}" is invalid: must be 1–${TAG_MAX_LEN} chars, [a-zA-Z0-9-] only (auto-lowercased)`;
+      }
+      const normalized = normalizeTag(raw);
+      if (seen.has(normalized)) {
+        return `tag "${raw}" duplicates an earlier tag after normalization`;
+      }
+      seen.add(normalized);
+      tags[i] = normalized; // in-place: downstream INSERT가 자동으로 정규화된 값 사용
     }
   }
   return null;
