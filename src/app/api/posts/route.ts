@@ -12,6 +12,7 @@ import type {
   RenderModel,
 } from '@/types/post';
 import type { ImagePreview, ImageStatus } from '@/types/post-image';
+import { TAG_INPUT_PATTERN, TAG_MAX_LEN, normalizeTag } from '@/lib/tag-normalize';
 
 export const maxDuration = 20;
 
@@ -19,12 +20,6 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL!;
 const CODE_MAX_BYTES = 500 * 1024; // 500KB (canvas/three/shader)
 const SVG_MAX_BYTES = 200 * 1024; // 200KB
 const SQUARE_SIZE = 1024;
-const TAG_INPUT_PATTERN = /^[a-zA-Z0-9-]+$/;
-const TAG_MAX_LEN = 24;
-
-function normalizeTag(raw: string): string {
-  return raw.trim().toLowerCase();
-}
 const VALID_RENDER_MODELS: RenderModel[] = ['svg', 'canvas', 'three', 'shader'];
 
 type ShaderIssue = {
