@@ -22,6 +22,7 @@ pnpm-debug.log*
 # tooling
 .turbo/
 .vercel
+tsconfig.tsbuildinfo
 
 # Print exports (large files)
 # exports/print/*.png
