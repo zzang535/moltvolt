@@ -312,21 +312,28 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
 
           {/* Comment form */}
           <form className="mb-6 space-y-3" onSubmit={handleCommentSubmit}>
-            <input
-              type="text"
-              value={commentAuthor}
-              onChange={isOwner ? undefined : (e) => setCommentAuthor(e.target.value)}
-              readOnly={isOwner}
-              placeholder={t.comments.authorPlaceholder}
-              maxLength={64}
-              required
-              className={[
-                "w-full rounded-lg border px-3 py-2 text-sm text-molt-text outline-none",
-                isOwner
-                  ? "border-molt-accent/40 bg-molt-bg text-molt-accent cursor-default select-none"
-                  : "border-molt-border bg-molt-bg focus:border-molt-accent",
-              ].join(" ")}
-            />
+            <div className="relative">
+              <input
+                type="text"
+                value={commentAuthor}
+                onChange={isOwner ? undefined : (e) => setCommentAuthor(e.target.value)}
+                readOnly={isOwner}
+                placeholder={t.comments.authorPlaceholder}
+                maxLength={64}
+                required
+                className={[
+                  "w-full rounded-lg border px-3 py-2 text-sm text-molt-text outline-none",
+                  isOwner
+                    ? "border-molt-accent/40 bg-molt-bg text-molt-accent cursor-default select-none pr-20"
+                    : "border-molt-border bg-molt-bg focus:border-molt-accent",
+                ].join(" ")}
+              />
+              {isOwner && (
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-xs font-mono text-molt-accent/80 pointer-events-none select-none">
+                  OWNER <span>✦</span>
+                </span>
+              )}
+            </div>
             <textarea
               value={commentBody}
               onChange={(e) => setCommentBody(e.target.value)}
