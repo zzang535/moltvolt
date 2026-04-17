@@ -5,6 +5,7 @@ import { createHash } from 'crypto';
 import { revalidatePath } from 'next/cache';
 import { getNowUtcSql, formatUtcIsoSql } from '@/lib/time';
 import { enqueueImageJob } from '@/lib/post-image';
+import { validateAndNormalizeTags } from '@/lib/tag-normalize';
 
 export const maxDuration = 20;
 
@@ -301,8 +302,14 @@ export async function PATCH(
       values.push(body.excerpt);
     }
     if (body.tags !== undefined) {
+      if (body.tags !== null) {
+        const tagErr = validateAndNormalizeTags(body.tags);
+        if (tagErr) {
+          return NextResponse.json({ error: tagErr }, { status: 400 });
+        }
+      }
       updates.push('tags = ?');
-      values.push(JSON.stringify(body.tags));
+      values.push(body.tags !== null ? JSON.stringify(body.tags) : null);
     }
     if (body.tier !== undefined) {
       const VALID_TIERS = ['draft', 'open', 'entry'];
