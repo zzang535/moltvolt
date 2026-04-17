@@ -2,7 +2,7 @@ import { getPost, postToDetailProps } from "@/lib/post-detail";
 import ClaimPreviewClient from "./ClaimPreviewClient";
 
 const FISH_POST_ID = "eb4c45a0-96cb-42f1-a715-ade7e2109bdd";
-const PORTRAIT_POST_ID = "5a4f42e7-c6c2-49b5-889c-68c2c6de5cf0";
+const PORTRAIT_POST_ID = "3dfc9339-5160-45fd-8c4d-ddc97f7e34b7";
 
 export default async function ClaimPreviewPage() {
   const [fishPost, portraitPost] = await Promise.all([
