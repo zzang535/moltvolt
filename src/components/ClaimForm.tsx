@@ -5,6 +5,18 @@ import RenderPreview from "@/components/renderers/RenderPreview";
 import type { PostListItem } from "@/types/post";
 import type { OwnerInfo } from "@/lib/owner-keys";
 
+const shimmerStyles = `
+@keyframes claimShimmer {
+  0%   { box-shadow: 0 0 6px 1px rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.2); }
+  50%  { box-shadow: 0 0 18px 4px rgba(16,185,129,0.45); border-color: rgba(16,185,129,0.7); }
+  100% { box-shadow: 0 0 6px 1px rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.2); }
+}
+.claim-shimmer-ring {
+  animation: claimShimmer 1.6s ease-in-out infinite;
+  border: 1px solid rgba(16,185,129,0.3);
+}
+`;
+
 interface ClaimFormProps {
   postId: string;
   postTitle: string;
@@ -90,7 +102,7 @@ export default function ClaimForm({
 
       if (!res.ok) {
         if (data.error === "already_claimed") {
-          setError("이미 등록된 작품입니다.");
+          setError("이미 소유자가 등록되어 있습니다.");
         } else if (data.error === "invalid_key") {
           setError("유효하지 않은 키입니다.");
         } else {
@@ -105,6 +117,11 @@ export default function ClaimForm({
         edition_total: data.edition_total,
         claimed_at: data.claimed_at,
       };
+
+      if (animation) {
+        setChecked(true);
+        await new Promise((r) => setTimeout(r, 700));
+      }
       onClaimed(result);
     } catch {
       setError("네트워크 오류가 발생했습니다. 다시 시도해주세요.");
@@ -121,7 +138,15 @@ export default function ClaimForm({
 
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
-      <div className="relative w-full aspect-square overflow-hidden border-b border-molt-border">
+      {animation && (
+        <style dangerouslySetInnerHTML={{ __html: shimmerStyles }} />
+      )}
+      <div
+        className={[
+          "relative w-full aspect-square overflow-hidden border-b border-molt-border",
+          animation ? "claim-shimmer-ring" : "",
+        ].join(" ")}
+      >
         <RenderPreview item={postItem} className="h-full w-full" />
       </div>
 

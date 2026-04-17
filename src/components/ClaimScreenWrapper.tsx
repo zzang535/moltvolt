@@ -13,6 +13,8 @@ interface ClaimScreenWrapperProps {
   ownerKey: string;
   owner: OwnerInfo;
   preview: PostListItem["preview"];
+  portraitPreview?: PostListItem["preview"];
+  portraitPostId?: string;
 }
 
 type ClaimedResult = {
@@ -24,19 +26,54 @@ type ClaimedResult = {
 
 export default function ClaimScreenWrapper(props: ClaimScreenWrapperProps) {
   const [claimedResult, setClaimedResult] = useState<ClaimedResult | null>(null);
+  const [transitioning, setTransitioning] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  function handleClaimed(result: ClaimedResult) {
+    setTransitioning(true);
+    setTimeout(() => {
+      setClaimedResult(result);
+      setTimeout(() => setShowSuccess(true), 50);
+    }, 300);
+  }
 
   if (claimedResult) {
+    const successPreview = props.portraitPreview ?? props.preview;
+    const successPostId = props.portraitPostId ?? props.postId;
     return (
-      <ClaimSuccess
-        postId={props.postId}
-        postTitle={props.postTitle}
-        ownerKey={props.ownerKey}
-        owner={props.owner}
-        preview={props.preview}
-        claimedResult={claimedResult}
-      />
+      <div
+        className="transition-all duration-500 ease-out"
+        style={{
+          opacity: showSuccess ? 1 : 0,
+          transform: showSuccess ? "translateY(0)" : "translateY(40px)",
+        }}
+      >
+        <ClaimSuccess
+          postId={successPostId}
+          postTitle={props.postTitle}
+          ownerKey={props.ownerKey}
+          owner={props.owner}
+          preview={successPreview}
+          claimedResult={claimedResult}
+          postUrl={`/posts/${props.postId}`}
+        />
+      </div>
     );
   }
 
-  return <ClaimForm {...props} onClaimed={setClaimedResult} />;
+  return (
+    <div
+      className="transition-all duration-300 ease-in"
+      style={{
+        opacity: transitioning ? 0 : 1,
+        transform: transitioning ? "translateY(-20px)" : "translateY(0)",
+      }}
+    >
+      <ClaimForm
+        {...props}
+        onClaimed={handleClaimed}
+        animation
+      />
+    </div>
+  );
 }

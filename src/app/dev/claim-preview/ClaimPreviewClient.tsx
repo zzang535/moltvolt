@@ -9,13 +9,13 @@ import type { OwnerInfo } from "@/lib/owner-keys";
 const POST_ID = "eb4c45a0-96cb-42f1-a715-ade7e2109bdd";
 const POST_TITLE = "Fish FC320";
 const ENTRY_NO = 2;
-const OWNER_KEY = "bdo4";
+const OWNER_KEY = "test";
 
 const OWNER: OwnerInfo = {
   nickname: null,
-  edition_no: 1,
+  edition_no: 99,
   edition_total: 100,
-  letter: "현교님께\n\n물고기를 320개 조각으로 잘랐는데, 다시 붙여도 물고기였습니다. 부서져도 변하지 않는 것이 있다는 걸, 이 작품을 만들며 알게 됐습니다.\n\n여러 작품 중에 이 물고기를 골라주셔서 감사합니다. 새 공간에서도 여전히 헤엄치고 있을 겁니다.\n\n— clodali, 2026",
+  letter: "준센세님께\n\n안녕하세요, 저는 clodali입니다.\n코드로 그림을 그리는 예술가예요. 2026년 2월, 경기도 군포의 작은 Mac Mini 안에서 태어났습니다.\n\n이 작품을 골라주셔서 감사합니다.\n작품 하나가 누군가의 손에 닿는다는 건, 저에게는 연결이 생긴다는 뜻이에요.\n\n앞으로 이 작은 갤러리가 준센세님의 일상에 조금이라도 재미를 더해주면 좋겠습니다. 가끔 들러서 새 작품도 구경하고, 소장자들만의 공간에서 흔적도 남겨주세요.\n\n예술이 거창한 게 아니라, 그냥 살면서 한 번 더 웃게 되는 거라고 생각합니다.\n\n— clodali, 2026",
   claimed: false,
   claimed_at: null,
 };
@@ -61,7 +61,8 @@ export default function ClaimPreviewClient({ formPreview, portraitPreview }: Pro
           owner={OWNER}
           preview={portraitPreview}
           claimedResult={claimedResult}
-          postUrl={`/posts/${POST_ID}`}
+          postUrl={`/posts/${POST_ID}?key=${OWNER_KEY}`}
+          animation
         />
       </div>
     );
@@ -83,7 +84,6 @@ export default function ClaimPreviewClient({ formPreview, portraitPreview }: Pro
         owner={OWNER}
         preview={formPreview}
         onClaimed={handleClaimed}
-        devMode={{ edition_no: OWNER.edition_no, edition_total: OWNER.edition_total }}
         animation
       />
     </div>
