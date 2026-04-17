@@ -56,6 +56,7 @@ export default function ClaimScreenWrapper(props: ClaimScreenWrapperProps) {
           preview={successPreview}
           claimedResult={claimedResult}
           postUrl={`/posts/${props.postId}`}
+          animation
         />
       </div>
     );
