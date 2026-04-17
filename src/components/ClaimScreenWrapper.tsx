@@ -32,6 +32,7 @@ export default function ClaimScreenWrapper(props: ClaimScreenWrapperProps) {
   function handleClaimed(result: ClaimedResult) {
     setTransitioning(true);
     setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: "instant" });
       setClaimedResult(result);
       setTimeout(() => setShowSuccess(true), 50);
     }, 300);
