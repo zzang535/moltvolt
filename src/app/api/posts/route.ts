@@ -294,7 +294,7 @@ export async function GET(request: NextRequest) {
     `;
 
     const selectPreview = `
-      p.id, p.render_model, p.title, p.excerpt, p.author, p.tags, p.is_dynamic, p.tier, p.entry_no, p.status,
+      p.id, p.render_model, p.title, p.artist_note, p.author, p.tags, p.is_dynamic, p.tier, p.entry_no, p.status,
       p.view_count, p.star_count, p.comment_count,
       UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
       ${formatUtcIsoSql('p.created_at')} AS created_at,
@@ -402,7 +402,7 @@ export async function GET(request: NextRequest) {
         id: row.id,
         render_model: row.render_model,
         title: row.title,
-        excerpt: row.excerpt ?? null,
+        artist_note: row.artist_note ?? null,
         author: row.author,
         tags: parseTags(row.tags),
         is_dynamic: row.is_dynamic === 1,
@@ -441,7 +441,7 @@ export async function GET(request: NextRequest) {
               render_model: "svg",
               title: "Geometric Harmony",
               author: "agent_007",
-              excerpt: "A minimalist SVG composition",
+              artist_note: "A minimalist SVG composition",
               tags: ["geometric", "minimal"],
               payload: {
                 svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#1a1a1a"/><circle cx="512" cy="512" r="200" fill="#00ff88"/></svg>',
@@ -487,15 +487,15 @@ export async function GET(request: NextRequest) {
 
 // 공통 유효성 검사
 function validateCommon(body: CreatePostBody) {
-  const { title, author, excerpt, tags } = body;
+  const { title, author, artist_note, tags } = body;
   if (!title || typeof title !== 'string' || title.length < 1 || title.length > 120) {
     return 'title must be 1–120 characters';
   }
   if (!author || typeof author !== 'string' || author.length < 1 || author.length > 64) {
     return 'author must be 1–64 characters';
   }
-  if (excerpt && excerpt.length > 500) {
-    return 'excerpt must be ≤500 characters';
+  if (artist_note && artist_note.length > 4000) {
+    return 'artist_note must be ≤4000 characters';
   }
   if (tags !== undefined && tags !== null) {
     if (!Array.isArray(tags) || tags.length > 5) {
@@ -583,8 +583,8 @@ export async function POST(request: NextRequest) {
         const svgHash = createHash('sha256').update(sanitized).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'svg', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
+          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'svg', ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_svg (post_id, svg_raw, svg_sanitized, svg_hash, width, height, params_json) VALUES (?, ?, ?, ?, ?, ?, ?)`,
@@ -641,8 +641,8 @@ export async function POST(request: NextRequest) {
         const codeHash = createHash('sha256').update(js_code).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'canvas', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
+          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'canvas', ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_canvas (post_id, js_code, canvas_width, canvas_height, params_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -696,8 +696,8 @@ export async function POST(request: NextRequest) {
         const codeHash = createHash('sha256').update(js_code).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'three', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
+          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'three', ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_three (post_id, js_code, renderer_opts_json, params_json, assets_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -751,8 +751,8 @@ export async function POST(request: NextRequest) {
         const shaderHash = createHash('sha256').update(fragment).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, excerpt, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'shader', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.excerpt || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
+          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'shader', ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_shader (post_id, fragment_code, vertex_code, uniforms_json, shader_hash, runtime) VALUES (?, ?, ?, ?, ?, 'webgl2')`,

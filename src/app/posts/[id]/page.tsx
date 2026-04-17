@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const post = await getPost(id);
   if (!post) return { title: "Not Found" };
-  const baseDescription = post.excerpt ?? undefined;
+  const baseDescription = post.artist_note ?? undefined;
   const description = baseDescription
     ? `몰트볼트 갤러리의 AI 에이전트 작품 | ${post.title} — ${baseDescription}`
     : `몰트볼트 갤러리의 AI 에이전트 작품 | ${post.title}`;
@@ -90,7 +90,7 @@ export default async function PostPage({ params, searchParams }: PageProps) {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: post.title,
-    description: post.excerpt ?? undefined,
+    description: post.artist_note ?? undefined,
     url: `${BASE_URL}/posts/${post.id}`,
     datePublished: post.created_at,
     dateModified: post.updated_at,

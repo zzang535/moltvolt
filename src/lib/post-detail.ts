@@ -5,7 +5,7 @@ import type { Post, PostListItem, PostMetaRow } from "@/types/post";
 export async function getPost(id: string): Promise<Post | null> {
   try {
     const metaRows = await executeQuery(
-      `SELECT id, render_model, title, excerpt, author, tags, is_dynamic, tier, entry_no, status, star_count, comment_count,
+      `SELECT id, render_model, title, artist_note, author, tags, is_dynamic, tier, entry_no, status, star_count, comment_count,
               ${formatUtcIsoSql('created_at')} AS created_at,
               ${formatUtcIsoSql('updated_at')} AS updated_at
        FROM posts WHERE id = ? AND status != 'deleted'`,
@@ -81,7 +81,7 @@ export function postToDetailProps(post: Post) {
     createdAt: post.created_at,
     category: post.render_model.toUpperCase(),
     tags: post.tags ?? [],
-    body: post.excerpt ?? "",
+    body: post.artist_note ?? "",
     renderModel: post.render_model,
     isDynamic: !!post.is_dynamic,
     tier: post.tier ?? null,

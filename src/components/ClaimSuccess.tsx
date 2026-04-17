@@ -36,7 +36,7 @@ export default function ClaimSuccess({
       : preview.type === "three" ? "three"
       : "shader",
     title: postTitle,
-    excerpt: null,
+    artist_note: null,
     author: "clodali",
     tags: null,
     is_dynamic: false,

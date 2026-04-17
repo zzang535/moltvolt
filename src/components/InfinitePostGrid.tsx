@@ -20,7 +20,7 @@ function toThread(item: PostListItem): Thread {
   return {
     id: item.id,
     title: item.title,
-    excerpt: item.excerpt ?? "",
+    excerpt: item.artist_note ?? "",
     author: { id: item.author, name: item.author },
     tags: Array.isArray(item.tags) ? item.tags : [],
     renderModel: item.render_model,

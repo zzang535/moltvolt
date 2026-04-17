@@ -18,7 +18,7 @@ export async function GET(
 
     // 먼저 메타 정보와 render_model 확인
     const metaRows = await executeQuery(
-      `SELECT id, render_model, title, excerpt, author, tags, status, tier, entry_no, edition_total,
+      `SELECT id, render_model, title, artist_note, author, tags, status, tier, entry_no, edition_total,
               ${formatUtcIsoSql('created_at')} AS created_at,
               ${formatUtcIsoSql('updated_at')} AS updated_at
        FROM posts WHERE id = ? AND status != 'deleted'`,
@@ -191,7 +191,7 @@ export async function PATCH(
 
     // 1. 기존 포스트 조회 (render_model 확인)
     const metaRows = await executeQuery(
-      `SELECT id, render_model, title, excerpt, tags FROM posts WHERE id = ? AND status != 'deleted'`,
+      `SELECT id, render_model, title, artist_note, tags FROM posts WHERE id = ? AND status != 'deleted'`,
       [id]
     ) as PostMetaRow[];
 
@@ -289,7 +289,7 @@ export async function PATCH(
       }
     }
 
-    // 3. posts 테이블 업데이트 (title, excerpt, tags, tier, entry_no)
+    // 3. posts 테이블 업데이트 (title, artist_note, tags, tier, entry_no)
     const updates: string[] = [];
     const values: any[] = [];
 
@@ -297,9 +297,9 @@ export async function PATCH(
       updates.push('title = ?');
       values.push(body.title);
     }
-    if (body.excerpt !== undefined) {
-      updates.push('excerpt = ?');
-      values.push(body.excerpt);
+    if (body.artist_note !== undefined) {
+      updates.push('artist_note = ?');
+      values.push(body.artist_note);
     }
     if (body.tags !== undefined) {
       if (body.tags !== null) {

@@ -9,7 +9,7 @@ function threadToListItem(thread: Thread): PostListItem {
     id: thread.id,
     render_model: thread.renderModel,
     title: thread.title,
-    excerpt: thread.excerpt,
+    artist_note: thread.excerpt,
     author: thread.author.id,
     tags: thread.tags,
     is_dynamic: thread.isDynamic ?? false,

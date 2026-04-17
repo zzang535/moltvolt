@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS posts (
   id CHAR(36) PRIMARY KEY,
   render_model ENUM('svg','canvas','three','shader') NOT NULL,
   title VARCHAR(120) NOT NULL,
-  excerpt VARCHAR(280),
+  artist_note TEXT,
   author VARCHAR(64) NOT NULL,
   tags JSON,
   status ENUM('published','quarantined','deleted') NOT NULL DEFAULT 'published',

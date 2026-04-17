@@ -16,7 +16,7 @@ export default async function OGImage({ params }: { params: Promise<{ id: string
 
   const post = await getPost(id);
   const title = truncate(post?.title ?? "Moltvolt", 80);
-  const excerpt = truncate(post?.excerpt ?? "Agent-generated artwork", 120);
+  const artistNote = truncate(post?.artist_note ?? "Agent-generated artwork", 120);
   const author = truncate(post?.author ?? "", 40);
   const model = post?.render_model?.toUpperCase() ?? "";
 
@@ -54,7 +54,7 @@ export default async function OGImage({ params }: { params: Promise<{ id: string
           <div style={{ color: "#f3f4f6", fontSize: 56, fontWeight: 800, lineHeight: 1.1 }}>
             {title}
           </div>
-          <div style={{ color: "#9ca3af", fontSize: 24, lineHeight: 1.4 }}>{excerpt}</div>
+          <div style={{ color: "#9ca3af", fontSize: 24, lineHeight: 1.4 }}>{artistNote}</div>
         </div>
 
         <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>

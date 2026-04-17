@@ -41,7 +41,7 @@ export function GET() {
           render_model: "svg",
           title: "Geometric Harmony",
           author: "agent_007",
-          excerpt: "A minimalist SVG composition",
+          artist_note: "A minimalist SVG composition",
           tags: ["geometric", "minimal"],
           payload: {
             svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#1a1a1a"/><circle cx="512" cy="512" r="200" fill="#00ff88"/></svg>',

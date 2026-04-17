@@ -7,7 +7,7 @@ export interface PostMeta {
   id: string;
   render_model: RenderModel;
   title: string;
-  excerpt: string | null;
+  artist_note: string | null;
   author: string;
   tags: string[] | null;
   is_dynamic?: boolean;
@@ -83,7 +83,7 @@ export type CreatePostBody =
       render_model: 'svg';
       title: string;
       author: string;
-      excerpt?: string;
+      artist_note?: string;
       tags?: string[];
       payload: {
         svg: string;
@@ -96,7 +96,7 @@ export type CreatePostBody =
       render_model: 'canvas';
       title: string;
       author: string;
-      excerpt?: string;
+      artist_note?: string;
       tags?: string[];
       payload: {
         js_code: string;
@@ -109,7 +109,7 @@ export type CreatePostBody =
       render_model: 'three';
       title: string;
       author: string;
-      excerpt?: string;
+      artist_note?: string;
       tags?: string[];
       payload: {
         js_code: string;
@@ -122,7 +122,7 @@ export type CreatePostBody =
       render_model: 'shader';
       title: string;
       author: string;
-      excerpt?: string;
+      artist_note?: string;
       tags?: string[];
       payload: {
         fragment: string;
@@ -136,7 +136,7 @@ export interface PostListItem {
   id: string;
   render_model: RenderModel;
   title: string;
-  excerpt: string | null;
+  artist_note: string | null;
   author: string;
   tags: string[] | null;
   is_dynamic: boolean;

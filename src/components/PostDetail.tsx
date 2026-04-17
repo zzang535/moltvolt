@@ -205,7 +205,7 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
     id: post.id,
     render_model: post.renderModel,
     title: post.title,
-    excerpt: null,
+    artist_note: null,
     author: post.author.name,
     tags: post.tags,
     is_dynamic: false,
