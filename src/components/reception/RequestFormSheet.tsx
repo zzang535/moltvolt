@@ -42,6 +42,60 @@ const PREVIEW_PX_PER_CM_DESKTOP = PREVIEW_PX_PER_CM_MOBILE * 2;
 const FRAMED_BORDER_CM = 1.8;
 const PREVIEW_MEASUREMENT_GAP_PX = 0;
 
+// QR 매트릭스 — placeholder URL: https://moltvolt.xyz/posts/sample?key=demo
+// qrcode npm 패키지로 추출한 29x29 모듈 매트릭스 (errorCorrectionLevel: M)
+const QR_MATRIX: number[][] = [[1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1],[1,0,0,0,0,0,1,0,1,0,1,1,1,0,1,0,1,0,1,0,1,0,1,0,0,0,0,0,1],[1,0,1,1,1,0,1,0,0,0,0,0,0,1,1,0,0,0,1,1,0,0,1,0,1,1,1,0,1],[1,0,1,1,1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,0,1,0,1,0,1,1,1,0,1],[1,0,1,1,1,0,1,0,0,1,0,1,1,1,0,1,1,1,1,1,0,0,1,0,1,1,1,0,1],[1,0,0,0,0,0,1,0,0,0,0,1,0,1,1,0,0,1,0,1,1,0,1,0,0,0,0,0,1],[1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,1,1,0,1,1,0,0,1,0,1,1,1,0,0,0,0,0,0,0,0,0],[1,0,1,1,0,1,1,1,0,0,0,1,0,0,1,1,1,1,1,0,0,0,1,0,0,1,0,1,1],[0,1,0,1,1,1,0,0,1,0,1,0,0,0,0,0,1,0,0,1,0,0,1,1,1,0,0,0,1],[0,1,1,1,0,0,1,0,0,1,1,1,1,0,0,0,1,1,1,0,1,1,0,1,0,0,1,1,0],[1,0,0,1,0,0,0,1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,0,1],[1,0,0,1,1,1,1,0,0,1,1,0,0,1,1,0,1,1,0,1,1,0,0,1,0,1,1,0,0],[0,0,1,1,0,0,0,1,1,1,0,1,1,0,1,1,0,1,1,1,0,0,1,0,0,0,1,1,1],[0,0,0,0,1,1,1,1,0,1,1,0,1,1,1,0,0,1,0,1,1,1,0,0,0,0,1,1,1],[0,0,0,0,1,0,0,1,0,0,0,0,0,0,1,1,1,0,0,0,0,0,1,1,0,0,0,1,0],[1,1,1,0,0,1,1,1,0,1,1,1,0,1,0,0,0,0,0,1,0,1,0,1,1,1,0,1,0],[0,0,0,1,1,0,0,1,1,1,1,1,1,0,0,1,0,1,0,0,1,0,0,1,0,1,1,1,0],[1,0,1,0,0,0,1,1,1,0,1,0,1,0,1,1,0,1,0,0,0,0,1,1,0,0,1,0,0],[0,0,1,1,0,0,0,1,0,1,0,0,1,0,0,0,1,1,1,0,1,0,0,0,1,0,1,0,0],[0,1,1,1,0,0,1,0,1,1,1,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,0,0],[0,0,0,0,0,0,0,0,1,1,1,1,1,1,0,0,1,0,0,1,1,0,0,0,1,1,1,1,1],[1,1,1,1,1,1,1,0,1,0,1,1,0,1,0,0,0,0,0,1,1,0,1,0,1,1,0,1,0],[1,0,0,0,0,0,1,0,1,0,0,0,1,1,1,0,1,0,1,0,1,0,0,0,1,1,0,0,0],[1,0,1,1,1,0,1,0,0,1,0,1,1,0,0,1,1,1,0,0,1,1,1,1,1,0,1,1,1],[1,0,1,1,1,0,1,0,1,1,1,1,0,0,1,1,1,1,0,0,0,1,0,1,1,1,0,0,1],[1,0,1,1,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,1,0,1],[1,0,0,0,0,0,1,0,0,1,1,0,0,0,1,1,1,0,0,0,1,0,0,1,1,1,0,1,0],[1,1,1,1,1,1,1,0,1,0,0,1,0,0,0,1,0,0,1,0,1,0,0,0,1,0,0,1,0]];
+
+// QR 박스 규격 (PIECE-TAG.md 기준)
+const QR_BOX_MM = 17.6;   // 박스 외부 노출 영역
+const QR_INSET_MM = 2;     // 프레임 모서리에서 안쪽 여백
+
+function QrTagPreview({ pxPerMm }: { pxPerMm: number }) {
+  const boxPx = Math.round(QR_BOX_MM * pxPerMm);
+  const paddingPx = Math.round(1 * pxPerMm);
+  const qrPx = boxPx - paddingPx * 2;
+  const n = QR_MATRIX.length; // 29
+  const cellPx = qrPx / n;
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        bottom: `${Math.round(QR_INSET_MM * pxPerMm)}px`,
+        left: `${Math.round(QR_INSET_MM * pxPerMm)}px`,
+        width: `${boxPx}px`,
+        height: `${boxPx}px`,
+        background: '#ffffff',
+        padding: `${paddingPx}px`,
+        boxSizing: 'border-box',
+      }}
+    >
+      <svg
+        width={qrPx}
+        height={qrPx}
+        viewBox={`0 0 ${n} ${n}`}
+        xmlns="http://www.w3.org/2000/svg"
+        shapeRendering="crispEdges"
+      >
+        {QR_MATRIX.map((row, rowIdx) =>
+          row.map((cell, colIdx) =>
+            cell === 1 ? (
+              <rect
+                key={`${rowIdx}-${colIdx}`}
+                x={colIdx}
+                y={rowIdx}
+                width={1}
+                height={1}
+                fill="#000000"
+              />
+            ) : null
+          )
+        )}
+      </svg>
+    </div>
+  );
+}
+
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
@@ -347,6 +401,7 @@ export default function RequestFormSheet({
                               </span>
                               {/* 마트보드 */}
                               <div className="relative z-10 w-full h-full flex items-center justify-center" style={{ backgroundColor: matBoardColor }}>
+                                <QrTagPreview pxPerMm={pxPerMm} />
                                 <div
                                   className="relative bg-[#c8c0b4]"
                                   style={{ width: `${artworkPx}px`, height: `${Math.round(artworkPx * CARD_ASPECT_RATIO)}px` }}
@@ -615,6 +670,7 @@ export default function RequestFormSheet({
                           {framedHeightMeasurementLabel}
                         </span>
                         <div className="relative z-10 h-full w-full rounded-[0.03rem] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]" style={{ borderWidth: '1px', borderStyle: 'solid', borderColor: matBoardBorder, background: matBoardGradient }}>
+                          <QrTagPreview pxPerMm={previewPxPerMm} />
                           <div
                             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
                             style={{
