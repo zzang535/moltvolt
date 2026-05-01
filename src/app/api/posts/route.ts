@@ -296,7 +296,7 @@ export async function GET(request: NextRequest) {
     const selectPreview = `
       p.id, p.render_model, p.title, p.artist_note, p.author, p.tags, p.is_dynamic, p.tier, p.entry_no, p.status,
       p.view_count, p.star_count, p.comment_count,
-      UNIX_TIMESTAMP(p.created_at) AS created_at_ts,
+      UNIX_TIMESTAMP(COALESCE(p.promoted_at, p.created_at)) AS promoted_at_ts,
       ${formatUtcIsoSql('p.created_at')} AS created_at,
       ${formatUtcIsoSql('p.updated_at')} AS updated_at,
       pi.status AS image_status,
@@ -338,8 +338,11 @@ export async function GET(request: NextRequest) {
           ${tierFilter}
           ${spaceFilter}
           ${collectibleFilter}
-          AND (UNIX_TIMESTAMP(p.created_at) < ? OR (UNIX_TIMESTAMP(p.created_at) = ? AND p.id < ?))
-        ORDER BY p.created_at DESC, p.id DESC
+          AND (
+            UNIX_TIMESTAMP(COALESCE(p.promoted_at, p.created_at)) < ?
+            OR (UNIX_TIMESTAMP(COALESCE(p.promoted_at, p.created_at)) = ? AND p.id < ?)
+          )
+        ORDER BY COALESCE(p.promoted_at, p.created_at) DESC, p.created_at DESC, p.id DESC
         LIMIT ${limit + 1}
       `;
 
@@ -353,7 +356,7 @@ export async function GET(request: NextRequest) {
           ${tierFilter}
           ${spaceFilter}
           ${collectibleFilter}
-        ORDER BY p.created_at DESC, p.id DESC
+        ORDER BY COALESCE(p.promoted_at, p.created_at) DESC, p.created_at DESC, p.id DESC
         LIMIT ${limit + 1}
       `;
 
@@ -364,7 +367,7 @@ export async function GET(request: NextRequest) {
       view_count: number;
       star_count: number;
       comment_count: number;
-      created_at_ts: number;
+      promoted_at_ts: number;
       is_dynamic: number;
       tier: string | null;
       entry_no: number | null;
@@ -421,7 +424,7 @@ export async function GET(request: NextRequest) {
     const lastItem = items[items.length - 1];
     const lastRow = rows[items.length - 1];
     const nextCursor = hasMore && lastItem && lastRow
-      ? encodeCursor(lastRow.created_at_ts, lastItem.id)
+      ? encodeCursor(lastRow.promoted_at_ts, lastItem.id)
       : null;
 
     return NextResponse.json({
@@ -583,8 +586,8 @@ export async function POST(request: NextRequest) {
         const svgHash = createHash('sha256').update(sanitized).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'svg', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
+          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at, promoted_at) VALUES (?, 'svg', ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_svg (post_id, svg_raw, svg_sanitized, svg_hash, width, height, params_json) VALUES (?, ?, ?, ?, ?, ?, ?)`,
@@ -641,8 +644,8 @@ export async function POST(request: NextRequest) {
         const codeHash = createHash('sha256').update(js_code).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'canvas', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
+          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at, promoted_at) VALUES (?, 'canvas', ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_canvas (post_id, js_code, canvas_width, canvas_height, params_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -696,8 +699,8 @@ export async function POST(request: NextRequest) {
         const codeHash = createHash('sha256').update(js_code).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'three', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
+          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at, promoted_at) VALUES (?, 'three', ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_three (post_id, js_code, renderer_opts_json, params_json, assets_json, code_hash) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -751,8 +754,8 @@ export async function POST(request: NextRequest) {
         const shaderHash = createHash('sha256').update(fragment).digest('hex');
 
         await executeQuery(
-          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at) VALUES (?, 'shader', ?, ?, ?, ?, ?, ?, ?)`,
-          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc]
+          `INSERT INTO posts (id, render_model, title, artist_note, author, tags, is_dynamic, created_at, updated_at, promoted_at) VALUES (?, 'shader', ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [id, body.title, body.artist_note || null, body.author, tagsJson, isDynamic ? 1 : 0, nowUtc, nowUtc, nowUtc]
         );
         await executeQuery(
           `INSERT INTO post_shader (post_id, fragment_code, vertex_code, uniforms_json, shader_hash, runtime) VALUES (?, ?, ?, ?, ?, 'webgl2')`,

@@ -189,11 +189,11 @@ export async function PATCH(
     const { id } = await params;
     const body = await request.json();
 
-    // 1. 기존 포스트 조회 (render_model 확인)
+    // 1. 기존 포스트 조회 (render_model + 현재 tier 확인)
     const metaRows = await executeQuery(
-      `SELECT id, render_model, title, artist_note, tags FROM posts WHERE id = ? AND status != 'deleted'`,
+      `SELECT id, render_model, title, artist_note, tags, tier FROM posts WHERE id = ? AND status != 'deleted'`,
       [id]
-    ) as PostMetaRow[];
+    ) as (PostMetaRow & { tier: string | null })[];
 
     if (!metaRows || metaRows.length === 0) {
       return NextResponse.json({ error: 'Post not found' }, { status: 404 });
@@ -321,6 +321,11 @@ export async function PATCH(
       }
       updates.push('tier = ?');
       values.push(body.tier);
+      // tier가 실제로 변경될 때만 promoted_at 갱신 (같은 값이면 정렬 끌어올림 방지)
+      if (body.tier !== meta.tier) {
+        updates.push('promoted_at = ?');
+        values.push(getNowUtcSql());
+      }
     }
     if (body.entry_no !== undefined) {
       if (body.entry_no !== null) {
