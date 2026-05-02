@@ -8,5 +8,11 @@
 -- - .claude/skills/artwork/render-for-objet.md (프린트 px)
 -- - 가격은 동일 유지 (S 39000 / M 59000 / L 89000)
 
+-- ENUM 변경 전 임시 VARCHAR 전환 (MySQL ENUM은 기존 값이 새 ENUM에 없으면 ALTER 시 truncation)
+ALTER TABLE reception_requests MODIFY COLUMN size_mm VARCHAR(10) NOT NULL;
+
 UPDATE reception_requests SET size_mm = '220' WHERE size_mm = '215';
 UPDATE reception_requests SET size_mm = '325' WHERE size_mm = '300';
+
+-- 새 ENUM으로 재설정
+ALTER TABLE reception_requests MODIFY COLUMN size_mm ENUM('150','220','325') NOT NULL;
