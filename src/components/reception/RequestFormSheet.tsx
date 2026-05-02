@@ -20,22 +20,20 @@ interface RequestFormSheetProps {
   onRegisterOpen?: (openFn: () => void) => void;
 }
 
-const SIZE_OPTIONS: ReceptionSizeMm[] = ['150', '215', '300'];
+const SIZE_OPTIONS: ReceptionSizeMm[] = ['150', '220', '325'];
 const FRAME_COLOR_OPTIONS: ReceptionFrameColor[] = ['white', 'natural_wood'];
-const SIZE_LABELS: Record<ReceptionSizeMm, string> = { '150': 'S', '215': 'M', '300': 'L' };
-const SIZE_HEIGHT_MM: Record<ReceptionSizeMm, string> = { '150': '150', '215': '215', '300': '300' };
+const SIZE_LABELS: Record<ReceptionSizeMm, string> = { '150': 'S', '220': 'M', '325': 'L' };
+const SIZE_HEIGHT_MM: Record<ReceptionSizeMm, string> = { '150': '150', '220': '220', '325': '325' };
 const CARD_ASPECT_RATIO = 1;
 const FRAMED_PAPER_DIMENSIONS_MM: Record<ReceptionSizeMm, { width: number; height: number }> = {
   '150': { width: 201, height: 286 },
-  '215': { width: 286, height: 409 },
-  '300': { width: 409, height: 584 },
+  '220': { width: 286, height: 409 },
+  '325': { width: 409, height: 584 },
 };
-// 프레임 뷰에서 좌우 여백을 ~25/30/35mm로 맞추기 위한 임시 카드 크기 오버라이드
-// 실제 카드 사이즈(SIZE_OPTIONS 등)는 변경하지 않음
 const FRAMED_CARD_SIZE_MM: Record<ReceptionSizeMm, number> = {
-  '150': 150, // 용지 대비 39.1%
-  '215': 215, // 용지 대비 39.5%
-  '300': 300, // 용지 대비 38.9%
+  '150': 150,
+  '220': 220,
+  '325': 325,
 };
 const PREVIEW_PX_PER_CM_MOBILE = 4.2;
 const PREVIEW_PX_PER_CM_DESKTOP = PREVIEW_PX_PER_CM_MOBILE * 2;
@@ -128,7 +126,7 @@ export default function RequestFormSheet({
   }, [onRegisterOpen]);
   const [postId, setPostId] = useState(initialPostId ?? '');
   const [nickname, setNickname] = useState('');
-  const [sizeMm, setSizeMm] = useState<ReceptionSizeMm>('215');
+  const [sizeMm, setSizeMm] = useState<ReceptionSizeMm>('220');
   const [frameColor, setFrameColor] = useState<ReceptionFrameColor>('white');
   const [contactType, setContactType] = useState<ReceptionContactType>('email');
   const [contactValue, setContactValue] = useState('');
@@ -244,7 +242,7 @@ export default function RequestFormSheet({
 
   function resetForm() {
     setNickname('');
-    setSizeMm('215');
+    setSizeMm('220');
     setFrameColor('white');
     setContactType('email');
     setContactValue('');
@@ -343,7 +341,7 @@ export default function RequestFormSheet({
 
             {(() => {
               const pxPerMm = 0.65;
-              const sizes = ['150', '215', '300'] as ReceptionSizeMm[];
+              const sizes = ['150', '220', '325'] as ReceptionSizeMm[];
               const labels = ['S', 'M', 'L'];
               const labelStyle = {
                 fontSize: '10px',

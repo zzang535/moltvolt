@@ -1,4 +1,4 @@
-export type ReceptionSizeMm = '150' | '215' | '300';
+export type ReceptionSizeMm = '150' | '220' | '325';
 export type ReceptionContactType = 'email' | 'kakao' | 'phone';
 export type ReceptionFrameColor = 'white' | 'natural_wood';
 

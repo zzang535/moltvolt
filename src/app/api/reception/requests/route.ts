@@ -14,7 +14,7 @@ import type {
   ReceptionSizeMm,
 } from '@/types/reception';
 
-const VALID_SIZES: ReceptionSizeMm[] = ['150', '215', '300'];
+const VALID_SIZES: ReceptionSizeMm[] = ['150', '220', '325'];
 const VALID_CONTACT_TYPES: ReceptionContactType[] = ['email', 'kakao', 'phone'];
 const VALID_FRAME_COLORS: ReceptionFrameColor[] = ['white', 'natural_wood'];
 const DEFAULT_LIMIT = 12;
@@ -63,7 +63,7 @@ function validateBody(body: CreateReceptionRequestBody): string | null {
   }
 
   if (!VALID_SIZES.includes(body.size_mm)) {
-    return 'size_mm must be one of 150, 215, 300';
+    return 'size_mm must be one of 150, 220, 325';
   }
 
   if (!VALID_FRAME_COLORS.includes(body.frame_color)) {
