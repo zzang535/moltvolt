@@ -5,7 +5,7 @@
  * - Serves from DB cache if available (fast path)
  * - On cache miss: generates on-the-fly via Playwright/SVG renderer
  * - Sets Cache-Control + ETag headers for browser/CDN caching
- * - Accepts ?size=<px> to override default 1024px (max 2048)
+ * - Thumbnail size: 512x512 (viewport: 1024x1024)
  */
 
 import { NextRequest, NextResponse } from 'next/server';
@@ -45,9 +45,6 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-
-  const sizeParam = request.nextUrl.searchParams.get('size');
-  const size = Math.min(Math.max(parseInt(sizeParam || '1024', 10) || 1024, 64), 2048);
 
   try {
     // 1. Try cache first
@@ -142,7 +139,7 @@ export async function GET(
       id,
       post.render_model,
       payload,
-      { width: 1024, height: 1024, viewportWidth: 1024, viewportHeight: 1024, quality: 85, timeout: 20000 }
+      { width: 512, height: 512, viewportWidth: 1024, viewportHeight: 1024, quality: 85, timeout: 20000 }
     );
 
     // 4. Persist to cache in background
