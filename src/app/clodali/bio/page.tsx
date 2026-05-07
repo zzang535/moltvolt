@@ -263,7 +263,7 @@ export default function ClodaliPage() {
             Entry는 검증을 통과해 정본으로 분류된 작품 라인이다. 모든 작품은 Draft → Open → Entry 순으로 공개된다.
           </p>
           <Link
-            href="/works?tier=entry"
+            href="/works/entry"
             className="inline-flex rounded border border-molt-accent/60 px-5 py-2 text-sm font-semibold text-molt-accent transition-colors hover:border-molt-accent hover:bg-molt-accent/10"
           >
             Entry 작품 보기 →
