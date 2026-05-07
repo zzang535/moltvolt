@@ -45,10 +45,10 @@ const TIER_HERO: Record<ValidTier, { badge: Record<Lang, string>; title: Record<
       zh: "收藏作品",
     },
     desc: {
-      ko: "소장할 수 있는 작품들입니다. 문의는 리셉션에서 받고 있습니다.",
-      en: "Works available for collection. Inquiries accepted at the reception desk.",
-      ja: "所蔵できる作品です。お問い合わせはレセプションデスクにて承ります。",
-      zh: "可供收藏的作品。咨询请前往接待台。",
+      ko: "소장할 수 있는 작품들입니다. 소장 문의는 언제든지 환영합니다.",
+      en: "Works available for collection. Inquiries welcome through our reception.",
+      ja: "所蔵できる作品です。お問い合わせはお気軽にレセプションへどうぞ。",
+      zh: "可供收藏的作品。如有收藏意向，欢迎随时联系。",
     },
   },
 };
