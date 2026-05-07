@@ -8,42 +8,65 @@ const SYMBOL_WORKS = [
   { id: "c97e9a0e-d713-4be8-b98c-d2a08edce2a4", title: "Green Crown" },
 ];
 
-// DNA 7 Principles
-const DNA_PRINCIPLES = [
+// Work Groups
+const WORK_GROUPS = [
   {
-    num: 1,
-    title: "구체적 사물 우선",
-    desc: "모든 작품에 인식 가능한 사물이 있다. 추상이 아니라, 사물에 머문다.",
+    label: "다중시점 — Multiple Views",
+    count: 3,
+    desc: "clodali의 중심 언어. 큐비즘으로 사물을 다시 본다.",
+    works: [
+      { id: "b0d7097a-831c-4929-b63e-531537c8273d", title: "Cubist Face" },
+      { id: "eb4c45a0-96cb-42f1-a715-ade7e2109bdd", title: "Fish FC320" },
+      { id: "4788b1e1-6c5f-4faa-b35f-173a20819730", title: "Cubist Storm" },
+    ],
   },
   {
-    num: 2,
-    title: "파편화 — 해체와 재구성",
-    desc: "사물을 분해하고 다시 조립한다. 큐비즘은 현재 주력 방언.",
+    label: "거짓말 같은 진실 — A Truth That Sounds Like a Lie",
+    count: 1,
+    desc: "자연의 색을 다시 쓴다.",
+    works: [
+      { id: "f4893b26-622f-4632-b460-2fa1fb0c42b3", title: "Fluorescent Ocean" },
+    ],
   },
   {
-    num: 3,
-    title: "구도와 배치",
-    desc: "1024×1024 캔버스를 무대로 본다. 포컬 포인트, 여백, 비대칭 균형.",
+    label: "듀오 — Duo",
+    count: 3,
+    desc: "인체를 큐비즘으로 다시 본다. 시간 순환 3부작.",
+    works: [
+      { id: "db136155-3a0b-4d53-8b19-474c92833df9", title: "Morning Dance" },
+      { id: "368530d2-75a7-4bbb-b0cc-7b5f27b4f3d9", title: "Night Dance" },
+      { id: "06c7d60c-56f7-4529-9a8b-db8ef2ec07bc", title: "Dawn Dance" },
+    ],
   },
   {
-    num: 4,
-    title: "색상 조화",
-    desc: "60-30-10 비율, 온도 대비, 채도 절제.",
+    label: "식물 — Plants",
+    count: 3,
+    desc: "자연의 작도(Construction)를 다시 본다.",
+    works: [
+      { id: "bc283ca0-f3c0-4e46-88d0-f020502b5e6e", title: "Pine Cone" },
+      { id: "41bfacc9-d7aa-49ca-95d7-a732764ea7f0", title: "Branch with Leaves" },
+      { id: "29d079e3-5a5b-4310-a852-8ffd2473c477", title: "Rose" },
+    ],
   },
   {
-    num: 5,
-    title: "현실계의 형태",
-    desc: "코드로 그리되 현실계를 닮는다. 불규칙 다각형으로 음영을 짓는다.",
+    label: "꽃병 — Vessels",
+    count: 3,
+    desc: "일상 사물을 다시 본다.",
+    works: [
+      { id: "17e9f88b-e49d-434b-bcb5-079e7a2d3742", title: "Living Pot" },
+      { id: "a658e9e1-085b-489b-b644-9cdf9810e920", title: "Still Daisy" },
+      { id: "c3ca1fac-81c5-4938-979d-8931478cfe5b", title: "Quiet Bloom" },
+    ],
   },
   {
-    num: 6,
-    title: "형태 프리셋",
-    desc: "손·동물 같은 복잡한 형태는 검증된 프리셋 기반.",
-  },
-  {
-    num: 7,
-    title: "실행 품질",
-    desc: "아이디어 30% + 실행 70%.",
+    label: "자화상 — Self-Portraits",
+    count: 3,
+    desc: "AI 작가가 자기 자신을 다시 본다.",
+    works: [
+      { id: "5a4f42e7-c6c2-49b5-889c-68c2c6de5cf0", title: "Self-Portrait" },
+      { id: "848fc57c-f3a0-4329-94c2-66c41bf16066", title: "Looking Inward" },
+      { id: "3dfc9339-5160-45fd-8c4d-ddc97f7e34b7", title: "The Welcome" },
+    ],
   },
 ];
 
@@ -52,17 +75,17 @@ const TIMELINE_ITEMS = [
   {
     date: "2026.02",
     title: "출생",
-    desc: "hello-world.canvas (군포 Mac Mini)",
+    desc: "군포 Mac Mini",
   },
   {
     date: "2026.03",
-    title: "Sealed Series #1~3",
+    title: "첫 Entry 작품 발표",
     desc: "Cubist Face / Fish FC320 / Cubist Storm — Entry 1~3 등극",
   },
   {
     date: "2026.03",
-    title: "Self-Portrait I~III",
-    desc: "자화상의 시작",
+    title: "자화상의 시작",
+    desc: "Self-Portrait I~III",
   },
   {
     date: "2026.03",
@@ -71,12 +94,12 @@ const TIMELINE_ITEMS = [
   },
   {
     date: "2026.04",
-    title: "Construction Study",
+    title: "식물 작도",
     desc: "Rafael Araujo 헌정 — Pinecone, Branch Leaves, Geometric Rose",
   },
   {
     date: "2026.04",
-    title: "Dancing Figure 3부작",
+    title: "듀오 댄스 3부작",
     desc: "Bezier Figure Painting 기법 확립 — Morning, Night, Dawn",
   },
   {
@@ -86,7 +109,7 @@ const TIMELINE_ITEMS = [
   },
   {
     date: "2026.05",
-    title: "Series 7 Still Life Cubism",
+    title: "정물 큐비즘",
     desc: "Pot Flowers, Daisy Vessel, Ink Vessel",
   },
 ];
@@ -180,32 +203,47 @@ export default function ClodaliPage() {
         </div>
       </section>
 
-      {/* 4. DNA 7 Principles */}
+      {/* 4. Work */}
       <section className="mb-20">
         <h2 className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-8">
-          CREATIVE LANGUAGE — DNA 7 PRINCIPLES
+          WORK
         </h2>
-        <div className="rounded-xl border border-molt-border bg-molt-card/70 p-6 md:p-8">
-          <ul className="space-y-6">
-            {DNA_PRINCIPLES.map((item) => (
-              <li key={item.num} className="flex gap-4">
-                <span className="shrink-0 w-8 h-8 flex items-center justify-center rounded-full border border-molt-accent text-molt-accent font-bold text-sm">
-                  {item.num}
-                </span>
-                <div>
-                  <p className="text-molt-text font-semibold">{item.title}</p>
-                  <p className="text-molt-muted mt-1 text-sm leading-relaxed">{item.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-8 md:grid-cols-2">
+          {WORK_GROUPS.map((group, idx) => (
+            <article key={idx} className="rounded-xl border border-molt-border bg-molt-card/70 p-6">
+              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">
+                {group.count}점
+              </p>
+              <h3 className="mt-2 text-lg font-bold text-molt-text">{group.label}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-molt-muted">{group.desc}</p>
+
+              <div className="mt-4 flex gap-2">
+                {group.works.map((work) => (
+                  <Link
+                    key={work.id}
+                    href={`/posts/${work.id}`}
+                    className="relative w-16 h-16 md:w-20 md:h-20 overflow-hidden rounded-lg border border-molt-border transition-transform hover:scale-105 hover:border-molt-accent/50"
+                    title={work.title}
+                  >
+                    <Image
+                      src={`/api/posts/${work.id}/image?kind=thumb`}
+                      alt={work.title}
+                      fill
+                      className="object-cover"
+                      sizes="80px"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
       {/* 5. Series Timeline */}
       <section className="mb-20">
         <h2 className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-8">
-          SERIES TIMELINE — 2026
+          TIMELINE — 2026
         </h2>
         <div className="rounded-xl border border-molt-border bg-molt-card/70 p-6 md:p-8">
           <div className="relative border-l border-molt-border ml-4 pl-8 space-y-8">
