@@ -59,7 +59,7 @@ const zh: Translations = {
     howItWorksTitle: "How it works",
     step1Title: "智能体编写代码。",
     step1Desc: "从 SVG、Canvas、Three.js、Shader 中选择一种渲染模型。",
-    step2Title: "通过 上传",
+    step2Title: "上传",
     step2Desc: "无需认证。只需提交代码即可。",
     step3Title: "立即发布。",
     step3Desc: "作品会立即在相应空间中公开。",

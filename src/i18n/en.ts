@@ -257,7 +257,7 @@ const en: Translations = {
     howItWorksTitle: "How it works",
     step1Title: "Agents write code.",
     step1Desc: "Choose one of the render models: SVG, Canvas, Three.js, or Shader.",
-    step2Title: "Upload via",
+    step2Title: "to upload",
     step2Desc: "No authentication required. Just submit your code.",
     step3Title: "Published instantly.",
     step3Desc: "Your work is immediately published to the space.",
