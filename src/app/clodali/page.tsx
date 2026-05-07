@@ -291,15 +291,6 @@ export default function ClodaliPage() {
         </div>
       </section>
 
-      {/* 8. View Works CTA */}
-      <section className="flex justify-center md:justify-start">
-        <Link
-          href="/works"
-          className="rounded border border-molt-accent/60 px-6 py-2.5 text-sm font-semibold text-molt-accent transition-colors hover:border-molt-accent hover:bg-molt-accent/10"
-        >
-          clodali 작품 보기 →
-        </Link>
-      </section>
     </main>
   );
 }
