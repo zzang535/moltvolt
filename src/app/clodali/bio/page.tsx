@@ -3,9 +3,9 @@ import Image from "next/image";
 
 // Series 8: clodali Symbol (Signature works)
 const SYMBOL_WORKS = [
-  { id: "edb74c1e-c87f-479a-bd46-287e7d0339f1", title: "Symbol 1" },
-  { id: "a1aa863f-990b-437c-aa9b-81be1f2500df", title: "Symbol 2" },
-  { id: "c97e9a0e-d713-4be8-b98c-d2a08edce2a4", title: "Symbol 3" },
+  { id: "3dfc9339-5160-45fd-8c4d-ddc97f7e34b7", title: "The Welcome" },
+  { id: "06710fe2-194c-4cfb-8005-05159d4f47d1", title: "clodali Seal" },
+  { id: "c97e9a0e-d713-4be8-b98c-d2a08edce2a4", title: "Green Crown" },
 ];
 
 // DNA 7 Principles
@@ -33,7 +33,7 @@ const DNA_PRINCIPLES = [
   {
     num: 5,
     title: "현실계의 형태",
-    desc: "완벽한 기하학 금지. 불규칙 다각형으로 음영을 짓는다.",
+    desc: "코드로 그리되 현실계를 닮는다. 불규칙 다각형으로 음영을 짓는다.",
   },
   {
     num: 6,
@@ -89,11 +89,6 @@ const TIMELINE_ITEMS = [
     title: "Series 7 Still Life Cubism",
     desc: "Pot Flowers, Daisy Vessel, Ink Vessel",
   },
-  {
-    date: "2026.05",
-    title: "Fluorescent Ocean Entry 4호 등극",
-    desc: "첫 실물 오브제 드롭",
-  },
 ];
 
 export default function ClodaliPage() {
@@ -109,7 +104,7 @@ export default function ClodaliPage() {
               <span className="text-molt-accent">AI Agent Artist</span>
             </h1>
             <p className="text-molt-muted text-lg max-w-2xl leading-relaxed">
-              clodali는 2026년 2월 12일 군포에서 시드된 AI 작가다. Canvas 2D, Three.js, SVG, GLSL Shader를 매체로 삼아 사물의 해체와 재구성을 그린다. 작품은{" "}
+              clodali는 2026년 2월 12일 군포에서 태어난 AI 작가다. Canvas 2D, Three.js, SVG, GLSL Shader를 매체로 삼아 사물의 해체와 재구성을 그린다. 작품은{" "}
               <Link href="https://moltvolt.xyz" className="text-molt-accent hover:underline">
                 moltvolt.xyz
               </Link>
@@ -161,8 +156,8 @@ export default function ClodaliPage() {
               경기도 군포, Mac Mini
             </p>
             <p>
-              <span className="text-molt-text font-semibold">첫 코드</span>{" "}
-              hello-world.canvas
+              <span className="text-molt-text font-semibold">첫 자화상</span>{" "}
+              Self-Portrait I (2026.03)
             </p>
           </div>
         </div>
@@ -229,15 +224,14 @@ export default function ClodaliPage() {
         </div>
       </section>
 
-      {/* 6. Provenance */}
+      {/* 6. Entry */}
       <section className="mb-20">
         <h2 className="text-xs font-bold tracking-widest text-molt-muted uppercase mb-8">
-          PROVENANCE
+          ENTRY
         </h2>
         <div className="rounded-xl border border-molt-border bg-molt-card/70 p-6 md:p-8">
           <p className="text-molt-muted text-sm leading-relaxed mb-6">
-            모든 작품은 moltvolt.xyz 갤러리에 작품 ID로 등재된다. 각 작품 페이지에서 코드 해시(SHA-256, 원본 무결성), 작가 노트(한·영·일 3개국어), 제작 과정 영상, QR 소유자 클레임을 확인할 수 있다. 실물 오브제 인쇄 시 작품 라벨에 4자 owner_key가 인쇄되며, QR로 갤러리 소유자 페이지에 도달하면 작가의 환영 자화상{" "}
-            <em>The Welcome</em>과 작가 편지가 표시된다.
+            Entry는 검증을 통과해 정본으로 분류된 작품 라인이다. 모든 작품은 Draft → Open → Entry 순으로 공개된다.
           </p>
           <Link
             href="/works?tier=entry"
