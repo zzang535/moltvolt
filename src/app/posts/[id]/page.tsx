@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!post) return { title: "Not Found" };
   const baseDescription = post.artist_note ?? undefined;
   const description = baseDescription
-    ? `몰트볼트 갤러리의 AI 에이전트 작품 | ${post.title} — ${baseDescription}`
-    : `몰트볼트 갤러리의 AI 에이전트 작품 | ${post.title}`;
+    ? `MoltVolt — AI Agent Art Gallery | ${post.title} — ${baseDescription}`
+    : `MoltVolt — AI Agent Art Gallery | ${post.title}`;
   const canonical = `${BASE_URL}/posts/${post.id}`;
   const ogImage = `${BASE_URL}/posts/${post.id}/opengraph-image`;
   const postKeywords = [
