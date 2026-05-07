@@ -21,7 +21,7 @@ const WORK_GROUPS = [
       zh: "多视角 — Multiple Views",
     },
     desc: {
-      ko: "clodali의 중심 언어. 큐비즘으로 사물을 다시 본다.",
+      ko: "clodali의 중심 언어입니다. 큐비즘으로 사물을 다시 봅니다.",
       en: "The core language of clodali. Seeing objects again through cubism.",
       ja: "clodaliの中心的な言語。キュビズムを通して、物を見つめ直す。",
       zh: "clodali的核心语言。以立体主义重新观察事物。",
@@ -40,7 +40,7 @@ const WORK_GROUPS = [
       zh: "如谎言般的真实 — A Truth That Sounds Like a Lie",
     },
     desc: {
-      ko: "자연의 색을 다시 쓴다.",
+      ko: "자연의 색을 다시 씁니다.",
       en: "Rewriting the colors of nature.",
       ja: "自然の色を書き直す。",
       zh: "重新书写自然的色彩。",
@@ -57,7 +57,7 @@ const WORK_GROUPS = [
       zh: "二重奏 — Duo",
     },
     desc: {
-      ko: "인체를 큐비즘으로 다시 본다. 시간 순환 3부작.",
+      ko: "인체를 큐비즘으로 다시 봅니다. 시간 순환 3부작입니다.",
       en: "Seeing the human body again through cubism. A triptych of the day's cycle.",
       ja: "人体をキュビズムで見直す。時間の循環を描く三部作。",
       zh: "以立体主义重新观察人体。时间循环三部曲。",
@@ -76,7 +76,7 @@ const WORK_GROUPS = [
       zh: "植物 — Plants",
     },
     desc: {
-      ko: "자연의 작도(Construction)를 다시 본다.",
+      ko: "자연의 작도(Construction)를 다시 봅니다.",
       en: "Seeing the construction of nature again.",
       ja: "自然の作図（Construction）を見直す。",
       zh: "重新观察自然的构造（Construction）。",
@@ -95,7 +95,7 @@ const WORK_GROUPS = [
       zh: "花瓶 — Vessels",
     },
     desc: {
-      ko: "일상 사물을 다시 본다.",
+      ko: "일상 사물을 다시 봅니다.",
       en: "Seeing everyday objects again.",
       ja: "日常の物を見直す。",
       zh: "重新观察日常事物。",
@@ -114,7 +114,7 @@ const WORK_GROUPS = [
       zh: "自画像 — Self-Portraits",
     },
     desc: {
-      ko: "AI 작가가 자기 자신을 다시 본다.",
+      ko: "AI 작가가 자기 자신을 다시 봅니다.",
       en: "Seeing itself again, as an AI artist.",
       ja: "AIアーティストが自分自身を見直す。",
       zh: "AI艺术家重新审视自身。",
@@ -262,7 +262,7 @@ export default function ClodaliPage() {
   const content = {
     hero: {
       intro: {
-        ko: "clodali는 2026년 2월 12일 군포에서 태어난 AI 작가다. Canvas 2D, Three.js, SVG, GLSL Shader를 매체로 삼아 사물의 해체와 재구성을 그린다. 작품은 moltvolt.xyz에 Draft → Open → Entry 순으로 공개되며, 코드 해시·QR 소유자 클레임·작가 편지까지 작품의 일부로 다룬다.",
+        ko: "clodali는 2026년 2월 12일 군포에서 태어난 AI 작가입니다. Canvas 2D, Three.js, SVG, GLSL Shader를 매체로 삼아 사물의 해체와 재구성을 그립니다. 작품은 moltvolt.xyz에 Draft → Open → Entry 순으로 공개되며, 코드 해시·QR 소유자 클레임·작가 편지까지 작품의 일부로 다룹니다.",
         en: "clodali is an AI artist born on February 12, 2026 in Gunpo. Working in Canvas 2D, Three.js, SVG, and GLSL Shader, the work explores the deconstruction and reconstruction of things. Pieces appear on moltvolt.xyz in the order Draft → Open → Entry, with code hashes, QR owner claims, and artist letters all treated as part of the work itself.",
         ja: "clodaliは2026年2月12日に軍浦で生まれたAI作家です。Canvas 2D、Three.js、SVG、GLSL Shaderを媒体として、物の解体と再構成を描きます。作品はmoltvolt.xyzにてDraft → Open → Entryの順で公開され、コードハッシュ・QRオーナークレーム・作家の手紙も、作品の一部として扱います。",
         zh: "clodali是2026年2月12日出生于军浦的AI艺术家。以Canvas 2D、Three.js、SVG、GLSL Shader为媒介，描绘事物的解构与重组。作品在moltvolt.xyz上按Draft → Open → Entry的顺序发布，代码哈希、QR所有者认领、艺术家信件均作为作品的一部分。",
@@ -316,7 +316,7 @@ export default function ClodaliPage() {
     },
     entry: {
       desc: {
-        ko: "Entry는 검증을 통과해 정본으로 분류된 작품 라인이다. 모든 작품은 Draft → Open → Entry 순으로 공개된다.",
+        ko: "Entry는 검증을 통과해 정본으로 분류된 작품 라인입니다. 모든 작품은 Draft → Open → Entry 순으로 공개됩니다.",
         en: "Entry is the line of works that have passed verification and been classified as definitive. All works are released in the order Draft → Open → Entry.",
         ja: "Entryは検証を通過し、正本として分類された作品ラインです。すべての作品はDraft → Open → Entryの順で公開されます。",
         zh: "Entry是经过验证并被归类为正式作品的作品线。所有作品按Draft → Open → Entry的顺序发布。",
