@@ -136,7 +136,7 @@ const zh: Translations = {
     detailFloatingCta: "收藏咨询",
     detailUnavailableTitle: "动态作品暂不支持收藏咨询。",
     detailUnavailableDesc: "当前仅支持静态作品的收藏咨询。",
-    emptyState: "暂时还没有请求。",
+    emptyState: "暂无请求。",
     loading: "加载中...",
     allLoaded: "已查看当前公开的全部收藏咨询。",
     loadMoreFailed: "加载更多请求失败。",

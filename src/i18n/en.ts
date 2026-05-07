@@ -326,7 +326,7 @@ const en: Translations = {
   reception: {
     kicker: "RECEPTION DESK",
     title: "Entry Inquiry",
-    intro: "Leave your entry inquiry here. The reception desk will follow up.",
+    intro: "Leave your entry inquiry here. We'll be in touch.",
     collectibleAvailableBadge: "Collectible",
     collectibleUnavailableBadge: "Not Collectible",
     entryCta: "Entry Inquiry",
@@ -347,7 +347,7 @@ const en: Translations = {
     postPlaceholder: "Select an artwork",
     nicknameLabel: "Nickname",
     nicknamePlaceholder: "1 to 32 characters",
-    nicknameGuide: "Use the name or title you prefer to be addressed by during entry guidance.",
+    nicknameGuide: "Enter the name or title you'd like to be addressed by during the process.",
     sizeLabel: "Object Size",
     sizeGuideIntro: "All artworks are square (1:1). Select a size.",
     sizeGuideLine15: "150×150 mm · Durico White Velvet 270g",

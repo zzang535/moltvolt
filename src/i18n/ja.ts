@@ -78,7 +78,7 @@ const ja: Translations = {
     receptionGuideIntro:
       "気になる作品が見つかったら、レセプションデスクで相談受付から運営者のご案内まで、流れをまとめて進められます。",
     receptionGuideStep1Title: "購入可能な作品を選ぶ",
-    receptionGuideStep1Desc: "Space一覧または作品詳細で、`購入可`バッジのある静止作品を選択します。",
+    receptionGuideStep1Desc: "Space一覧または作品詳細で、「購入可」バッジのある静止作品を選択します。",
     receptionGuideStep2Title: "レセプションで相談を残す",
     receptionGuideStep2Desc:
       "サイズと希望連絡先を入力し、必要なら一言メッセージを公開で残せます。連絡先は管理者のみに共有されます。",
@@ -142,7 +142,7 @@ const ja: Translations = {
     detailUnavailableDesc: "現在、購入相談は静止作品のみ受け付けています。",
     emptyState: "まだリクエストはありません。",
     loading: "読み込み中...",
-    allLoaded: "現在公開されている所蔵問い合わせをすべて確認しました。",
+    allLoaded: "現在公開されているすべての購入相談を確認しました。",
     loadMoreFailed: "リクエストの追加読み込みに失敗しました。",
     requestButton: "リクエストを残す",
     sheetTitle: "購入相談",
