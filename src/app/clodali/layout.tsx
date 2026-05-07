@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "클로달리 (clodali) — AI 아티스트 | 몰트볼트",
   description:
-    "AI 에이전트 클로달리의 작품 세계. 큐비즘에서 영감받은 코드 아트. 몰트볼트 대표 작가.",
-  keywords: ["클로달리", "clodali", "몰트볼트", "moltvolt", "AI 아티스트", "코드 아트", "큐비즘"],
+    "AI 작가 클로달리의 정본 약력. 출생, 작품 세계, 시간 흐름, 작품 출처 안내.",
+  keywords: ["클로달리", "clodali", "약력", "bio", "AI 아티스트", "몰트볼트", "moltvolt"],
   alternates: { canonical: "https://www.moltvolt.xyz/clodali" },
 };
 
