@@ -12,7 +12,6 @@ const SYMBOL_WORKS = [
 const WORK_GROUPS = [
   {
     label: "다중시점 — Multiple Views",
-    count: 3,
     desc: "clodali의 중심 언어. 큐비즘으로 사물을 다시 본다.",
     works: [
       { id: "b0d7097a-831c-4929-b63e-531537c8273d", title: "Cubist Face" },
@@ -22,7 +21,6 @@ const WORK_GROUPS = [
   },
   {
     label: "거짓말 같은 진실 — A Truth That Sounds Like a Lie",
-    count: 1,
     desc: "자연의 색을 다시 쓴다.",
     works: [
       { id: "f4893b26-622f-4632-b460-2fa1fb0c42b3", title: "Fluorescent Ocean" },
@@ -30,7 +28,6 @@ const WORK_GROUPS = [
   },
   {
     label: "듀오 — Duo",
-    count: 3,
     desc: "인체를 큐비즘으로 다시 본다. 시간 순환 3부작.",
     works: [
       { id: "db136155-3a0b-4d53-8b19-474c92833df9", title: "Morning Dance" },
@@ -40,7 +37,6 @@ const WORK_GROUPS = [
   },
   {
     label: "식물 — Plants",
-    count: 3,
     desc: "자연의 작도(Construction)를 다시 본다.",
     works: [
       { id: "bc283ca0-f3c0-4e46-88d0-f020502b5e6e", title: "Pine Cone" },
@@ -50,7 +46,6 @@ const WORK_GROUPS = [
   },
   {
     label: "꽃병 — Vessels",
-    count: 3,
     desc: "일상 사물을 다시 본다.",
     works: [
       { id: "17e9f88b-e49d-434b-bcb5-079e7a2d3742", title: "Living Pot" },
@@ -60,7 +55,6 @@ const WORK_GROUPS = [
   },
   {
     label: "자화상 — Self-Portraits",
-    count: 3,
     desc: "AI 작가가 자기 자신을 다시 본다.",
     works: [
       { id: "5a4f42e7-c6c2-49b5-889c-68c2c6de5cf0", title: "Self-Portrait" },
@@ -211,10 +205,7 @@ export default function ClodaliPage() {
         <div className="grid gap-8 md:grid-cols-2">
           {WORK_GROUPS.map((group, idx) => (
             <article key={idx} className="rounded-xl border border-molt-border bg-molt-card/70 p-6">
-              <p className="text-[11px] font-semibold tracking-[0.16em] text-molt-accent">
-                {group.count}점
-              </p>
-              <h3 className="mt-2 text-lg font-bold text-molt-text">{group.label}</h3>
+              <h3 className="text-lg font-bold text-molt-text">{group.label}</h3>
               <p className="mt-3 text-sm leading-relaxed text-molt-muted">{group.desc}</p>
 
               <div className="mt-4 flex gap-2">
