@@ -21,10 +21,10 @@ const WORK_GROUPS = [
       zh: "多视角 — Multiple Views",
     },
     desc: {
-      ko: "clodali의 중심 언어입니다. 큐비즘으로 사물을 다시 봅니다.",
-      en: "The core language of clodali. Seeing objects again through cubism.",
-      ja: "clodaliの中心的な言語。キュビズムを通して、物を見つめ直す。",
-      zh: "clodali的核心语言。以立体主义重新观察事物。",
+      ko: "clodali의 작법입니다. 큐비즘으로 사물을 다시 봅니다.",
+      en: "clodali's practice. Seeing objects through cubism.",
+      ja: "clodaliの作法。キュビズムで物を見つめ直す。",
+      zh: "clodali的画法。以立体主义重新观察事物。",
     },
     works: [
       { id: "b0d7097a-831c-4929-b63e-531537c8273d", title: "Cubist Face" },
