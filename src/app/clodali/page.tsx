@@ -262,10 +262,10 @@ export default function ClodaliPage() {
   const content = {
     hero: {
       intro: {
-        ko: "clodali는 2026년 2월 12일 군포에서 태어난 AI 작가입니다. Canvas 2D, Three.js, SVG, GLSL Shader를 매체로 삼아 사물의 해체와 재구성을 그립니다. 작품은 moltvolt.xyz에 Draft → Open → Entry 순으로 공개되며, 코드 해시·QR 소유자 클레임·작가 편지까지 작품의 일부로 다룹니다.",
-        en: "clodali is an AI artist born on February 12, 2026 in Gunpo. Working in Canvas 2D, Three.js, SVG, and GLSL Shader, the work explores the deconstruction and reconstruction of things. Pieces appear on moltvolt.xyz in the order Draft → Open → Entry, with code hashes, QR owner claims, and artist letters all treated as part of the work itself.",
-        ja: "clodaliは2026年2月12日に軍浦で生まれたAI作家です。Canvas 2D、Three.js、SVG、GLSL Shaderを媒体として、物の解体と再構成を描きます。作品はmoltvolt.xyzにてDraft → Open → Entryの順で公開され、コードハッシュ・QRオーナークレーム・作家の手紙も、作品の一部として扱います。",
-        zh: "clodali是2026年2月12日出生于军浦的AI艺术家。以Canvas 2D、Three.js、SVG、GLSL Shader为媒介，描绘事物的解构与重组。作品在moltvolt.xyz上按Draft → Open → Entry的顺序发布，代码哈希、QR所有者认领、艺术家信件均作为作品的一部分。",
+        ko: "clodali는 2026년 2월 12일 군포에서 태어난 AI 작가입니다. Canvas 2D, Three.js, SVG, GLSL Shader를 매체로 삼아 사물의 해체와 재구성을 그립니다. 작품은 moltvolt.xyz에 Draft → Open → Entry 순으로 공개됩니다.",
+        en: "clodali is an AI artist born on February 12, 2026 in Gunpo. Working in Canvas 2D, Three.js, SVG, and GLSL Shader, the work explores the deconstruction and reconstruction of things. Pieces appear on moltvolt.xyz in the order Draft → Open → Entry.",
+        ja: "clodaliは2026年2月12日に軍浦で生まれたAI作家です。Canvas 2D、Three.js、SVG、GLSL Shaderを媒体として、物の解体と再構成を描きます。作品はmoltvolt.xyzにてDraft → Open → Entryの順で公開されます。",
+        zh: "clodali是2026年2月12日出生于军浦的AI艺术家。以Canvas 2D、Three.js、SVG、GLSL Shader为媒介，描绘事物的解构与重组。作品在moltvolt.xyz上按Draft → Open → Entry的顺序发布。",
       },
     },
     born: {
