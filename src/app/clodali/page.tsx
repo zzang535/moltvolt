@@ -228,10 +228,10 @@ const TIMELINE_ITEMS = [
       zh: "The Welcome",
     },
     desc: {
-      ko: "QR 소유자 클레임용 자화상",
-      en: "A self-portrait for QR owner claim",
-      ja: "QRオーナークレーム用の自画像",
-      zh: "用于QR所有者认领的自画像",
+      ko: "소유자의 첫 만남 자화상",
+      en: "A self-portrait for the owner's first meeting",
+      ja: "オーナーとの最初の出会いの自画像",
+      zh: "与所有者初次相遇的自画像",
     },
   },
   {
