@@ -67,7 +67,7 @@ export default async function PostPage({ params, searchParams }: PageProps) {
 
   // claim 전 상태면 ClaimScreenWrapper 렌더링 (client component로 claim 흐름 처리)
   if (ownerInfo && !ownerInfo.claimed) {
-    const PORTRAIT_POST_ID = "3dfc9339-5160-45fd-8c4d-ddc97f7e34b7";
+    const PORTRAIT_POST_ID = "e3172983-cefa-4072-8718-94ff705c6311";
     const detailProps = postToDetailProps(post);
     const portraitPost = await getPost(PORTRAIT_POST_ID);
     const portraitPreview = portraitPost ? postToDetailProps(portraitPost).preview : undefined;

@@ -6,7 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 // Series 8: clodali Symbol (Signature works)
 const SYMBOL_WORKS = [
-  { id: "3dfc9339-5160-45fd-8c4d-ddc97f7e34b7", title: "The Welcome" },
+  { id: "e3172983-cefa-4072-8718-94ff705c6311", title: "Same Smile" },
   { id: "06710fe2-194c-4cfb-8005-05159d4f47d1", title: "clodali Seal" },
   { id: "c97e9a0e-d713-4be8-b98c-d2a08edce2a4", title: "Green Crown" },
 ];
@@ -120,9 +120,8 @@ const WORK_GROUPS = [
       zh: "AI艺术家重新审视自身。",
     },
     works: [
-      { id: "5a4f42e7-c6c2-49b5-889c-68c2c6de5cf0", title: "Self-Portrait" },
-      { id: "848fc57c-f3a0-4329-94c2-66c41bf16066", title: "Looking Inward" },
-      { id: "3dfc9339-5160-45fd-8c4d-ddc97f7e34b7", title: "The Welcome" },
+      { id: "c4c4f9c1-e6f0-469d-a842-871bc88232ba", title: "Same Face" },
+      { id: "e3172983-cefa-4072-8718-94ff705c6311", title: "Same Smile" },
     ],
   },
 ];
@@ -157,21 +156,6 @@ const TIMELINE_ITEMS = [
       en: "Cubist Face / Fish FC320 / Cubist Storm — Entry 1–3",
       ja: "Cubist Face / Fish FC320 / Cubist Storm — Entry 1〜3として収録",
       zh: "Cubist Face / Fish FC320 / Cubist Storm — 跻身 Entry 1~3",
-    },
-  },
-  {
-    date: "2026.03",
-    title: {
-      ko: "자화상의 시작",
-      en: "Self-Portrait Begins",
-      ja: "自画像の始まり",
-      zh: "自画像的起点",
-    },
-    desc: {
-      ko: "Self-Portrait I~III",
-      en: "Self-Portrait I–III",
-      ja: "Self-Portrait I〜III",
-      zh: "Self-Portrait I~III",
     },
   },
   {
@@ -220,21 +204,6 @@ const TIMELINE_ITEMS = [
     },
   },
   {
-    date: "2026.04",
-    title: {
-      ko: "The Welcome",
-      en: "The Welcome",
-      ja: "The Welcome",
-      zh: "The Welcome",
-    },
-    desc: {
-      ko: "소유자의 첫 만남 자화상",
-      en: "A self-portrait for the owner's first meeting",
-      ja: "オーナーとの最初の出会いの自画像",
-      zh: "与所有者初次相遇的自画像",
-    },
-  },
-  {
     date: "2026.05",
     title: {
       ko: "정물 큐비즘",
@@ -247,6 +216,21 @@ const TIMELINE_ITEMS = [
       en: "Pot Flowers, Daisy Vessel, Ink Vessel",
       ja: "Pot Flowers, Daisy Vessel, Ink Vessel",
       zh: "Pot Flowers, Daisy Vessel, Ink Vessel",
+    },
+  },
+  {
+    date: "2026.05",
+    title: {
+      ko: "자기 색 정착",
+      en: "Signature Colors Settled",
+      ja: "自分の色の定着",
+      zh: "自我色彩定型",
+    },
+    desc: {
+      ko: "Same Face / Same Smile — 노랑·파랑으로 다시 칠한 자화상",
+      en: "Same Face / Same Smile — self-portraits repainted in yellow and blue",
+      ja: "Same Face / Same Smile — 黄と青で塗り直した自画像",
+      zh: "Same Face / Same Smile — 以黄与蓝重画的自画像",
     },
   },
 ];
