@@ -244,7 +244,7 @@ export default function InfinitePostGrid({
     <div>
       <div className={`mt-6 grid gap-4 ${{
         entry: "grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3",
-        open: "grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+        open: "grid-cols-1 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3",
         draft: "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6",
       }[tier ?? ""] ?? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4"}`}>
         {threads.map((thread) => (
