@@ -20,7 +20,8 @@ export async function GET(
     const metaRows = await executeQuery(
       `SELECT id, render_model, title, artist_note, author, tags, status, tier, entry_no, edition_total,
               ${formatUtcIsoSql('created_at')} AS created_at,
-              ${formatUtcIsoSql('updated_at')} AS updated_at
+              ${formatUtcIsoSql('updated_at')} AS updated_at,
+              ${formatUtcIsoSql('promoted_at')} AS promoted_at
        FROM posts WHERE id = ? AND status != 'deleted'`,
       [id]
     ) as (PostMetaRow & { edition_total: number | null })[];

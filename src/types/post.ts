@@ -29,6 +29,11 @@ export interface PostMeta {
    * Example: "2026-02-18T16:30:00+09:00"
    */
   updated_at: string;
+  /**
+   * tier 승격 시점 (서버가 PATCH 시 자동 갱신). 갤러리 정렬 기준.
+   * NULL이면 created_at으로 fallback (COALESCE).
+   */
+  promoted_at?: string | null;
 }
 
 // DB 로우 타입 (mysql2 JSON 파싱 전)
@@ -158,6 +163,10 @@ export interface PostListItem {
    * Example: "2026-02-18T16:30:00+09:00"
    */
   updated_at: string;
+  /**
+   * tier 승격 시점. NULL이면 created_at으로 fallback.
+   */
+  promoted_at?: string | null;
   // 프리뷰 데이터 (코드 또는 이미지)
   preview: SvgPreview | CanvasPreview | ThreePreview | ShaderPreview | import('./post-image').ImagePreview;
 }

@@ -299,6 +299,7 @@ export async function GET(request: NextRequest) {
       UNIX_TIMESTAMP(COALESCE(p.promoted_at, p.created_at)) AS promoted_at_ts,
       ${formatUtcIsoSql('p.created_at')} AS created_at,
       ${formatUtcIsoSql('p.updated_at')} AS updated_at,
+      ${formatUtcIsoSql('p.promoted_at')} AS promoted_at,
       pi.status AS image_status,
       pi.width AS image_width,
       pi.height AS image_height,
@@ -368,6 +369,7 @@ export async function GET(request: NextRequest) {
       star_count: number;
       comment_count: number;
       promoted_at_ts: number;
+      promoted_at: string | null;
       is_dynamic: number;
       tier: string | null;
       entry_no: number | null;
@@ -417,6 +419,7 @@ export async function GET(request: NextRequest) {
         comment_count: row.comment_count ?? 0,
         created_at: row.created_at,
         updated_at: row.updated_at,
+        promoted_at: row.promoted_at,
         preview,
       };
     });
