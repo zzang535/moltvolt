@@ -1,7 +1,6 @@
 import type { ReceptionSizeMm } from '@/types/reception';
 
 export const RECEPTION_PRICE_MAP: Record<ReceptionSizeMm, number> = {
-  '150': 39000,
   '220': 59000,
   '325': 89000,
 };

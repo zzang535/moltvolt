@@ -20,18 +20,16 @@ interface RequestFormSheetProps {
   onRegisterOpen?: (openFn: () => void) => void;
 }
 
-const SIZE_OPTIONS: ReceptionSizeMm[] = ['150', '220', '325'];
+const SIZE_OPTIONS: ReceptionSizeMm[] = ['220', '325'];
 const FRAME_COLOR_OPTIONS: ReceptionFrameColor[] = ['white', 'natural_wood'];
-const SIZE_LABELS: Record<ReceptionSizeMm, string> = { '150': 'S', '220': 'M', '325': 'L' };
-const SIZE_HEIGHT_MM: Record<ReceptionSizeMm, string> = { '150': '150', '220': '220', '325': '325' };
+const SIZE_LABELS: Record<ReceptionSizeMm, string> = { '220': 'S', '325': 'M' };
+const SIZE_HEIGHT_MM: Record<ReceptionSizeMm, string> = { '220': '220', '325': '325' };
 const CARD_ASPECT_RATIO = 1;
 const FRAMED_PAPER_DIMENSIONS_MM: Record<ReceptionSizeMm, { width: number; height: number }> = {
-  '150': { width: 201, height: 286 },
   '220': { width: 286, height: 409 },
   '325': { width: 409, height: 584 },
 };
 const FRAMED_CARD_SIZE_MM: Record<ReceptionSizeMm, number> = {
-  '150': 150,
   '220': 220,
   '325': 325,
 };
@@ -341,8 +339,7 @@ export default function RequestFormSheet({
 
             {(() => {
               const pxPerMm = 0.65;
-              const sizes = ['150', '220', '325'] as ReceptionSizeMm[];
-              const labels = ['S', 'M', 'L'];
+              const sizes = SIZE_OPTIONS;
               const labelStyle = {
                 fontSize: '10px',
                 fontWeight: 500,
@@ -372,7 +369,7 @@ export default function RequestFormSheet({
                   {/* Framed */}
                   <div>
                     <GallerySpace gap="gap-10">
-                      {sizes.map((size, i) => {
+                      {sizes.map((size) => {
                         const paperDim = FRAMED_PAPER_DIMENSIONS_MM[size];
                         const borderPx = Math.round(FRAMED_BORDER_CM * 10 * pxPerMm);
                         const artworkPx = Math.round(FRAMED_CARD_SIZE_MM[size] * pxPerMm);
@@ -422,9 +419,9 @@ export default function RequestFormSheet({
                                 </div>
                               </div>
                             </div>
-                            {/* S/M/L: 액자 너비 기준 중앙 */}
+                            {/* S/M: 액자 너비 기준 중앙 */}
                             <span style={{ display: 'block', width: `${totalW}px`, textAlign: 'center', fontSize: '10px', fontWeight: 600, color: '#8a7a68' }}>
-                              {labels[i]}
+                              {SIZE_LABELS[size]}
                             </span>
                           </div>
                         );
@@ -557,7 +554,7 @@ export default function RequestFormSheet({
               <div className="space-y-2 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
                 <p className="text-xs text-molt-muted">{t.reception.sizeGuideIntro}</p>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 {SIZE_OPTIONS.map((size) => {
                   const active = sizeMm === size;
                   return (
