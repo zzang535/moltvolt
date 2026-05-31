@@ -1,6 +1,7 @@
 "use client";
 
 import LocalTime from '@/components/LocalTime';
+import { formatReceptionSize } from '@/lib/reception-product';
 import type { ReceptionRequestPublicItem } from '@/types/reception';
 
 interface RequestCardProps {
@@ -37,7 +38,7 @@ export default function RequestCard({ item }: RequestCardProps) {
               </a>
             </div>
             <span className="shrink-0 rounded-full border border-molt-accent/40 px-2 py-0.5 text-xs font-semibold text-molt-accent">
-              {item.size_mm} x {item.size_mm} mm
+              {formatReceptionSize(item.size_mm)}
             </span>
           </div>
 

@@ -1,5 +1,5 @@
 import nodemailer from 'nodemailer';
-import { formatReceptionPrice } from '@/lib/reception-product';
+import { formatReceptionPrice, formatReceptionSize } from '@/lib/reception-product';
 import type { ReceptionContactType, ReceptionFrameColor, ReceptionSizeMm } from '@/types/reception';
 
 interface SendReceptionRequestMailInput {
@@ -98,7 +98,7 @@ export async function sendReceptionRequestMail(input: SendReceptionRequestMailIn
     `닉네임: ${input.nickname}`,
     `구성: 피스`,
     `프레임 색상: ${input.frameColor === 'white' ? '화이트' : '내추럴 우드'}`,
-    `사이즈: ${input.sizeMm} x ${input.sizeMm} mm`,
+    `사이즈: ${formatReceptionSize(input.sizeMm)}`,
     `가격: ${formatReceptionPrice(input.priceKrw)}`,
     `연락처: ${input.contactType} / ${input.contactValue}`,
     `공개 메시지: ${input.publicMessage || '(없음)'}`,
