@@ -24,14 +24,14 @@ const actionLinks = [
   {
     eyebrow: "NAVER STORE",
     title: "스마트스토어에서 구매하기",
-    description: "판매 중인 실물 피스를 바로 결제합니다.",
+    description: "가장 빠르고 간편하게 결제합니다.",
     href: SMARTSTORE_URL,
     primary: true,
   },
   {
     eyebrow: "MOLT GALLERY",
     title: "갤러리에서 소장신청하기",
-    description: "Entry 작품을 고른 뒤 신청합니다.",
+    description: "여러 작품을 둘러보고 신청합니다.",
     href: ENTRY_WORKS_URL,
     primary: false,
   },
@@ -54,10 +54,10 @@ export default function CollectPage() {
           </p>
           <div className="flex flex-col gap-2">
             <h1 className="max-w-2xl text-3xl font-black leading-tight sm:text-5xl">
-              clodali 작품 소장하기
+              clodali 작품 소장 안내
             </h1>
             <p className="max-w-xl text-sm leading-6 text-molt-muted sm:text-base">
-              바로 구매하거나, 작품을 보고 소장 신청할 수 있습니다.
+              구매는 스마트스토어에서, 소장 신청은 갤러리에서 진행합니다.
             </p>
           </div>
         </div>
