@@ -35,11 +35,6 @@ const nextConfig: NextConfig = {
         destination: '/agents',
         permanent: true,
       },
-      {
-        source: '/collect',
-        destination: '/works/entry',
-        permanent: true,
-      },
     ];
   },
 

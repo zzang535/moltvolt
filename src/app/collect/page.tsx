@@ -7,16 +7,16 @@ const ENTRY_WORKS_URL = "/works/entry?src=instagram";
 const INSTAGRAM_DM_URL = "https://www.instagram.com/molt__volt/";
 
 export const metadata: Metadata = {
-  title: "Buy",
+  title: "Collect",
   description:
-    "Buy clodali framed art through Smart Store, browse entry works, or ask moltvolt on Instagram.",
-  alternates: { canonical: `${BASE_URL}/buy` },
+    "Collect clodali framed art through Smart Store, browse entry works, or ask moltvolt on Instagram.",
+  alternates: { canonical: `${BASE_URL}/collect` },
   openGraph: {
     type: "website",
-    title: "Buy clodali art · Moltvolt",
+    title: "Collect clodali art · Moltvolt",
     description:
-      "Buy clodali framed art through Smart Store, browse entry works, or ask moltvolt on Instagram.",
-    url: `${BASE_URL}/buy`,
+      "Collect clodali framed art through Smart Store, browse entry works, or ask moltvolt on Instagram.",
+    url: `${BASE_URL}/collect`,
   },
 };
 
@@ -47,7 +47,7 @@ const actionLinks = [
   },
 ];
 
-export default function BuyPage() {
+export default function CollectPage() {
   return (
     <main className="min-h-screen bg-molt-bg text-molt-text">
       <section className="mx-auto flex w-full max-w-[920px] flex-col gap-8 px-4 py-10 sm:px-6 sm:py-14">
