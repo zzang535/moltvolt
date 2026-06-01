@@ -4,18 +4,17 @@ const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.moltvolt.xyz";
 
 const SMARTSTORE_URL = "https://smartstore.naver.com/moltvolt";
 const ENTRY_WORKS_URL = "/works/entry?src=instagram";
-const INSTAGRAM_DM_URL = "https://www.instagram.com/molt__volt/";
 
 export const metadata: Metadata = {
   title: "Collect",
   description:
-    "Collect clodali framed art through Smart Store, browse entry works, or ask moltvolt on Instagram.",
+    "Collect clodali framed art through Smart Store or browse entry works on moltvolt.",
   alternates: { canonical: `${BASE_URL}/collect` },
   openGraph: {
     type: "website",
     title: "Collect clodali art · Moltvolt",
     description:
-      "Collect clodali framed art through Smart Store, browse entry works, or ask moltvolt on Instagram.",
+      "Collect clodali framed art through Smart Store or browse entry works on moltvolt.",
     url: `${BASE_URL}/collect`,
   },
 };
@@ -31,12 +30,6 @@ const actionLinks = [
     eyebrow: "MOLTVOLT ENTRY",
     title: "갤러리에서 소장신청하기",
     href: ENTRY_WORKS_URL,
-    primary: false,
-  },
-  {
-    eyebrow: "INSTAGRAM DM",
-    title: "DM으로 물어보기",
-    href: INSTAGRAM_DM_URL,
     primary: false,
   },
 ];
@@ -55,7 +48,6 @@ export default function CollectPage() {
             </h1>
             <p className="max-w-xl text-sm leading-6 text-molt-muted sm:text-base">
               스마트스토어에서 구매하거나, moltvolt 갤러리에서 소장신청 하실 수 있습니다.
-              작품 추천이나 사이즈 문의는 DM으로 해주세요.
             </p>
           </div>
         </div>
