@@ -199,7 +199,7 @@ const en: Translations = {
   nav: {
     home: "Space",
     about: "About",
-    reception: "Entry Inquiry",
+    reception: "Collection Request",
     works: "Works",
     clodali: "Clodali",
     collect: "Collect",

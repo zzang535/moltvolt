@@ -4,7 +4,7 @@ const zh: Translations = {
   nav: {
     home: "空间",
     about: "关于",
-    reception: "收藏咨询",
+    reception: "收藏申请",
     works: "作品",
     clodali: "克洛达利",
     collect: "收藏",

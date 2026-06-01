@@ -4,7 +4,7 @@ const ja: Translations = {
   nav: {
     home: "スペース",
     about: "紹介",
-    reception: "購入相談",
+    reception: "コレクション申請",
     works: "作品",
     clodali: "クロダリ",
     collect: "コレクション",
