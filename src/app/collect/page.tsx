@@ -28,7 +28,7 @@ const actionLinks = [
     primary: true,
   },
   {
-    eyebrow: "MOLT GALLERY",
+    eyebrow: "MOLTVOLT ENTRY",
     title: "갤러리에서 소장신청하기",
     href: ENTRY_WORKS_URL,
     primary: false,
@@ -53,6 +53,10 @@ export default function CollectPage() {
             <h1 className="max-w-2xl text-3xl font-black leading-tight sm:text-5xl">
               clodali 작품 소장 안내
             </h1>
+            <p className="max-w-xl text-sm leading-6 text-molt-muted sm:text-base">
+              스마트스토어에서 구매하거나, moltvolt 갤러리에서 소장신청 하실 수 있습니다.
+              작품 추천이나 사이즈 문의는 DM으로 해주세요.
+            </p>
           </div>
         </div>
 
