@@ -22,21 +22,21 @@ export const metadata: Metadata = {
 
 const actionLinks = [
   {
-    eyebrow: "바로 결제",
+    eyebrow: "NAVER STORE",
     title: "스마트스토어에서 구매하기",
     description: "판매 중인 실물 피스를 바로 결제합니다.",
     href: SMARTSTORE_URL,
     primary: true,
   },
   {
-    eyebrow: "갤러리식 신청",
-    title: "갤러리에서 신청하기",
+    eyebrow: "MOLT GALLERY",
+    title: "갤러리에서 소장신청하기",
     description: "Entry 작품을 고른 뒤 신청합니다.",
     href: ENTRY_WORKS_URL,
     primary: false,
   },
   {
-    eyebrow: "상담",
+    eyebrow: "INSTAGRAM DM",
     title: "DM으로 물어보기",
     description: "선물, 사이즈, 구매 전 질문을 받습니다.",
     href: INSTAGRAM_DM_URL,
