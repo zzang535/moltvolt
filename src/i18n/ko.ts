@@ -4,7 +4,7 @@ const ko: Translations = {
   nav: {
     home: "스페이스",
     about: "소개",
-    reception: "리셉션",
+    reception: "소장 신청",
     works: "작품",
     clodali: "클로달리",
     collect: "엔트리",
