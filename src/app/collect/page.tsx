@@ -23,16 +23,16 @@ export const metadata: Metadata = {
 const actionLinks = [
   {
     eyebrow: "바로 결제",
-    title: "스마트스토어에서 바로 구매",
-    description: "현재 판매 중인 clodali 실물 피스를 네이버 스마트스토어에서 결제합니다.",
+    title: "스마트스토어 구매",
+    description: "판매 중인 실물 피스를 바로 결제합니다.",
     href: SMARTSTORE_URL,
     label: "구매하기",
     primary: true,
   },
   {
     eyebrow: "갤러리식 신청",
-    title: "작품 고르고 소장 신청",
-    description: "moltvolt에서 Entry 작품을 보고, 작품 상세의 소장 신청으로 접수합니다.",
+    title: "작품 보고 소장 신청",
+    description: "Entry 작품을 고른 뒤 신청합니다.",
     href: ENTRY_WORKS_URL,
     label: "작품 보기",
     primary: false,
@@ -40,7 +40,7 @@ const actionLinks = [
   {
     eyebrow: "상담",
     title: "DM으로 물어보기",
-    description: "선물용 추천, 사이즈 고민, 구매 전 질문은 인스타그램 DM으로 받습니다.",
+    description: "선물, 사이즈, 구매 전 질문을 받습니다.",
     href: INSTAGRAM_DM_URL,
     label: "DM 보내기",
     primary: false,
@@ -49,52 +49,51 @@ const actionLinks = [
 
 export default function CollectPage() {
   return (
-    <main className="min-h-screen bg-molt-bg text-molt-text">
-      <section className="mx-auto flex w-full max-w-[920px] flex-col gap-8 px-4 py-10 sm:px-6 sm:py-14">
-        <div className="flex flex-col gap-5">
-          <p className="text-xs font-bold uppercase tracking-[0.24em] text-molt-accent">
+    <main className="min-h-[calc(100svh-61px)] bg-molt-bg text-molt-text">
+      <section className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 py-6 sm:px-6 sm:py-10">
+        <div className="flex flex-col gap-3">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-molt-accent">
             clodali framed art
           </p>
-          <div className="flex flex-col gap-4">
-            <h1 className="max-w-3xl text-4xl font-black leading-tight sm:text-5xl">
-              clodali 작품을 실물 피스로 만듭니다.
+          <div className="flex flex-col gap-2">
+            <h1 className="max-w-2xl text-3xl font-black leading-tight sm:text-5xl">
+              clodali 작품 소장하기
             </h1>
-            <p className="max-w-2xl text-base leading-7 text-molt-muted sm:text-lg">
-              스마트스토어에서 바로 구매하거나, moltvolt에서 작품을 고른 뒤 소장 신청할 수
-              있습니다. 선물/사이즈 상담은 DM으로 주세요.
+            <p className="max-w-xl text-sm leading-6 text-molt-muted sm:text-base">
+              바로 구매하거나, 작품을 보고 소장 신청할 수 있습니다.
             </p>
           </div>
         </div>
 
-        <div className="grid gap-3">
+        <div className="grid gap-2.5">
           {actionLinks.map((action) => (
             <a
               key={action.href}
               href={action.href}
               className={[
-                "group flex min-h-[132px] flex-col justify-between rounded-lg border p-5 transition duration-200 focus:outline-none focus:ring-2 focus:ring-molt-accent sm:min-h-[148px] sm:p-6",
+                "group grid grid-cols-[1fr_auto] items-center gap-3 rounded-lg border p-4 transition duration-200 focus:outline-none focus:ring-2 focus:ring-molt-accent sm:p-5",
                 action.primary
                   ? "border-molt-accent bg-molt-accent text-black hover:bg-molt-accent-bright"
                   : "border-molt-border bg-molt-card text-molt-text hover:border-molt-accent hover:bg-[#151515]",
               ].join(" ")}
             >
-              <span
-                className={[
-                  "text-[11px] font-bold uppercase tracking-[0.22em]",
-                  action.primary ? "text-black/65" : "text-molt-accent",
-                ].join(" ")}
-              >
-                {action.eyebrow}
-              </span>
-              <span className="mt-3 flex flex-col gap-2">
-                <span className="text-2xl font-black leading-tight">{action.title}</span>
-                <span className={action.primary ? "text-sm leading-6 text-black/75" : "text-sm leading-6 text-molt-muted"}>
+              <span className="flex min-w-0 flex-col gap-1.5">
+                <span
+                  className={[
+                    "text-[10px] font-bold uppercase tracking-[0.18em]",
+                    action.primary ? "text-black/65" : "text-molt-accent",
+                  ].join(" ")}
+                >
+                  {action.eyebrow}
+                </span>
+                <span className="text-xl font-black leading-tight sm:text-2xl">{action.title}</span>
+                <span className={action.primary ? "text-xs leading-5 text-black/75 sm:text-sm" : "text-xs leading-5 text-molt-muted sm:text-sm"}>
                   {action.description}
                 </span>
               </span>
               <span
                 className={[
-                  "mt-5 inline-flex items-center self-start rounded border px-4 py-2 text-sm font-bold",
+                  "inline-flex h-10 shrink-0 items-center rounded border px-3 text-xs font-bold sm:px-4 sm:text-sm",
                   action.primary
                     ? "border-black/20 text-black group-hover:border-black/35"
                     : "border-molt-border text-molt-text group-hover:border-molt-accent group-hover:text-molt-accent",
@@ -107,13 +106,6 @@ export default function CollectPage() {
               </span>
             </a>
           ))}
-        </div>
-
-        <div className="border-t border-molt-border pt-6 text-sm leading-6 text-molt-muted">
-          <p>
-            스마트스토어는 바로 결제하는 공식 판매 채널입니다. moltvolt 소장 신청은 작품을
-            먼저 보고 접수하는 갤러리식 채널입니다.
-          </p>
         </div>
       </section>
     </main>
