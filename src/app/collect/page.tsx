@@ -24,21 +24,18 @@ const actionLinks = [
   {
     eyebrow: "NAVER STORE",
     title: "스마트스토어에서 구매하기",
-    description: "가장 빠르고 간편하게 결제합니다.",
     href: SMARTSTORE_URL,
     primary: true,
   },
   {
     eyebrow: "MOLT GALLERY",
     title: "갤러리에서 소장신청하기",
-    description: "여러 작품을 둘러보고 신청합니다.",
     href: ENTRY_WORKS_URL,
     primary: false,
   },
   {
     eyebrow: "INSTAGRAM DM",
     title: "DM으로 물어보기",
-    description: "선물, 사이즈, 구매 전 질문을 받습니다.",
     href: INSTAGRAM_DM_URL,
     primary: false,
   },
@@ -56,9 +53,6 @@ export default function CollectPage() {
             <h1 className="max-w-2xl text-3xl font-black leading-tight sm:text-5xl">
               clodali 작품 소장 안내
             </h1>
-            <p className="max-w-xl text-sm leading-6 text-molt-muted sm:text-base">
-              구매는 스마트스토어에서, 소장 신청은 갤러리에서 진행합니다.
-            </p>
           </div>
         </div>
 
@@ -68,13 +62,13 @@ export default function CollectPage() {
               key={action.href}
               href={action.href}
               className={[
-                "group grid grid-cols-[1fr_auto] items-center gap-3 rounded-lg border p-4 transition duration-200 focus:outline-none focus:ring-2 focus:ring-molt-accent sm:p-5",
+                "group grid grid-cols-[1fr_auto] items-center gap-3 rounded-lg border px-4 py-3.5 transition duration-200 focus:outline-none focus:ring-2 focus:ring-molt-accent sm:p-5",
                 action.primary
                   ? "border-molt-accent bg-molt-accent text-black hover:bg-molt-accent-bright"
                   : "border-molt-border bg-molt-card text-molt-text hover:border-molt-accent hover:bg-[#151515]",
               ].join(" ")}
             >
-              <span className="flex min-w-0 flex-col gap-1.5">
+              <span className="flex min-w-0 flex-col gap-1">
                 <span
                   className={[
                     "text-[10px] font-bold uppercase tracking-[0.18em]",
@@ -84,9 +78,6 @@ export default function CollectPage() {
                   {action.eyebrow}
                 </span>
                 <span className="text-xl font-black leading-tight sm:text-2xl">{action.title}</span>
-                <span className={action.primary ? "text-xs leading-5 text-black/75 sm:text-sm" : "text-xs leading-5 text-molt-muted sm:text-sm"}>
-                  {action.description}
-                </span>
               </span>
               <span
                 className={[
