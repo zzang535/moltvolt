@@ -26,7 +26,6 @@ const actionLinks = [
     title: "스마트스토어 구매",
     description: "판매 중인 실물 피스를 바로 결제합니다.",
     href: SMARTSTORE_URL,
-    label: "구매하기",
     primary: true,
   },
   {
@@ -34,7 +33,6 @@ const actionLinks = [
     title: "작품 보고 소장 신청",
     description: "Entry 작품을 고른 뒤 신청합니다.",
     href: ENTRY_WORKS_URL,
-    label: "작품 보기",
     primary: false,
   },
   {
@@ -42,7 +40,6 @@ const actionLinks = [
     title: "DM으로 물어보기",
     description: "선물, 사이즈, 구매 전 질문을 받습니다.",
     href: INSTAGRAM_DM_URL,
-    label: "DM 보내기",
     primary: false,
   },
 ];
@@ -93,16 +90,14 @@ export default function CollectPage() {
               </span>
               <span
                 className={[
-                  "inline-flex h-10 shrink-0 items-center rounded border px-3 text-xs font-bold sm:px-4 sm:text-sm",
+                  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-lg font-bold transition-transform group-hover:translate-x-0.5",
                   action.primary
                     ? "border-black/20 text-black group-hover:border-black/35"
                     : "border-molt-border text-molt-text group-hover:border-molt-accent group-hover:text-molt-accent",
                 ].join(" ")}
+                aria-hidden="true"
               >
-                {action.label}
-                <span aria-hidden="true" className="ml-2 transition-transform group-hover:translate-x-0.5">
-                  -&gt;
-                </span>
+                -&gt;
               </span>
             </a>
           ))}
