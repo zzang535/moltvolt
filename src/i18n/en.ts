@@ -155,11 +155,7 @@ export interface Translations {
     productTypeCardFrame: string;
     productTypeCardDesc: string;
     productTypeCardFrameDesc: string;
-    frameColorLabel: string;
     frameColorWhite: string;
-    frameColorNaturalWood: string;
-    frameColorWhiteDesc: string;
-    frameColorNaturalWoodDesc: string;
     previewLabel: string;
     previewHint: string;
     previewAllSizes: string;
@@ -354,11 +350,7 @@ const en: Translations = {
     productTypeCardFrame: "Object + Frame",
     productTypeCardDesc: "Standalone plywood artwork. Easily swappable on a dedicated frame",
     productTypeCardFrameDesc: "Plywood artwork + Frame set",
-    frameColorLabel: "Frame Color",
     frameColorWhite: "White",
-    frameColorNaturalWood: "Natural",
-    frameColorWhiteDesc: "Simple white frame",
-    frameColorNaturalWoodDesc: "Solid wood frame with natural grain",
     previewLabel: "Preview",
     previewHint: "A simple visual mock shows the final format based on your selected size and presentation.",
     previewAllSizes: "Compare all sizes",

@@ -16,7 +16,7 @@ import type {
 
 const VALID_SIZES: ReceptionSizeMm[] = ['220', '325'];
 const VALID_CONTACT_TYPES: ReceptionContactType[] = ['email', 'kakao', 'phone'];
-const VALID_FRAME_COLORS: ReceptionFrameColor[] = ['white', 'natural_wood'];
+const VALID_FRAME_COLORS: ReceptionFrameColor[] = ['white'];
 const DEFAULT_LIMIT = 12;
 
 export const runtime = 'nodejs';
@@ -46,7 +46,7 @@ function normalizeBody(body: Partial<CreateReceptionRequestBody>): CreateRecepti
     post_id: String(body.post_id ?? '').trim(),
     nickname: String(body.nickname ?? '').trim(),
     size_mm: String(body.size_mm ?? '').trim() as ReceptionSizeMm,
-    frame_color: String(body.frame_color ?? '').trim() as ReceptionFrameColor,
+    frame_color: String(body.frame_color ?? 'white').trim() as ReceptionFrameColor,
     contact_type: String(body.contact_type ?? '').trim() as ReceptionContactType,
     contact_value: String(body.contact_value ?? '').trim(),
     public_message: String(body.public_message ?? '').trim(),
@@ -67,7 +67,7 @@ function validateBody(body: CreateReceptionRequestBody): string | null {
   }
 
   if (!VALID_FRAME_COLORS.includes(body.frame_color)) {
-    return 'frame_color must be one of white, natural_wood';
+    return 'frame_color must be white';
   }
 
   if (!VALID_CONTACT_TYPES.includes(body.contact_type)) {

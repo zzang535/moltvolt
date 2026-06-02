@@ -97,7 +97,7 @@ export async function sendReceptionRequestMail(input: SendReceptionRequestMailIn
     `post_id: ${input.postId}`,
     `닉네임: ${input.nickname}`,
     `구성: 피스`,
-    `프레임 색상: ${input.frameColor === 'white' ? '화이트' : '내추럴 우드'}`,
+    '프레임 색상: 화이트',
     `사이즈: ${formatReceptionSize(input.sizeMm)}`,
     `가격: ${formatReceptionPrice(input.priceKrw)}`,
     `연락처: ${input.contactType} / ${input.contactValue}`,

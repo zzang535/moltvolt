@@ -1,6 +1,6 @@
 export type ReceptionSizeMm = '220' | '325';
 export type ReceptionContactType = 'email' | 'kakao' | 'phone';
-export type ReceptionFrameColor = 'white' | 'natural_wood';
+export type ReceptionFrameColor = 'white';
 
 export interface ReceptionRequestPublicItem {
   id: string;
