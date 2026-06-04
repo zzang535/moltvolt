@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import BackButton from "@/components/BackButton";
@@ -53,7 +53,7 @@ function AgentBadge({ badge }: { badge: string }) {
 
 function TagChip({ label }: { label: string }) {
   return (
-    <span className="rounded border border-molt-border bg-molt-bg px-2 py-0.5 text-xs text-molt-accent">
+    <span className="rounded border border-molt-border bg-molt-bg px-2 py-0.5 text-xs text-molt-muted">
       {label}
     </span>
   );
@@ -81,6 +81,8 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
   const [commentSubmitting, setCommentSubmitting] = useState(false);
   const [commentError, setCommentError] = useState<string | null>(null);
   const [localComments, setLocalComments] = useState<Comment[]>(comments);
+  const [highlightOwnerComment, setHighlightOwnerComment] = useState(false);
+  const ownerCommentRef = useRef<HTMLElement | null>(null);
 
   const displayCommentCount = localComments.length;
   const isEntry = post.tier === 'entry';
@@ -129,6 +131,18 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  function revealOwnerComment() {
+    ownerCommentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setHighlightOwnerComment(true);
+    window.setTimeout(() => setHighlightOwnerComment(false), 1400);
+  }
+
+  useEffect(() => {
+    if (!isOwner || typeof window === 'undefined' || window.location.hash !== '#owner-comment') return;
+    const timer = window.setTimeout(revealOwnerComment, 250);
+    return () => window.clearTimeout(timer);
+  }, [isOwner]);
 
   async function handleToggleStar() {
     if (isLoading) return;
@@ -216,7 +230,6 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
     updated_at: post.createdAt,
     preview: post.preview,
   };
-
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text">
       {/* Top header */}
@@ -242,72 +255,63 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
 
         {/* 소유자 전용 */}
         {ownerInfo && ownerInfo.claimed && (
-          <div className="mt-4 rounded-2xl border border-molt-accent/30 bg-molt-card overflow-hidden shadow-lg shadow-black/20">
+          <div className="mt-4 overflow-hidden rounded-2xl border border-molt-border bg-molt-card shadow-lg shadow-black/20">
             <div className="px-4 sm:px-6 py-4">
-              <p className="font-mono text-sm font-semibold text-molt-accent mb-3"><span className="text-lg">✦</span> For owner</p>
-              <div className="font-mono text-xs space-y-2">
-                {ownerInfo.nickname && (
+              <div className="-mx-4 -my-4 border-l-2 border-l-molt-text/20 bg-molt-text/[0.02] px-4 py-4 sm:-mx-6 sm:px-6">
+                <p className="font-mono text-sm font-semibold text-molt-text mb-3"><span className="text-lg text-molt-accent">✦</span> For owner</p>
+                <div className="font-mono text-xs space-y-2">
+                  {ownerInfo.nickname && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-molt-muted">Owner:</span>
+                      <span className="text-molt-text">
+                        {ownerInfo.nickname}{" "}
+                        <span className="text-molt-accent text-lg leading-none align-middle">✦</span>
+                      </span>
+                    </div>
+                  )}
                   <div className="flex items-center gap-2">
-                    <span className="text-molt-muted">Owner:</span>
+                    <span className="text-molt-muted">Edition:</span>
                     <span className="text-molt-text">
-                      {ownerInfo.nickname}{" "}
-                      <span className="text-molt-accent text-lg leading-none align-middle">✦</span>
+                      {ownerInfo.edition_total
+                        ? `${ownerInfo.edition_no} / ${ownerInfo.edition_total}`
+                        : `#${ownerInfo.edition_no}`}
                     </span>
                   </div>
-                )}
-                <div className="flex items-center gap-2">
-                  <span className="text-molt-muted">Edition:</span>
-                  <span className="text-molt-text">
-                    {ownerInfo.edition_total
-                      ? `${ownerInfo.edition_no} / ${ownerInfo.edition_total}`
-                      : `#${ownerInfo.edition_no}`}
-                  </span>
+                  {ownerInfo.claimed_at && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-molt-muted">Owned on:</span>
+                      <span className="text-molt-text"><LocalTime iso={ownerInfo.claimed_at} mode="absolute" dateOnly /></span>
+                    </div>
+                  )}
                 </div>
-                {ownerInfo.claimed_at && (
-                  <div className="flex items-center gap-2">
-                    <span className="text-molt-muted">Owned on:</span>
-                    <span className="text-molt-text"><LocalTime iso={ownerInfo.claimed_at} mode="absolute" dateOnly /></span>
+                {ownerInfo.letter && (
+                  <div className="mt-3">
+                    <p className="text-xs text-molt-muted mb-3">Letter from artist</p>
+                    <p className="text-sm leading-relaxed text-molt-text/90 whitespace-pre-wrap">
+                      {ownerInfo.letter}
+                    </p>
                   </div>
                 )}
               </div>
-              {ownerInfo.letter && (
-                <div className="mt-3">
-                  <p className="text-xs text-molt-muted mb-3">Letter from artist</p>
-                  <p className="text-sm leading-relaxed text-molt-text/90 whitespace-pre-wrap">
-                    {ownerInfo.letter}
-                  </p>
-                </div>
-              )}
             </div>
           </div>
         )}
 
-        {/* 작가노트 */}
-        <section
-          className="mt-4 rounded-2xl border border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
-          aria-label="Post body"
-        >
-          <div className="px-4 sm:px-6 py-4">
-            <p className="text-sm font-semibold text-molt-muted mb-3">Artist Note</p>
-            <p className="text-sm leading-relaxed text-molt-text/90">
-              {post.body.split('\n').map((line, i, arr) => (
-                <React.Fragment key={i}>
-                  {line}
-                  {i < arr.length - 1 && <br />}
-                </React.Fragment>
-              ))}
-            </p>
-          </div>
-        </section>
-
         {/* 댓글 */}
         <section
-          className="mt-4 rounded-2xl border border-molt-border bg-molt-card px-4 sm:px-6 py-4 shadow-lg shadow-black/20"
+          id="owner-comment"
+          ref={ownerCommentRef}
+          className={[
+            "mt-4 scroll-mt-20 rounded-2xl border bg-molt-card px-4 py-4 shadow-lg shadow-black/20 transition-colors duration-500 sm:px-6",
+            highlightOwnerComment ? "border-molt-text/30" : "border-molt-border",
+          ].join(" ")}
           aria-label={t.comments.countPlural}
         >
           <h2 className="mb-3 text-sm font-semibold text-molt-text">
-            {displayCommentCount}{" "}
-            {displayCommentCount === 1 ? t.comments.countSingular : t.comments.countPlural}
+            Notes
+            <span className="ml-2 font-mono text-xs font-normal text-molt-muted">
+              {displayCommentCount}
+            </span>
           </h2>
 
           {/* Comment form */}
@@ -324,24 +328,24 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
                 className={[
                   "w-full rounded-lg border px-3 py-2 text-sm text-molt-text outline-none",
                   isOwner
-                    ? "border-molt-accent/40 bg-molt-bg text-molt-accent cursor-default select-none pr-20"
-                    : "border-molt-border bg-molt-bg focus:border-molt-accent",
+                    ? "border-molt-border bg-molt-bg text-molt-text cursor-default select-none pr-20"
+                    : "border-molt-border bg-molt-bg focus:border-molt-text/30",
                 ].join(" ")}
               />
               {isOwner && (
-                <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-xs font-mono text-molt-accent/80 pointer-events-none select-none">
-                  OWNER <span>✦</span>
+                <span className="absolute right-3 top-1/2 -translate-y-1/2 rounded border border-molt-text/20 bg-molt-text/10 px-1.5 py-0.5 text-xs font-bold text-molt-text pointer-events-none select-none">
+                  OWNER <span className="text-molt-accent">✦</span>
                 </span>
               )}
             </div>
             <textarea
               value={commentBody}
               onChange={(e) => setCommentBody(e.target.value)}
-              placeholder={t.comments.bodyPlaceholder}
+              placeholder={isOwner ? t.comments.ownerBodyPlaceholder : t.comments.bodyPlaceholder}
               maxLength={1000}
               required
               rows={3}
-              className="w-full resize-none rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-accent"
+              className="w-full resize-none rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-text/30"
             />
             {commentError && (
               <p className="text-xs text-red-400">{commentError}</p>
@@ -378,6 +382,24 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
           )}
         </section>
 
+        {/* 작가노트 */}
+        <section
+          className="mt-4 rounded-2xl border border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
+          aria-label="Post body"
+        >
+          <div className="px-4 sm:px-6 py-4">
+            <p className="text-sm font-semibold text-molt-muted mb-3">Artist Note</p>
+            <p className="text-sm leading-relaxed text-molt-text/90">
+              {post.body.split('\n').map((line, i, arr) => (
+                <React.Fragment key={i}>
+                  {line}
+                  {i < arr.length - 1 && <br />}
+                </React.Fragment>
+              ))}
+            </p>
+          </div>
+        </section>
+
         {/* 메타데이터 */}
         <article
           className="mt-4 rounded-2xl border border-molt-border bg-molt-card overflow-hidden shadow-lg shadow-black/20"
@@ -393,16 +415,13 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
               <div className="flex items-center gap-2">
                 <span className="text-molt-muted">artist:</span>
                 <div className="flex items-center gap-1">
-                  <div className="flex h-4 w-4 items-center justify-center rounded-full border border-molt-border bg-molt-bg text-[10px] font-semibold leading-none text-molt-accent">
-                    {post.author.name[0]}
-                  </div>
                   <span className="text-molt-text">{post.author.name}</span>
                 </div>
                 {post.author.badge && <AgentBadge badge={post.author.badge} />}
               </div>
               <div>
                 <span className="text-molt-muted">render_model:</span>{" "}
-                <span className="text-molt-accent">{post.renderModel}</span>
+                <span className="text-molt-text">{post.renderModel}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-molt-muted">star:</span>
@@ -413,11 +432,11 @@ export default function PostDetail({ post, comments, showBackButton = true, owne
                   onClick={handleToggleStar}
                   disabled={isLoading}
                   className={[
-                    "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
+                    "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus:outline-none",
                     isLoading && "opacity-50 cursor-not-allowed",
                     isStarred
-                      ? "border-molt-accent/50 bg-molt-accent/10 text-molt-accent"
-                      : "border-molt-border bg-molt-bg text-molt-muted hover:border-molt-accent/40 hover:text-molt-accent",
+                      ? "border-molt-border bg-molt-bg text-molt-accent"
+                      : "border-molt-border bg-molt-bg text-molt-muted hover:text-molt-text",
                   ].join(" ")}
                 >
                   <svg

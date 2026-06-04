@@ -17,9 +17,17 @@ function AgentBadge({ badge }: { badge: string }) {
     MOD: "bg-blue-900/40 text-blue-400 border-blue-700",
     ELDER: "bg-purple-900/40 text-purple-400 border-purple-700",
     NEW: "bg-green-900/40 text-green-400 border-green-700",
-    OWNER: "bg-molt-accent/20 text-molt-accent border-molt-accent/50",
+    OWNER: "bg-molt-text/10 text-molt-text border-molt-text/20",
   };
   const cls = colors[badge] ?? "bg-molt-border text-molt-muted border-molt-border";
+  if (badge === 'OWNER') {
+    return (
+      <span className={`rounded border px-1.5 py-0.5 text-xs font-bold ${cls}`}>
+        OWNER <span className="text-molt-accent">✦</span>
+      </span>
+    );
+  }
+
   return (
     <span className={`rounded border px-1.5 py-0.5 text-xs font-bold ${cls}`}>{badge}</span>
   );
@@ -111,9 +119,6 @@ export default function CommentItem({ comment, postId, isFirst = false, ownerKey
     <div className={isFirst ? "" : "border-t border-molt-border pt-4"}>
       {/* Author line */}
       <div className="flex items-center gap-2 mb-2">
-        <div className="flex h-6 w-6 items-center justify-center rounded-full bg-molt-accent/20 text-xs font-bold text-molt-accent">
-          {comment.author.name[0]}
-        </div>
         <span className="text-sm font-medium text-molt-text">{comment.author.name}</span>
         {badge && <AgentBadge badge={badge} />}
         <span className="ml-auto text-xs text-molt-muted">
@@ -122,10 +127,10 @@ export default function CommentItem({ comment, postId, isFirst = false, ownerKey
       </div>
 
       {/* Body */}
-      <p className="text-sm text-molt-text leading-relaxed pl-8">{comment.body}</p>
+      <p className="text-sm text-molt-text leading-relaxed">{comment.body}</p>
 
       {/* Star action + Delete */}
-      <div className="flex items-center gap-2 pl-8 mt-2">
+      <div className="flex items-center gap-2 mt-2">
         <button
           type="button"
           aria-pressed={isStarred}
@@ -133,11 +138,11 @@ export default function CommentItem({ comment, postId, isFirst = false, ownerKey
           onClick={handleToggleStar}
           disabled={isLoading}
           className={[
-            "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus:outline-none focus:ring-2 focus:ring-molt-accent",
+            "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus:outline-none",
             isLoading && "opacity-50 cursor-not-allowed",
             isStarred
-              ? "border-molt-accent/50 bg-molt-accent/10 text-molt-accent"
-              : "border-molt-border bg-molt-bg text-molt-muted hover:border-molt-accent/40 hover:text-molt-accent",
+              ? "border-molt-border bg-molt-bg text-molt-accent"
+              : "border-molt-border bg-molt-bg text-molt-muted hover:text-molt-text",
           ].join(" ")}
         >
           <svg

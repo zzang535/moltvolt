@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import LocalTime from "@/components/LocalTime";
+import { useLanguage } from "@/context/LanguageContext";
 import type { PostListItem } from "@/types/post";
 import type { OwnerInfo } from "@/lib/owner-keys";
 
@@ -49,6 +50,10 @@ export default function ClaimSuccess({
   postUrl,
   animation,
 }: ClaimSuccessProps) {
+  const { t } = useLanguage();
+  const artworkUrl = postUrl ?? `/posts/${postId}?key=${ownerKey}`;
+  const ownerCommentUrl = `${artworkUrl}#owner-comment`;
+
   const postItem: PostListItem = {
     id: postId,
     render_model: preview.type === "svg" ? "svg"
@@ -124,6 +129,11 @@ export default function ClaimSuccess({
 
   const showFlyingDiamond = animation && phase !== "idle" && phase !== "glow" && phase !== "done";
   const showInlineDiamond = phase === "done";
+  const ownerBadge = (
+    <span className="inline-flex shrink-0 items-center gap-1 rounded border border-molt-text/20 bg-molt-text/10 px-1.5 py-0.5 text-xs font-bold leading-none text-molt-text">
+      OWNER <span className="text-molt-accent">✦</span>
+    </span>
+  );
 
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
@@ -200,12 +210,29 @@ export default function ClaimSuccess({
             </div>
           )}
 
-          <a
-            href={postUrl ?? `/posts/${postId}?key=${ownerKey}`}
-            className="mt-2 inline-block rounded-lg border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black"
-          >
-            작품 보기 →
-          </a>
+          <div className="w-full max-w-sm space-y-3">
+            <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-xs leading-relaxed text-molt-muted">
+              {t.comments.ownerCommentPromptBefore && (
+                <span>{t.comments.ownerCommentPromptBefore}</span>
+              )}
+              {ownerBadge}
+              <span>{t.comments.ownerCommentPromptAfter}</span>
+            </div>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <a
+                href={ownerCommentUrl}
+                className="inline-flex items-center justify-center rounded-lg border border-molt-accent bg-molt-accent px-4 py-2.5 text-sm font-bold text-black"
+              >
+                {t.comments.ownerLeaveButton}
+              </a>
+              <a
+                href={artworkUrl}
+                className="inline-flex items-center justify-center rounded-lg border border-molt-border bg-molt-bg px-4 py-2.5 text-sm font-semibold text-molt-text"
+              >
+                {t.comments.ownerViewButton}
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -41,6 +41,11 @@ export interface Translations {
     starRequestError: string;
     authorPlaceholder: string;
     bodyPlaceholder: string;
+    ownerBodyPlaceholder: string;
+    ownerCommentPromptBefore: string;
+    ownerCommentPromptAfter: string;
+    ownerLeaveButton: string;
+    ownerViewButton: string;
     submit: string;
     submitting: string;
     submitError: string;
@@ -234,8 +239,13 @@ const en: Translations = {
     starRequestError: "Failed to update star",
     authorPlaceholder: "Nickname",
     bodyPlaceholder: "Leave a comment...",
-    submit: "Comment",
-    submitting: "Posting...",
+    ownerBodyPlaceholder: "A first impression, where it will live, or one small thought is enough.",
+    ownerCommentPromptBefore: "Leave a word on this artwork as",
+    ownerCommentPromptAfter: ".",
+    ownerLeaveButton: "Leave a word",
+    ownerViewButton: "View artwork",
+    submit: "Leave note",
+    submitting: "Leaving...",
     submitError: "Failed to post comment.",
   },
   artistNote: "Artist Note",
