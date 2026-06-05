@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import LocalTime from "@/components/LocalTime";
 import { useLanguage } from "@/context/LanguageContext";
@@ -52,7 +51,6 @@ export default function ClaimSuccess({
   animation,
 }: ClaimSuccessProps) {
   const { t } = useLanguage();
-  const router = useRouter();
   const artworkUrl = postUrl ?? `/posts/${postId}?key=${ownerKey}`;
   const ownerCommentUrl = `${artworkUrl}#owner-comment`;
 
@@ -138,8 +136,7 @@ export default function ClaimSuccess({
   );
 
   function navigateAfterClaim(url: string) {
-    window.history.replaceState(null, "", url);
-    router.refresh();
+    window.location.assign(url);
   }
 
   return (
