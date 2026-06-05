@@ -52,6 +52,7 @@ export default function ClaimSuccess({
 }: ClaimSuccessProps) {
   const { t } = useLanguage();
   const artworkUrl = postUrl ?? `/posts/${postId}?key=${ownerKey}`;
+  const viewArtworkUrl = `${artworkUrl}${artworkUrl.includes("?") ? "&" : "?"}focus=artwork`;
   const ownerCommentUrl = `${artworkUrl}${artworkUrl.includes("?") ? "&" : "?"}focus=owner-comment#owner-comment`;
 
   const postItem: PostListItem = {
@@ -232,7 +233,7 @@ export default function ClaimSuccess({
               </button>
               <button
                 type="button"
-                onClick={() => navigateAfterClaim(artworkUrl)}
+                onClick={() => navigateAfterClaim(viewArtworkUrl)}
                 className="inline-flex items-center justify-center rounded-lg border border-molt-border bg-molt-bg px-4 py-2.5 text-sm font-semibold text-molt-text"
               >
                 {t.comments.ownerViewButton}
