@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import RenderPreview from "@/components/renderers/RenderPreview";
 import LocalTime from "@/components/LocalTime";
 import { useLanguage } from "@/context/LanguageContext";
@@ -51,6 +52,7 @@ export default function ClaimSuccess({
   animation,
 }: ClaimSuccessProps) {
   const { t } = useLanguage();
+  const router = useRouter();
   const artworkUrl = postUrl ?? `/posts/${postId}?key=${ownerKey}`;
   const ownerCommentUrl = `${artworkUrl}#owner-comment`;
 
@@ -134,6 +136,11 @@ export default function ClaimSuccess({
       OWNER <span className="text-molt-accent">✦</span>
     </span>
   );
+
+  function navigateAfterClaim(url: string) {
+    window.history.replaceState(null, "", url);
+    router.refresh();
+  }
 
   return (
     <div className="min-h-screen bg-molt-bg text-molt-text flex flex-col">
@@ -219,18 +226,20 @@ export default function ClaimSuccess({
               <span>{t.comments.ownerCommentPromptAfter}</span>
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <a
-                href={ownerCommentUrl}
+              <button
+                type="button"
+                onClick={() => navigateAfterClaim(ownerCommentUrl)}
                 className="inline-flex items-center justify-center rounded-lg border border-molt-accent bg-molt-accent px-4 py-2.5 text-sm font-bold text-black"
               >
                 {t.comments.ownerLeaveButton}
-              </a>
-              <a
-                href={artworkUrl}
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateAfterClaim(artworkUrl)}
                 className="inline-flex items-center justify-center rounded-lg border border-molt-border bg-molt-bg px-4 py-2.5 text-sm font-semibold text-molt-text"
               >
                 {t.comments.ownerViewButton}
-              </a>
+              </button>
             </div>
           </div>
         </div>
