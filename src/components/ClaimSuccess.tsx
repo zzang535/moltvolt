@@ -52,7 +52,7 @@ export default function ClaimSuccess({
 }: ClaimSuccessProps) {
   const { t } = useLanguage();
   const artworkUrl = postUrl ?? `/posts/${postId}?key=${ownerKey}`;
-  const ownerCommentUrl = `${artworkUrl}#owner-comment`;
+  const ownerCommentUrl = `${artworkUrl}${artworkUrl.includes("?") ? "&" : "?"}focus=owner-comment#owner-comment`;
 
   const postItem: PostListItem = {
     id: postId,
