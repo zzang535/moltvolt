@@ -4,10 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { formatReceptionPrice, getReceptionPrice } from '@/lib/reception-product';
 import type {
-  CreateReceptionRequestResponse,
-  ReceptionContactType,
   ReceptionPostOption,
-  ReceptionRequestPublicItem,
   ReceptionSizeMm,
 } from '@/types/reception';
 
@@ -15,7 +12,6 @@ interface RequestFormSheetProps {
   postOptions: ReceptionPostOption[];
   initialPostId?: string | null;
   openOnMount?: boolean;
-  onCreated: (item: ReceptionRequestPublicItem) => void;
   onRegisterOpen?: (openFn: () => void) => void;
 }
 
@@ -43,6 +39,7 @@ const QR_MATRIX: number[][] = [[1,1,1,1,1,1,1,0,1,0,0,0,0,1,1,0,1,1,1,1,1,0,1,1,
 // QR 박스 규격 (PIECE-TAG.md 기준)
 const QR_BOX_MM = 17.6;   // 박스 외부 노출 영역
 const QR_INSET_MM = 2;     // 프레임 모서리에서 안쪽 여백
+const KAKAO_CHANNEL_CHAT_URL = 'http://pf.kakao.com/_XhGnX/chat';
 
 function QrTagPreview({ pxPerMm }: { pxPerMm: number }) {
   const boxPx = Math.round(QR_BOX_MM * pxPerMm);
@@ -90,27 +87,10 @@ function QrTagPreview({ pxPerMm }: { pxPerMm: number }) {
   );
 }
 
-function isValidEmail(value: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-}
-
-function isValidKakao(value: string): boolean {
-  if (value.length < 3 || value.length > 100) return false;
-  if (/\s/.test(value)) return false;
-  return /^https?:\/\/.+/i.test(value) || /^[A-Za-z0-9._-]+$/.test(value);
-}
-
-function isValidPhone(value: string): boolean {
-  if (!/^[0-9+()\-\s]+$/.test(value)) return false;
-  const digitOnly = value.replace(/\D/g, '');
-  return digitOnly.length >= 7 && digitOnly.length <= 15;
-}
-
 export default function RequestFormSheet({
   postOptions,
   initialPostId,
   openOnMount = false,
-  onCreated,
   onRegisterOpen,
 }: RequestFormSheetProps) {
   const { t } = useLanguage();
@@ -121,14 +101,7 @@ export default function RequestFormSheet({
     onRegisterOpen?.(() => setIsOpen(true));
   }, [onRegisterOpen]);
   const [postId, setPostId] = useState(initialPostId ?? '');
-  const [nickname, setNickname] = useState('');
   const [sizeMm, setSizeMm] = useState<ReceptionSizeMm>('220');
-  const [contactType, setContactType] = useState<ReceptionContactType>('email');
-  const [contactValue, setContactValue] = useState('');
-  const [publicMessage, setPublicMessage] = useState('');
-
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [thumbnailLoadFailed, setThumbnailLoadFailed] = useState(false);
   const [previewImageLoadFailed, setPreviewImageLoadFailed] = useState(false);
@@ -143,6 +116,15 @@ export default function RequestFormSheet({
     () => postOptions.find((option) => option.id === postId) ?? null,
     [postId, postOptions]
   );
+  const kakaoRequestMessage = useMemo(() => {
+    if (!selectedPost) return '';
+    return [
+      t.reception.kakaoRequestMessageIntro,
+      `${t.reception.kakaoRequestMessageArtwork}: ${selectedPost.title}`,
+      `${t.reception.kakaoRequestMessageSize}: ${SIZE_LABELS[sizeMm]} (${sizeMm}mm)`,
+      `${t.reception.kakaoRequestMessageFrameColor}: ${t.reception.frameColorWhite}`,
+    ].join('\n');
+  }, [selectedPost, sizeMm, t.reception.frameColorWhite, t.reception.kakaoRequestMessageArtwork, t.reception.kakaoRequestMessageFrameColor, t.reception.kakaoRequestMessageIntro, t.reception.kakaoRequestMessageSize]);
   const selectedPostThumbnailUrl = postId ? `/api/posts/${encodeURIComponent(postId)}/image?kind=thumb` : null;
   const selectedPrice = getReceptionPrice(sizeMm);
   const previewMeasurementLabel = `${sizeMm} mm`;
@@ -214,82 +196,17 @@ export default function RequestFormSheet({
     return () => window.clearTimeout(timer);
   }, [toast]);
 
-  function validate(): string | null {
-    if (!postId) return t.reception.validationPostRequired;
-    if (!nickname || nickname.length > 32) return t.reception.validationNickname;
-
-    if (contactType === 'email') {
-      if (!isValidEmail(contactValue)) return t.reception.validationEmail;
-    }
-    if (contactType === 'kakao') {
-      if (!isValidKakao(contactValue)) return t.reception.validationKakao;
-    }
-    if (contactType === 'phone') {
-      if (!isValidPhone(contactValue)) return t.reception.validationPhone;
-    }
-
-    if (publicMessage.length > 140) return t.reception.validationMessage;
-    return null;
-  }
-
-  function resetForm() {
-    setNickname('');
-    setSizeMm('220');
-    setContactType('email');
-    setContactValue('');
-    setPublicMessage('');
-    setSubmitError(null);
-  }
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitError(null);
-
-    const validationError = validate();
-    if (validationError) {
-      setSubmitError(validationError);
+  async function handleCopyRequestMessage() {
+    if (!kakaoRequestMessage) {
+      setToast(t.reception.validationPostRequired);
       return;
     }
 
-    setIsSubmitting(true);
-
     try {
-      const res = await fetch('/api/reception/requests', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          post_id: postId,
-          nickname,
-          size_mm: sizeMm,
-          frame_color: 'white',
-          contact_type: contactType,
-          contact_value: contactValue,
-          public_message: publicMessage.trim(),
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setSubmitError(data?.error || t.reception.submitError);
-        return;
-      }
-
-      const parsed = data as CreateReceptionRequestResponse;
-      onCreated(parsed.item);
-
-      setIsOpen(false);
-      resetForm();
-
-      if (parsed.mail_status === 'failed') {
-        setToast(t.reception.mailFailedNotice);
-      } else {
-        setToast(t.reception.success);
-      }
+      await navigator.clipboard.writeText(kakaoRequestMessage);
+      setToast(t.reception.kakaoCopySuccess);
     } catch {
-      setSubmitError(t.reception.submitError);
-    } finally {
-      setIsSubmitting(false);
+      setToast(t.reception.kakaoCopyFailed);
     }
   }
 
@@ -460,27 +377,7 @@ export default function RequestFormSheet({
             </button>
           </div>
 
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <div className="space-y-1">
-              <label htmlFor="reception-nickname" className="text-xs font-semibold text-molt-muted">
-                {t.reception.nicknameLabel}
-              </label>
-              <div className="space-y-1 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
-                <p className="text-xs leading-relaxed text-molt-muted">{t.reception.nicknameGuide}</p>
-              </div>
-              <input
-                id="reception-nickname"
-                type="text"
-                minLength={1}
-                maxLength={32}
-                required
-                value={nickname}
-                onChange={(event) => setNickname(event.target.value)}
-                placeholder={t.reception.nicknamePlaceholder}
-                className="w-full rounded-lg border border-molt-border bg-molt-bg h-[42px] px-3 text-sm text-molt-text outline-none focus:border-molt-accent"
-              />
-            </div>
-
+          <div className="space-y-6">
             <div className="space-y-1">
               <label htmlFor="reception-post" className="text-xs font-semibold text-molt-muted">
                 {t.reception.postLabel}
@@ -678,7 +575,7 @@ export default function RequestFormSheet({
 
                   <div className="mt-3 rounded-lg border border-molt-border/45 bg-molt-card/65 px-3 py-2.5">
                     <p className="text-xs font-medium text-molt-muted">
-                      {t.reception.previewSummaryFormat} · {SIZE_LABELS[sizeMm]} · {t.reception.frameColorWhite}
+                      {selectedPost?.title ?? t.reception.postPlaceholder} · {SIZE_LABELS[sizeMm]} · {t.reception.frameColorWhite}
                     </p>
                     <p className="mt-2 text-sm font-semibold text-molt-text">{formatReceptionPrice(selectedPrice)}</p>
                   </div>
@@ -686,108 +583,47 @@ export default function RequestFormSheet({
               </div>
             </fieldset>
 
-            <fieldset className="space-y-2">
-              <legend className="text-xs font-semibold text-molt-muted">{t.reception.contactTypeLabel}</legend>
-              <div className="space-y-2 rounded-md border border-molt-border/45 bg-molt-bg/30 px-3 py-2">
-                <p className="text-xs text-molt-muted">{t.reception.privacyNotice}</p>
-                <p className="text-xs leading-relaxed text-molt-muted">{t.reception.conciergeNotice}</p>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setContactType('email')}
-                  className={[
-                    'h-[42px] rounded-lg border px-3 text-sm font-semibold transition-colors',
-                    contactType === 'email'
-                      ? 'border-molt-accent bg-molt-accent text-black'
-                      : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
-                  ].join(' ')}
-                >
-                  {t.reception.contactTypeEmail}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setContactType('kakao')}
-                  className={[
-                    'h-[42px] rounded-lg border px-3 text-sm font-semibold transition-colors',
-                    contactType === 'kakao'
-                      ? 'border-molt-accent bg-molt-accent text-black'
-                      : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
-                  ].join(' ')}
-                >
-                  {t.reception.contactTypeKakao}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setContactType('phone')}
-                  className={[
-                    'h-[42px] rounded-lg border px-3 text-sm font-semibold transition-colors',
-                    contactType === 'phone'
-                      ? 'border-molt-accent bg-molt-accent text-black'
-                      : 'border-molt-border bg-molt-bg text-molt-text hover:border-molt-accent/50',
-                  ].join(' ')}
-                >
-                  {t.reception.contactTypePhone}
-                </button>
-              </div>
-            </fieldset>
-
-            <div className="space-y-1">
-              <label htmlFor="reception-contact" className="text-xs font-semibold text-molt-muted">
-                {t.reception.contactLabel}
-              </label>
-              <input
-                id="reception-contact"
-                type={contactType === 'email' ? 'email' : contactType === 'phone' ? 'tel' : 'text'}
-                required
-                value={contactValue}
-                onChange={(event) => setContactValue(event.target.value.trim())}
-                placeholder={
-                  contactType === 'email'
-                    ? t.reception.contactEmailPlaceholder
-                    : contactType === 'phone'
-                      ? t.reception.contactPhonePlaceholder
-                      : t.reception.contactKakaoPlaceholder
-                }
-                className="w-full rounded-lg border border-molt-border bg-molt-bg h-[42px] px-3 text-sm text-molt-text outline-none focus:border-molt-accent"
-              />
-            </div>
-
-            <div className="space-y-1">
-              <label htmlFor="reception-message" className="text-xs font-semibold text-molt-muted">
-                {t.reception.messageLabel}
-              </label>
-              <textarea
-                id="reception-message"
-                maxLength={140}
-                value={publicMessage}
-                onChange={(event) => setPublicMessage(event.target.value)}
-                placeholder={t.reception.messagePlaceholder}
-                rows={3}
-                className="w-full resize-none rounded-lg border border-molt-border bg-molt-bg px-3 py-2 text-sm text-molt-text outline-none focus:border-molt-accent"
-              />
-              <p className="text-right text-xs text-molt-muted">{publicMessage.length}/140</p>
-            </div>
-
-            {submitError ? (
-              <p className="rounded-lg border border-red-500/40 bg-red-950/30 px-3 py-2 text-xs text-red-300">
-                {submitError}
-              </p>
-            ) : null}
-
-            <div className="space-y-1">
+            <div className="space-y-1 rounded-lg border border-molt-border bg-molt-bg/35 px-3 py-3">
               <p className="text-[11px] leading-relaxed text-molt-muted">{t.reception.sizeGuideOutro}</p>
               <p className="text-[11px] leading-relaxed text-molt-muted">{t.reception.printColorNote}</p>
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="h-[42px] w-full rounded-lg border border-molt-accent bg-molt-accent px-4 text-sm font-bold text-black transition-opacity disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {isSubmitting ? t.reception.submitting : t.reception.submit}
-            </button>
-          </form>
+            <div className="space-y-3 rounded-lg border border-molt-border bg-molt-bg/35 px-3 py-3">
+              <p className="text-[11px] leading-relaxed text-molt-muted">{t.reception.kakaoChatGuide}</p>
+              <pre className="min-h-[86px] whitespace-pre-wrap rounded-lg border border-molt-border/55 bg-black/25 px-3 py-2 text-xs leading-relaxed text-molt-text">
+                {kakaoRequestMessage || t.reception.kakaoRequestMessagePlaceholder}
+              </pre>
+              <button
+                type="button"
+                onClick={handleCopyRequestMessage}
+                disabled={!kakaoRequestMessage}
+                className="inline-flex h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-molt-border bg-molt-card px-3 text-xs font-bold text-molt-text transition-colors hover:border-molt-accent/50 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-3.5 w-3.5"
+                >
+                  <rect x="5.5" y="4.5" width="7" height="8.5" rx="1.2" />
+                  <path d="M3.5 10.5H3a1.2 1.2 0 0 1-1.2-1.2V3A1.2 1.2 0 0 1 3 1.8h5.3A1.2 1.2 0 0 1 9.5 3v.5" />
+                </svg>
+                {t.reception.kakaoCopyCta}
+              </button>
+              <a
+                href={KAKAO_CHANNEL_CHAT_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-[42px] w-full items-center justify-center rounded-lg border border-[#FEE500] bg-[#FEE500] px-3 text-sm font-bold text-black transition-transform hover:scale-[1.01]"
+              >
+                {t.reception.kakaoChatCta}
+              </a>
+            </div>
+          </div>
         </section>
       </div>
     </>

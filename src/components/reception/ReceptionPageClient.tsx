@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import RequestTimeline from '@/components/reception/RequestTimeline';
 import RequestFormSheet from '@/components/reception/RequestFormSheet';
@@ -22,7 +22,6 @@ export default function ReceptionPageClient({
   openSheetOnLoad = false,
 }: ReceptionPageClientProps) {
   const { t } = useLanguage();
-  const [latestCreatedItem, setLatestCreatedItem] = useState<ReceptionRequestPublicItem | null>(null);
   const openSheetRef = useRef<(() => void) | null>(null);
   const handleRegisterOpen = useCallback((fn: () => void) => { openSheetRef.current = fn; }, []);
 
@@ -46,14 +45,13 @@ export default function ReceptionPageClient({
       <RequestTimeline
         initialItems={initialItems}
         initialCursor={initialCursor}
-        latestCreatedItem={latestCreatedItem}
+        latestCreatedItem={null}
       />
 
       <RequestFormSheet
         postOptions={postOptions}
         initialPostId={initialPostId}
         openOnMount={openSheetOnLoad}
-        onCreated={setLatestCreatedItem}
         onRegisterOpen={handleRegisterOpen}
       />
     </main>

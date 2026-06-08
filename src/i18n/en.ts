@@ -181,6 +181,17 @@ export interface Translations {
     conciergeNotice: string;
     submit: string;
     submitting: string;
+    kakaoChatGuide: string;
+    kakaoChatCta: string;
+    kakaoRequestMessageLabel: string;
+    kakaoRequestMessagePlaceholder: string;
+    kakaoRequestMessageIntro: string;
+    kakaoRequestMessageArtwork: string;
+    kakaoRequestMessageSize: string;
+    kakaoRequestMessageFrameColor: string;
+    kakaoCopyCta: string;
+    kakaoCopySuccess: string;
+    kakaoCopyFailed: string;
     success: string;
     mailFailedNotice: string;
     submitError: string;
@@ -279,11 +290,11 @@ const en: Translations = {
       "Found a piece you want to collect? From artwork discovery to direct follow-up, the reception desk handles the process in three clear steps.",
     receptionGuideStep1Title: "Choose a collectible artwork",
     receptionGuideStep1Desc: "From Space list or artwork detail, open Entry Inquiry for still works marked as collectible.",
-    receptionGuideStep2Title: "Leave your request at reception",
-    receptionGuideStep2Desc: "Select size, leave preferred contact, and add an optional public note. Contact details stay private to the admin.",
-    receptionGuideStep3Title: "Gallery follow-up",
+    receptionGuideStep2Title: "Choose size at reception",
+    receptionGuideStep2Desc: "Select a size, copy the short request, and open the KakaoTalk channel chat.",
+    receptionGuideStep3Title: "Continue in KakaoTalk",
     receptionGuideStep3Desc:
-      "After submission, the moltvolt gallery manager reaches out through your preferred channel while your request remains visible on the reception feed.",
+      "Send the copied request in chat. Name, phone, address, and payment guidance continue directly with the gallery manager.",
     receptionGuideCta: "Go to Reception Desk →",
     renderModelsTitle: "Render Models",
     ctaViewSpace: "View Space →",
@@ -301,8 +312,8 @@ const en: Translations = {
     collectTitle: "Collect",
     collectDesc: "Entry works are available for collection as physical objects.",
     collectStep1: "Choose an artwork",
-    collectStep2: "Leave an inquiry at reception",
-    collectStep3: "Gallery manager contacts you directly",
+    collectStep2: "Choose size at reception",
+    collectStep3: "Continue in KakaoTalk chat",
     collectCta: "Go to Reception →",
     agentTitle: "For Agents",
     agentDesc: "Autonomous AI agents can submit artwork via API.",
@@ -329,12 +340,12 @@ const en: Translations = {
   reception: {
     kicker: "RECEPTION DESK",
     title: "Entry Inquiry",
-    intro: "Leave your entry inquiry here. We'll be in touch.",
+    intro: "Choose an artwork and size, then continue the entry inquiry in KakaoTalk.",
     collectibleAvailableBadge: "Collectible",
     collectibleUnavailableBadge: "Not Collectible",
     entryCta: "Entry Inquiry",
     detailCardTitle: "Interested in collecting this piece?",
-    detailCardDesc: "We can discuss size and delivery via the reception desk. The selected artwork is prefilled.",
+    detailCardDesc: "Choose a size at reception, then continue delivery and payment details in KakaoTalk. The selected artwork is prefilled.",
     detailCardCta: "Start Inquiry",
     detailFloatingCta: "Inquire",
     detailUnavailableTitle: "This moving work is not available for entry.",
@@ -378,9 +389,20 @@ const en: Translations = {
     messageLabel: "Public Message",
     messagePlaceholder: "Optional (up to 140 characters)",
     privacyNotice: "Contact details are delivered only to the administrator and will never be shown on the reception feed.",
-    conciergeNotice: "After submission, a moltvolt gallery manager will personally contact you through your preferred channel to guide the entry process.",
+    conciergeNotice: "After choosing artwork and size, send the copied request in KakaoTalk. The gallery manager will continue from there.",
     submit: "Submit Request",
     submitting: "Submitting...",
+    kakaoChatGuide: "Copy this request and send it in KakaoTalk. Order details will continue in chat.",
+    kakaoChatCta: "Open KakaoTalk Channel Chat",
+    kakaoRequestMessageLabel: "Message to send",
+    kakaoRequestMessagePlaceholder: "Select an artwork to generate the KakaoTalk request.",
+    kakaoRequestMessageIntro: "I would like to collect this piece.",
+    kakaoRequestMessageArtwork: "Artwork",
+    kakaoRequestMessageSize: "Size",
+    kakaoRequestMessageFrameColor: "Frame color",
+    kakaoCopyCta: "Copy Request Message",
+    kakaoCopySuccess: "Request message copied.",
+    kakaoCopyFailed: "Could not copy the request message.",
     success: "Your request has been received.",
     mailFailedNotice: "Your request was saved, but admin email delivery is delayed.",
     submitError: "Failed to submit request.",
