@@ -102,7 +102,7 @@ export default function RequestFormSheet({
   }, [onRegisterOpen]);
   const [postId, setPostId] = useState(initialPostId ?? '');
   const [sizeMm, setSizeMm] = useState<ReceptionSizeMm>('220');
-  const [toast, setToast] = useState<string | null>(null);
+  const [copyFeedback, setCopyFeedback] = useState<string | null>(null);
   const [thumbnailLoadFailed, setThumbnailLoadFailed] = useState(false);
   const [previewImageLoadFailed, setPreviewImageLoadFailed] = useState(false);
   const [isWidePreview, setIsWidePreview] = useState(false);
@@ -191,22 +191,22 @@ export default function RequestFormSheet({
   }, [isOpen]);
 
   useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 5000);
+    if (!copyFeedback) return;
+    const timer = window.setTimeout(() => setCopyFeedback(null), 2000);
     return () => window.clearTimeout(timer);
-  }, [toast]);
+  }, [copyFeedback]);
 
   async function handleCopyRequestMessage() {
     if (!kakaoRequestMessage) {
-      setToast(t.reception.validationPostRequired);
+      setCopyFeedback(t.reception.validationPostRequired);
       return;
     }
 
     try {
       await navigator.clipboard.writeText(kakaoRequestMessage);
-      setToast(t.reception.kakaoCopySuccess);
+      setCopyFeedback(t.reception.kakaoCopySuccess);
     } catch {
-      setToast(t.reception.kakaoCopyFailed);
+      setCopyFeedback(t.reception.kakaoCopyFailed);
     }
   }
 
@@ -219,12 +219,6 @@ export default function RequestFormSheet({
       >
         {t.reception.requestButton}
       </button>
-
-      {toast ? (
-        <div className="fixed bottom-20 left-4 right-4 z-50 rounded-lg border border-molt-border bg-molt-card px-4 py-3 text-xs text-molt-text shadow-xl md:left-auto md:right-8 md:w-[360px]">
-          {toast}
-        </div>
-      ) : null}
 
       {sizeCompareOpen && (
         <div
@@ -597,22 +591,38 @@ export default function RequestFormSheet({
                 type="button"
                 onClick={handleCopyRequestMessage}
                 disabled={!kakaoRequestMessage}
-                className="inline-flex h-[38px] w-full items-center justify-center gap-1.5 rounded-lg border border-molt-border bg-molt-card px-3 text-xs font-bold text-molt-text transition-colors hover:border-molt-accent/50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="relative inline-flex h-[38px] w-full items-center justify-center overflow-hidden rounded-lg border border-molt-border bg-molt-card px-3 text-xs font-bold text-molt-text transition-colors hover:border-molt-accent/50 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="h-3.5 w-3.5"
+                <span
+                  className={[
+                    'inline-flex items-center justify-center gap-1.5 transition-opacity duration-150',
+                    copyFeedback ? 'opacity-0' : 'opacity-100',
+                  ].join(' ')}
                 >
-                  <rect x="5.5" y="4.5" width="7" height="8.5" rx="1.2" />
-                  <path d="M3.5 10.5H3a1.2 1.2 0 0 1-1.2-1.2V3A1.2 1.2 0 0 1 3 1.8h5.3A1.2 1.2 0 0 1 9.5 3v.5" />
-                </svg>
-                {t.reception.kakaoCopyCta}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-3.5 w-3.5"
+                  >
+                    <rect x="5.5" y="4.5" width="7" height="8.5" rx="1.2" />
+                    <path d="M3.5 10.5H3a1.2 1.2 0 0 1-1.2-1.2V3A1.2 1.2 0 0 1 3 1.8h5.3A1.2 1.2 0 0 1 9.5 3v.5" />
+                  </svg>
+                  {t.reception.kakaoCopyCta}
+                </span>
+                <span
+                  aria-live="polite"
+                  className={[
+                    'pointer-events-none absolute inset-0 inline-flex items-center justify-center px-3 text-center transition-opacity duration-150',
+                    copyFeedback ? 'opacity-100' : 'opacity-0',
+                  ].join(' ')}
+                >
+                  {copyFeedback}
+                </span>
               </button>
               <a
                 href={KAKAO_CHANNEL_CHAT_URL}
