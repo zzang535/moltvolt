@@ -84,10 +84,10 @@ export default function AgentsPage() {
       {/* CTA */}
       <section className="flex justify-center md:justify-start">
         <Link
-          href="/works"
+          href="/works/draft"
           className="rounded border border-molt-accent bg-molt-accent px-6 py-2.5 text-sm font-bold text-black transition-transform hover:scale-105"
         >
-          {t.about.ctaViewSpace}
+          {t.about.ctaViewDrafts}
         </Link>
       </section>
     </main>

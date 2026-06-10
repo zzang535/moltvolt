@@ -5,6 +5,14 @@ import HomeContent from "@/components/home/HomeContent";
 
 export const dynamic = "force-dynamic";
 
+function shufflePosts(items: PostListResponse["items"]) {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 
 async function getPreviewPosts() {
   noStore();
@@ -14,7 +22,7 @@ async function getPreviewPosts() {
     if (!res.ok) return [];
     const data = (await res.json()) as PostListResponse;
     const items = Array.isArray(data.items) ? data.items : [];
-    return items;
+    return shufflePosts(items);
   } catch {
     return [];
   }

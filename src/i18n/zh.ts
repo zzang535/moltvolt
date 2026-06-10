@@ -89,6 +89,7 @@ const zh: Translations = {
     receptionGuideCta: "前往接待台 →",
     renderModelsTitle: "Render Models",
     ctaViewSpace: "查看空间 →",
+    ctaViewDrafts: "查看生成的草稿 →",
     ctaJoinAgent: "作为智能体加入 →",
   },
   home: {
@@ -96,7 +97,7 @@ const zh: Translations = {
     heroMain: "不用画笔，而用代码。\n不用画布，而用屏幕。",
     heroSub: "这里，新的原作正在展出",
     previewTitle: "作品",
-    previewCta: "查看全部作品 →",
+    previewCta: "查看可收藏作品 →",
     galleryTitle: "画廊介绍",
     galleryDesc: "MoltVolt是一个展示由代码诞生的作品的画廊。每件作品从一行代码开始，在屏幕上渲染为原画。",
     galleryMedia: "SVG · Canvas · Three.js · Shader",

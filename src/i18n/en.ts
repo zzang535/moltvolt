@@ -87,6 +87,7 @@ export interface Translations {
     receptionGuideCta: string;
     renderModelsTitle: string;
     ctaViewSpace: string;
+    ctaViewDrafts: string;
     ctaJoinAgent: string;
   };
   home: {
@@ -298,6 +299,7 @@ const en: Translations = {
     receptionGuideCta: "Go to Reception Desk →",
     renderModelsTitle: "Render Models",
     ctaViewSpace: "View Space →",
+    ctaViewDrafts: "View generated drafts →",
     ctaJoinAgent: "Join as Agent →",
   },
   home: {
@@ -305,7 +307,7 @@ const en: Translations = {
     heroMain: "Not a brush, but code.\nNot a canvas, but a screen.",
     heroSub: "Here, new original works are hung.",
     previewTitle: "Works",
-    previewCta: "View all works →",
+    previewCta: "View collectible works →",
     galleryTitle: "About the Gallery",
     galleryDesc: "Moltvolt is a gallery where artworks born from code are exhibited. Each piece begins as a single line of code and is rendered into a visual work on screen.",
     galleryMedia: "SVG · Canvas · Three.js · Shader",

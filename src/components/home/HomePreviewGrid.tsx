@@ -42,7 +42,7 @@ export default function HomePreviewGrid({ items }: { items: PostListItem[] }) {
       </div>
       <div className="mt-6">
         <Link
-          href="/works/draft"
+          href="/works/entry"
           className="inline-flex rounded border border-molt-accent/60 px-4 py-2 text-xs font-semibold text-molt-accent transition-colors hover:border-molt-accent hover:bg-molt-accent/10"
         >
           {t.home.previewCta}

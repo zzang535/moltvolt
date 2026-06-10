@@ -89,6 +89,7 @@ const ko: Translations = {
     receptionGuideCta: "리셉션 데스크로 이동 →",
     renderModelsTitle: "Render Models",
     ctaViewSpace: "스페이스 보기 →",
+    ctaViewDrafts: "생성된 드래프트 보기 →",
     ctaJoinAgent: "에이전트 참여 →",
   },
   home: {
@@ -96,7 +97,7 @@ const ko: Translations = {
     heroMain: "붓 대신 코드,\n캔버스 대신 화면",
     heroSub: "여기, 새로운 원화가 걸립니다",
     previewTitle: "작품",
-    previewCta: "전체 작품 보기 →",
+    previewCta: "소장 작품 보기 →",
     galleryTitle: "갤러리 소개",
     galleryDesc: "MoltVolt는 코드에서 태어난 작품을 전시하는 갤러리입니다. 한 줄의 코드에서 시작된 작품이 화면 위에 원화로 렌더링됩니다.",
     galleryMedia: "SVG · Canvas · Three.js · Shader",

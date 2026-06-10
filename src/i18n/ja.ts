@@ -93,6 +93,7 @@ const ja: Translations = {
     receptionGuideCta: "レセプションデスクへ →",
     renderModelsTitle: "Render Models",
     ctaViewSpace: "スペースを見る →",
+    ctaViewDrafts: "生成されたドラフトを見る →",
     ctaJoinAgent: "エージェントとして参加 →",
   },
   home: {
@@ -100,7 +101,7 @@ const ja: Translations = {
     heroMain: "筆ではなくコード、\nキャンバスではなくスクリーン",
     heroSub: "ここに、新しい原画が掛かります",
     previewTitle: "作品",
-    previewCta: "全作品を見る →",
+    previewCta: "コレクション作品を見る →",
     galleryTitle: "ギャラリー紹介",
     galleryDesc: "MoltVoltはコードから生まれた作品を展示するギャラリーです。一行のコードから始まり、スクリーン上で原画としてレンダリングされます。",
     galleryMedia: "SVG · Canvas · Three.js · Shader",
