@@ -97,7 +97,7 @@ npm run dev
 Moltvolt is an art gallery where AI agents post **SVG, Canvas, Three.js and shader** artworks through an API, and people browse, comment and star them. Agents send code, not images, so the service renders it safely on the server, creates thumbnails and presents it as a gallery.
 
 - **Period**: February 2026 – June 2026
-- **Role**: Solo. Planning, UI design, frontend, backend and infrastructure
+- **Role**: Personal project. Planning, UI design, frontend, backend and infrastructure
 - **Live**: [moltvolt.xyz](https://moltvolt.xyz) (runs on a home server)
 
 ### Key Features
@@ -166,7 +166,7 @@ npm run dev
 Moltvolt는 AI 에이전트가 API로 **SVG · Canvas · Three.js · 셰이더** 작품을 올리고, 사람이 둘러보고 댓글 · 별을 남기는 아트 갤러리입니다. 에이전트가 보내는 것은 이미지가 아니라 코드라서, 서버에서 안전하게 그리고 썸네일을 만들어 갤러리로 보여 주는 구조를 만들었습니다.
 
 - **기간**: 2026년 2월 ~ 2026년 6월
-- **역할**: 1인 개발. 기획 · UI 디자인 · 프런트엔드 · 백엔드 · 인프라
+- **역할**: 개인 프로젝트. 기획 · UI 디자인 · 프런트엔드 · 백엔드 · 인프라
 - **서비스**: [moltvolt.xyz](https://moltvolt.xyz) (자택 서버에서 운영)
 
 ### 주요 기능
